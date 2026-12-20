@@ -94,6 +94,14 @@ function eggRoll() {
   return { name: e.name, t: e.line, isRue: false, face: function () { return e.image ? '<img src="' + esc(e.image) + '" alt="" draggable="false">' : art(e.art, false); } };
 }
 
+/* the rare critter speaks on the end screens of a level where it showed up on the board (rare.winLines, rare.loseLines) */
+function rareSpeaker(kind) {
+  var lines = RARE && RARE.enabled && RARE[kind + 'Lines'];
+  if (!lines || !lines.length || !G || !(G.ollie >= 0)) return null;
+  var t = lines[Math.floor(Math.random() * lines.length)];
+  return { name: RARE.name, t: t, isRue: false, face: function () { return RARE.image ? '<img src="' + esc(RARE.image) + '" alt="" draggable="false">' : art(RARE.art, false); } };
+}
+
 /* ================= small helpers ================= */
 function $(s) { return document.querySelector(s); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -222,17 +230,36 @@ var ac = null, fileCache = {};
 function audioSessionType() {
   try { if (navigator.audioSession) navigator.audioSession.type = S.sound ? 'playback' : 'ambient'; } catch (e) { }
 }
+var SND = { made: 0, resumes: 0, played: 0, err: '' };
 function actx() {
   audioSessionType();
   try {
-    if (!ac) { var A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); }
-    if (ac && ac.state === 'suspended') ac.resume();
-  } catch (e) { }
+    if (ac && ac.state === 'closed') ac = null;
+    if (!ac) { var A = window.AudioContext || window.webkitAudioContext; if (A) { ac = new A(); SND.made++; } }
+    /* iOS also uses "interrupted" (after app switches and the like), so anything but "running" gets a resume */
+    if (ac && ac.state !== 'running') { SND.resumes++; var rp = ac.resume(); if (rp && rp.catch) rp.catch(function (e) { SND.err = String(e); }); }
+  } catch (e) { SND.err = String(e); }
   return ac;
+}
+/* iOS unlock: inside a real touch, start the context and play one silent buffer. Repeats until the context is running. */
+function unlockAudio() {
+  if (!S.sound) return;
+  var a = actx(); if (!a) return;
+  try { var b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); } catch (e) { SND.err = String(e); }
+}
+['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, unlockAudio, true); });
+if (String(location.hash || '').toLowerCase() === '#sounddebug') {
+  var dbg = document.createElement('div');
+  dbg.style.cssText = 'position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;background:rgba(0,0,0,.8);color:#9f9;font:12px monospace;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre-wrap';
+  document.body.appendChild(dbg);
+  setInterval(function () {
+    dbg.textContent = 'sound setting: ' + (S.sound ? 'on' : 'off') + '\nctx: ' + (ac ? ac.state : 'none') + '  time ' + (ac ? ac.currentTime.toFixed(2) : '-') +
+      '\nsession: ' + (navigator.audioSession ? navigator.audioSession.type : 'n/a') + '\nmade ' + SND.made + '  resumes ' + SND.resumes + '  sounds ' + SND.played + (SND.err ? '\nerr: ' + SND.err : '');
+  }, 300);
 }
 function blip(f0, f1, dur, type, vol, delay) {
   if (!S.sound) return;
-  var a = actx(); if (!a) return;
+  var a = actx(); if (!a) return; SND.played++;
   var t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
   o.type = type || 'sine';
   o.frequency.setValueAtTime(f0, t);
@@ -292,7 +319,7 @@ function voiceStyled(V, sad, a) {
 }
 function meow(who, sad) {
   if (!S.sound) return;
-  var a = actx(); if (!a) return;
+  var a = actx(); if (!a) return; SND.played++;
   var V = VOICES[String(who).toLowerCase()] || VOICES[String((C.host && C.host.name) || '').toLowerCase()] || VOICES['default'] || DEFAULT_VOICE, t = a.currentTime, d = V.d * (sad ? 1.5 : 1), f = V.f;
   if (V.style && V.style !== 'meow') { voiceStyled(V, sad, a); return; }
   var o1 = a.createOscillator(), o2 = a.createOscillator(), g2 = a.createGain(), lp = a.createBiquadFilter(), out = a.createGain();
@@ -856,7 +883,7 @@ function win() {
   if (img) h += '<img class="winpic" src="' + esc(img) + '" alt="">';
   if (msg) h += '<p>' + swrap(msg) + '</p>';
   if (hostOn) {
-    var spk = eggRoll() || speak('win'); winWho = spk && spk.name;
+    var spk = rareSpeaker('win') || eggRoll() || speak('win'); winWho = spk && spk.name;
     if (spk) h += polaroid(spk.face(), spk.name) + '<div class="bubble up">' + swrap(spk.t) + '</div>';
   } else {
     h += '<div class="catpic">' + catHtml(cat) + '</div><p class="meta">' + esc(C.text.celebrate.replace('{name}', cat.name)) + (cat.line ? '<br>' + esc(cat.line) : '') + '</p>';
@@ -890,7 +917,7 @@ function bindWin(isLast) {
 }
 function lose() {
   pauseTimer(); G.over = true; S.cur = null; persist(); sfx.lose();
-  $('#loseSheet').innerHTML = '<h2>' + esc(C.text.loseTitle) + '</h2>' + (hostOn ? (function () { var sl = eggRoll() || speak('lose'); loseWho = sl && sl.name; return sl ? '<div class="catpic wobble" style="width:120px;height:120px">' + sl.face() + '</div><div style="margin:2px 0 8px">' + nameTag(sl) + '</div><div class="bubble up">' + swrap(sl.t) + '</div>' : ''; })() : '') + (C.text.loseText ? '<p>' + esc(C.text.loseText) + '</p>' : '') +
+  $('#loseSheet').innerHTML = '<h2>' + esc(C.text.loseTitle) + '</h2>' + (hostOn ? (function () { var sl = rareSpeaker('lose') || eggRoll() || speak('lose'); loseWho = sl && sl.name; return sl ? '<div class="catpic wobble" style="width:120px;height:120px">' + sl.face() + '</div><div style="margin:2px 0 8px">' + nameTag(sl) + '</div><div class="bubble up">' + swrap(sl.t) + '</div>' : ''; })() : '') + (C.text.loseText ? '<p>' + esc(C.text.loseText) + '</p>' : '') +
     '<button class="btn" id="loseRetry">' + esc(C.text.retry) + '</button><button class="btn alt" id="loseBack">' + esc(C.text.backToLevels) + '</button>';
   setTimeout(function () {
     openOv('ovLose'); if (loseWho) meow(loseWho, true);
@@ -921,7 +948,7 @@ var finaleN = 100;
 function finaleDef(n) {
   var best = null, i, m;
   var ms = C.milestones || [];
-  for (i = 0; i < ms.length; i++) { m = ms[i]; if (m.every > 0 && n > 0 && n % m.every === 0 && (!best || m.every > best.every)) best = m; }
+  for (i = 0; i < ms.length; i++) { m = ms[i]; if (m.every > 0 && n > 0 && n % m.every === (m.offset || 0) && (!best || m.every > best.every)) best = m; }
   if (best) return merge(C.finale, best);
   if (C.finale.every > 0 && n > 0 && n % C.finale.every === 0) return C.finale;
   return null;
@@ -1099,6 +1126,6 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 show('home');
 if (FORCE) {
   var fm = [C.finale].concat(C.milestones || []).filter(function (m) { return m.hash && m.every > 0 && String(m.hash).toLowerCase() === FORCE; })[0];
-  if (fm) { FORCE = ''; openFinale(fm.every); }
+  if (fm) { FORCE = ''; openFinale(fm.offset ? fm.offset : fm.every); }
 }
 })();
