@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v2",
+  build: "v3",
   showVersion: true,
 
   title: "Boobadoku",
@@ -185,14 +185,13 @@ window.CONFIG = {
     allowDiagonalTouch: false,
     lives: 3, hints: 1, hintCap: 3,
     autoMarks: false,
-    unlockAll: false,
-    doubleTapMs: 220
+    unlockAll: false
   },
 
   text: {
     play: "Play", continueGame: "Continue", daily: "Daily puzzle", levels: "Levels",
     settings: "Settings", help: "How to play",
-    winTitle: "You did it!", loseTitle: "Out of bones!", loseText: "",
+    winTitle: "You did it!", winTitles: ["You made it!", "You did it!", "Pawfect!"], loseTitle: "Out of bones!", loseText: "",
     next: "Next level", retry: "Try again", backToLevels: "Levels",
     loading: "Setting up the board...",
     allDone: "You finished every level!",

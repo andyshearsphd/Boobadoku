@@ -35,11 +35,11 @@ var DEFAULTS = {
   },
   cameos: [],
   rare: { enabled: false, name: 'Surprise', art: '', color: '#cf9560', image: '', chance: 0.001, hash: 'rare', line: '' },
-  rules: { allowDiagonalTouch: false, lives: 3, hints: 1, hintCap: 3, autoMarks: false, unlockAll: false, doubleTapMs: 220 },
+  rules: { allowDiagonalTouch: false, lives: 3, hints: 1, hintCap: 3, autoMarks: false, unlockAll: false, doubleTapMs: 450 },
   about: { photo: '', caption: '', paragraphs: [] },
   text: {
     play: 'Play', continueGame: 'Continue', daily: 'Daily puzzle', levels: 'Levels', settings: 'Settings', help: 'How to play', helpShort: 'Help',
-    winTitle: 'You did it!', loseTitle: 'Out of lives!', loseText: '',
+    winTitle: 'You did it!', winTitles: [], loseTitle: 'Out of lives!', loseText: '',
     next: 'Next level', retry: 'Try again', backToLevels: 'Levels', loading: 'Setting up the board...',
     allDone: 'You finished every level!', celebrate: '{name} approves.',
     howTo: ['Place exactly one critter in every row.', 'Place exactly one critter in every column.', 'Place exactly one critter in every colored region.', 'Tap a square to mark where a critter can not be. Double tap to place one.'],
@@ -734,7 +734,7 @@ function onCell(i) {
   if (G.cells[i] === 4) { sfx.bad(); anim(i, 'shake'); return; }
   /* the X shows at once. A quick second tap on a square that was just marked swaps the X for a critter try.
      Tapping an older X removes it, and a second tap right after can never become a critter try. */
-  var now = Date.now(), last = G.pendingTap, win = C.rules.doubleTapMs || 220;
+  var now = Date.now(), last = G.pendingTap, win = C.rules.doubleTapMs || 450;
   if (G.cells[i] === 2) { sfx.tap(); return; }
   if (last.i === i && last.marked && now - last.t < win) {
     G.pendingTap = {};
@@ -831,7 +831,8 @@ function win() {
   S.cur = null; persist();
   var starsH = '';
   for (var sk = 0; sk < 3; sk++) starsH += '<span class="st' + (sk < st ? '' : ' off') + '" style="--d:' + (0.45 + sk * 0.35) + 's">★</span>';
-  var h = '<h2>' + esc(C.text.winTitle) + '</h2><div class="stars">' + starsH + '</div>';
+  var wt = (C.text.winTitles && C.text.winTitles[st - 1]) || C.text.winTitle;
+  var h = '<h2>' + esc(wt) + '</h2><div class="stars">' + starsH + '</div>';
   if (img) h += '<img class="winpic" src="' + esc(img) + '" alt="">';
   if (msg) h += '<p>' + swrap(msg) + '</p>';
   if (hostOn) {
