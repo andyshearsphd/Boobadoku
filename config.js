@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v1",
+  build: "v2",
   showVersion: true,
 
   title: "Boobadoku",
@@ -185,7 +185,6 @@ window.CONFIG = {
     allowDiagonalTouch: false,
     lives: 3, hints: 1, hintCap: 3,
     autoMarks: false,
-    controls: "cycle",
     unlockAll: false,
     doubleTapMs: 220
   },
@@ -202,10 +201,9 @@ window.CONFIG = {
       "Place exactly one critter in every row.",
       "Place exactly one critter in every column.",
       "Place exactly one critter in every colored region.",
-      "Tap a square to mark where a critter can not be. Tap again to place one."
+      "Tap a square to mark where a critter can not be. Double tap to place one."
     ],
     noTouch: "Critters can not touch each other, not even at the corners.",
-    tipCycle: "Tap to mark {mark}, tap again for a critter",
     tipDouble: "Tap to mark {mark}, double tap to place a critter",
     smartWrap: true,
     combo: ["", "", "Nice!", "Great!", "Awesome!", "Wonderful!", "Amazing!", "UNREAL!"]
