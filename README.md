@@ -1,1 +1,38 @@
 # Boobadoku
+
+A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
+
+**Version: v1** (shown on the front screen), built on doku-engine **1.3.0** (recorded in `engine/VERSION`).
+
+## The cast
+
+- **Hosts:** Cunty and Tiddies, a pair of hecklers who answer each other. Gene barges in often and loudly.
+- **Board critters (27):** each level deals its critters from the whole list.
+- **Cameo dogs (12):** a small chance after each round that a visiting dog takes the speech bubble.
+- **Sounds:** cats meow, dogs bark. They are synthesized in the browser and were not heard while building, so they need tuning by ear (`audio.voices` in `config.js`).
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `config.js` | Name, colors, critters, host and guest lines, cameos, voices, levels, words |
+| `critters.js` | One drawing per critter (dogs, cats, birds, a rat). Cunty and Tiddies match Ruedoku |
+| `assets/` | Home Screen icon (`icon.png`, `icon-512.png`) |
+| `engine/` | Pinned copy of doku-engine. Only changed on purpose with `sh tools/sync.sh` from a doku-engine checkout |
+
+## Versions
+
+The game's own version is `build` in `config.js`. It goes up on every push and is shown under the subtitle on the front screen next to the engine version, so a phone showing an old number has an old copy. iPhone Home Screen shortcuts cache old versions: after an update, delete the shortcut and add it again.
+
+## Rules
+
+Same as Ruedoku: 3 lives, a hint, combos, colorblind patterns, undo, a daily puzzle, 96 written levels and then endless ones.
+
+## Do not change
+
+`seed` ("boobadoku-2026") and `title` ("Boobadoku") name the saved progress on the phone. Changing either wipes it and changes every puzzle.
+
+## Notes
+
+- Host lines, cameo lines and critter personalities are a first draft and will be refined.
+- Some animals appear as icons only, with no jokes about them. Their handling is set by the owner.
