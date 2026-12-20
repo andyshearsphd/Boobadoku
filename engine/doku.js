@@ -106,7 +106,7 @@ function glueLine(line) {
   var out = w[0];
   for (var i = 1; i < w.length; i++) {
     var prev = w[i - 1], bare = prev.replace(/[^A-Za-z\u00C0-\u024F']/g, '');
-    var short = bare.length > 0 && bare.length <= 2 && !/[.!?,;:]$/.test(prev);
+    var short = bare.length > 0 && bare.length <= 2 && !/[.!?,;:]$/.test(prev) && !/^[B-HJ-Z]$/.test(bare);
     var lastTwo = i === w.length - 1 && w.length > 2;
     out += (short || lastTwo ? '\u00A0' : ' ') + w[i];
   }
@@ -217,7 +217,13 @@ C.cats.forEach(function (c) { if (c.image) { var im = new Image(); im.src = c.im
 
 /* ================= sound ================= */
 var ac = null, fileCache = {};
+/* iPhone: the default audio session is silenced by the ringer switch. "playback" lets the sounds play with the
+   ringer off (iOS 17 and later). It also pauses other playback such as music, so with Sound off the page goes back to "ambient". */
+function audioSessionType() {
+  try { if (navigator.audioSession) navigator.audioSession.type = S.sound ? 'playback' : 'ambient'; } catch (e) { }
+}
 function actx() {
+  audioSessionType();
   try {
     if (!ac) { var A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); }
     if (ac && ac.state === 'suspended') ac.resume();
@@ -610,13 +616,26 @@ function saveCur() {
   persist();
 }
 
+function inkRgb(a) {
+  var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(C.theme.ink || '#3b2f4a') || [0, '3b', '2f', '4a'];
+  return 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + a + ')';
+}
 function buildBoard() {
   var b = $('#board'), p = G.puz, n = p.n, pal = C.theme.palette, h = '';
   b.style.setProperty('--n', n);
+  /* lines between squares: faint between squares of one region, darker between different regions.
+     Each square draws its own side, so a region border is two thin lines side by side. */
+  var light = inkRgb(.16), dark = inkRgb(.75);
   for (var r = 0; r < n; r++) {
     for (var c = 0; c < n; c++) {
-      var g = p.reg[r][c];
-      var st = 'background-color:' + pal[g % pal.length] + ';box-shadow:inset 0 0 0 .5px rgba(59,47,74,.4)';
+      var g = p.reg[r][c], sh = [];
+      [[-1, 0, 'top'], [1, 0, 'bottom'], [0, -1, 'left'], [0, 1, 'right']].forEach(function (d) {
+        var rr = r + d[0], cc = c + d[1];
+        if (rr < 0 || cc < 0 || rr >= n || cc >= n) return;   /* the outer frame draws the board edge */
+        var diff = p.reg[rr][cc] !== g, w = diff ? 1 : .5, x = d[2] === 'left' ? w : d[2] === 'right' ? -w : 0, y = d[2] === 'top' ? w : d[2] === 'bottom' ? -w : 0;
+        sh.push('inset ' + x + 'px ' + y + 'px 0 0 ' + (diff ? dark : light));
+      });
+      var st = 'background-color:' + pal[g % pal.length] + ';box-shadow:' + (sh.join(',') || 'none');
       h += '<div class="cell p' + (g % 10 + 1) + '" data-i="' + (r * n + c) + '" style="' + st + '"></div>';
     }
   }
@@ -674,16 +693,17 @@ function comboPop(n) {
   $('.frame').appendChild(d); setTimeout(function () { d.remove(); }, 1050);
 }
 function screenFlash() { var f = document.createElement('div'); f.className = 'screenflash'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 750); }
-function cannons() {
+/* cannons(inFinale): paper confetti from both sides. On a milestone screen it goes behind the words and buttons. */
+function cannons(inFinale) {
   var cols = C.theme.candy || ['#ff7eb6', '#ffd84d', '#3ddbc0', '#58c9ff', '#a07bff'];
   for (var side = 0; side < 2; side++) for (var k = 0; k < 40; k++) {
-    var p = document.createElement('span'); p.className = 'piece';
+    var p = document.createElement('span'); p.className = 'piece' + (inFinale ? ' fin' : '');
     p.style.background = cols[(k + side) % cols.length];
     p.style.left = (side ? 97 : 3) + 'vw'; p.style.top = '78vh';
     p.style.setProperty('--dx', (side ? -1 : 1) * (60 + Math.random() * 190) + 'px');
     p.style.setProperty('--dy', -(260 + Math.random() * 380) + 'px');
     p.style.animationDelay = (Math.random() * .25) + 's';
-    document.body.appendChild(p);
+    (inFinale ? $('#finale') : document.body).appendChild(p);
     setTimeout((function (x) { return function () { x.remove(); }; })(p), 3000);
   }
 }
@@ -923,7 +943,7 @@ function openFinale(n) {
   var showHost = hostOn || special;
   var fh = $('#finaleHost'); fh.innerHTML = showHost ? art(special ? def.art : HOST_ART, true) : ''; fh.style.display = showHost ? '' : 'none';
   $('#finaleSay').style.display = showHost ? '' : 'none';
-  show('finale'); sfx.win(); cannons(); screenFlash();
+  show('finale'); sfx.win(); cannons(true); screenFlash();
   for (var b = 0; b < 6; b++) setTimeout(function () { confetti(true); }, b * 250);
   clearInterval(finaleTimer);
   finaleTimer = setInterval(function () { if (current !== 'finale') { clearInterval(finaleTimer); return; } confetti(true); }, 650);
@@ -951,7 +971,7 @@ function renderSettings() {
     '<div class="row">Patterns<button class="toggle ' + (S.patterns ? 'on' : '') + '" id="tgPat">' + (S.patterns ? 'On' : 'Off') + '</button></div>' +
     '<div class="row">Reset progress<button class="toggle" id="tgReset" style="' + (resetArmed ? 'background:#ff6b6b;color:#fff' : '') + '">' + (resetArmed ? 'Tap to confirm' : 'Reset') + '</button></div>' +
     '<button class="btn" id="setOk" style="margin-top:14px">OK</button>';
-  $('#tgSound').onclick = function () { S.sound = !S.sound; persist(); renderSettings(); };
+  $('#tgSound').onclick = function () { S.sound = !S.sound; persist(); audioSessionType(); renderSettings(); };
   $('#tgAssist').onclick = function () { S.auto = !S.auto; persist(); renderSettings(); if (G && !G.over) recomputeAuto(); };
   $('#tgPat').onclick = function () { S.patterns = !S.patterns; persist(); applyPatterns(); renderSettings(); };
   $('#tgReset').onclick = function () {

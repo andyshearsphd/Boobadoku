@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v5** (shown on the front screen), built on doku-engine **1.6.1** (recorded in `engine/VERSION`).
+**Version: v6** (shown on the front screen), built on doku-engine **1.7.0** (recorded in `engine/VERSION`).
 
 ## The cast
 
