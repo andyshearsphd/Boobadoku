@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v28",
+  build: "v29",
   showVersion: true,
 
   title: "Boobadoku",
@@ -15,6 +15,7 @@ window.CONFIG = {
   seed: "boobadoku-2026",
 
   theme: {
+    bubbleOpacity: 0.8,
     background: "#fff0f4",
     ink: "#3a1f3d",
     accent: "#c2185b",

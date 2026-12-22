@@ -132,8 +132,8 @@ S.in_muncie = function () {
     R(304, 256, 28, 26, '#2a2030') + R(307, 259, 10, 23, '#ffd070') + R(319, 259, 10, 23, '#ffd070') + R(242, 238, 152, 6, '#e2d4ae');
   for (var x = 250; x < 390; x += 14) if (x < 272 || x > 362) m += R(x, 244, 5, 38, '#efe4c8');
   m += '<ellipse cx="262" cy="256" rx="10" ry="20" transform="rotate(25 262 256)" fill="none" stroke="#3a3a44" stroke-width="4"/>';
-  return wrap(['#2e2650', '#c9736a'], tree(14, 284, 13, '#2f5a48') + tree(92, 286, 17, '#3f6e50') + tree(392, 284, 13, '#2f5a48') + t + m + ground('#2f4c3a', 286) +
-    L('M120 320 Q200 300 280 320', '#b8a48a', 10));
+  return wrap(['#2e2650', '#c9736a'], tree(14, 284, 13, '#2f5a48') + tree(92, 286, 17, '#3f6e50') + tree(392, 284, 13, '#2f5a48') + ground('#2f4c3a', 286) + '<g transform="translate(-30 0)">' + t + '</g><g transform="translate(318 342) scale(.76) translate(-318 -282)">' + m + '</g>' +
+    L('M90 332 Q170 310 214 332', '#b8a48a', 10));
 };
 
 /* Cuyahoga Valley: the layered sandstone of Brandywine Falls, fall woods, the boardwalk and the scenic railroad */
@@ -209,8 +209,8 @@ S.wi_beach = function () {
   var grass = '';
   [14, 30, 52, 76, 340, 362, 384].forEach(function (x) { grass += L('M' + x + ' 300 q-4 -16 -10 -22 M' + x + ' 300 q0 -18 2 -28 M' + x + ' 300 q4 -14 12 -20', '#8a9a48', 2.4); });
   var light = R(300, 248, 92, 12, '#8a8088') + P('M326 248 L332 176 H350 L356 248 Z', '#c8463c') + R(329, 212, 24, 14, '#fffaf0') + R(330, 164, 22, 12, '#2a2a34') + R(335, 166, 12, 8, '#ffe9a8') + P('M328 164 L341 150 L354 164 Z', '#c8463c') + C(341, 170, 16, '#ffe9a8', ' opacity=".25"');
-  return wrap(['#2e2650', '#e0906a'], C(84, 244, 26, '#ffd27a') + R(0, 244, 400, 106, '#3f6aa8') + L('M20 258 h44 M110 266 h34 M190 256 h40 M250 272 h30 M60 278 h28', '#a8c4ec', 2.2) + light +
-    P('M0 286 Q60 272 130 296 Q210 320 290 292 Q350 272 400 282 V350 H0 Z', '#d8b888') + L('M0 284 Q60 270 130 294 Q210 318 290 290 Q350 270 400 280', '#f4f0e8', 3) + grass +
+  return wrap(['#2e2650', '#e0906a'], C(84, 244, 26, '#ffd27a') + R(0, 244, 400, 106, '#3f6aa8') + L('M20 258 h44 M110 266 h34 M190 256 h40 M250 272 h30 M60 278 h28', '#a8c4ec', 2.2) +
+    P('M0 286 Q60 272 130 296 Q210 320 290 292 Q350 272 400 282 V350 H0 Z', '#d8b888') + L('M0 284 Q60 270 130 294 Q210 318 290 290 Q350 270 400 280', '#f4f0e8', 3) + grass + '<g transform="translate(358 340) scale(.82) translate(-341 -260)">' + light + '</g>' +
     L('M188 318 q8 -3 14 0 M206 330 q8 -3 14 0', '#b89868', 4));
 };
 
