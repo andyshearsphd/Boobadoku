@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v27",
+  build: "v28",
   showVersion: true,
 
   title: "Boobadoku",
@@ -329,9 +329,9 @@ window.CONFIG = {
 
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
-    { id: "in", name: "Indiana", scenes: ["in_buffalo", "in_depot", "in_jars"] },
-    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_locks", "oh_birches"] },
-    { id: "wi", name: "Wisconsin", scenes: ["wi_mill", "wi_hearthstone", "wi_lake"] },
+    { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot", "in_jars"] },
+    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_cleveland"] },
+    { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"] },
     { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge"] }
   ],
 

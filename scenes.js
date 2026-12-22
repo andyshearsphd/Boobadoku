@@ -23,18 +23,14 @@ function pine(x, y, h, f) { return P('M' + x + ' ' + (y - h) + ' l' + h * .3 + '
 function tree(x, y, r, f) { return R(x - 2.5, y - r, 5, r, '#3b2a2a') + C(x, y - r - r * .6, r, f) + C(x - r * .7, y - r, r * .65, f) + C(x + r * .7, y - r, r * .65, f); }
 var S = {};
 
+/* Pennsylvania's mountains: two wooded ridges behind the scene */
+function mountains() {
+  return P('M0 190 L46 156 L92 188 L150 164 L212 208 L262 176 L320 150 L364 180 L400 164 V350 H0 Z', '#4e4a7c') +
+    P('M0 232 L58 198 L118 234 L176 214 L232 246 L296 204 L352 230 L400 208 V350 H0 Z', '#3e5468');
+}
+
+
 /* INDIANA */
-/* Passing of the Buffalo: the bronze of a hunter drawing his bow, on a stone plinth, beside the river */
-S.in_buffalo = function () {
-  var b = '#5f8f7a';
-  return wrap(['#3b2a63', '#e58a6b'],
-    tree(34, 326, 26, '#2f5a48') + tree(72, 330, 17, '#3b6b55') + tree(384, 326, 22, '#2f5a48') +
-    R(272, 302, 62, 34, '#a89f94') + R(266, 298, 74, 8, '#c2b9ad') + R(262, 334, 82, 8, '#8d857b') +
-    L('M300 298 L292 272 L302 252 M300 298 L316 276 L308 255', b, 9) + L('M305 254 L303 224', b, 13) + C(303, 213, 9, b) +
-    L('M303 205 l-4 -10 M307 207 l7 -8', b, 3) + L('M304 232 L330 230 M304 232 L290 240 L312 230', b, 6) +
-    L('M326 200 Q350 231 326 262', b, 4) + L('M326 200 L292 231 L326 262', '#cfe4da', 1.2) + L('M290 231 H344', '#cfe4da', 2) +
-    ground('#2b4a3f', 334) + P('M0 342 Q120 336 230 344 T400 340 V350 H0 Z', '#4a76a8'));
-};
 /* the old depot on the Cardinal Greenway */
 S.in_depot = function () {
   var win = '';
@@ -69,49 +65,8 @@ S.oh_airdock = function () {
     P('M184 338 Q190 262 290 258 Q390 262 396 338 Z', '#b9c0d2') + ribs + P('M262 338 V298 Q290 278 318 298 V338 Z', '#454d68') +
     ground('#2f4438', 336) + tree(24, 344, 12, '#3b6b4a') + tree(150, 342, 10, '#3b6b4a'));
 };
-/* locks on the Ohio and Erie Canal */
-S.oh_locks = function () {
-  function gate(x, y) { return P('M' + x + ' ' + y + ' l26 -8 v34 l-26 8 Z', '#6b4630') + P('M' + (x + 52) + ' ' + y + ' l-26 -8 v34 l26 8 Z', '#7d5438') + L('M' + (x + 26) + ' ' + (y - 8) + ' L' + (x - 16) + ' ' + (y - 20) + ' M' + (x + 26) + ' ' + (y - 8) + ' L' + (x + 68) + ' ' + (y - 20), '#c9a477', 5); }
-  var stone = '';
-  for (var i = 0; i < 6; i++) stone += R(206 + i * 32, 296 + (i % 2) * 3, 29, 13, '#9b93a0', ' rx="2"');
-  return wrap(['#2f2f5e', '#c97f86'],
-    tree(30, 318, 24, '#355f46') + tree(78, 322, 17, '#41704f') + tree(382, 290, 20, '#355f46') +
-    ground('#34503c', 318) + P('M150 350 L232 304 H330 L400 350 Z', '#4a86b0') + stone + gate(252, 312) +
-    L('M230 338 h34 M300 342 h44 M262 348 h26', '#bfe3f0', 2.5) + R(96, 304, 40, 26, '#c9b59a') + P('M90 306 L116 286 L142 306 Z', '#7a3d34') + R(110, 314, 12, 16, '#5a3a2c'));
-};
-/* the birch path at Stan Hywet */
-S.oh_birches = function () {
-  var t = '';
-  [[18, 190, 10], [54, 220, 8], [88, 244, 6], [382, 190, 10], [346, 220, 8], [312, 244, 6], [116, 262, 4], [284, 262, 4]].forEach(function (b) {
-    var x = b[0], y = b[1], w = b[2];
-    t += R(x - w / 2, y, w, 344 - y, '#ece7da');
-    for (var k = y + 10; k < 336; k += 17) t += L('M' + (x - w / 2) + ' ' + k + ' h' + w * .65, '#4a4048', 2);
-    t += C(x - w, y, w * 2.4, '#e0b84a', ' opacity=".85"') + C(x + w, y - w, w * 2.1, '#c9962f', ' opacity=".85"') + C(x + w, y + w * 1.4, w * 1.7, '#e8c660', ' opacity=".8"');
-  });
-  return wrap(['#33325c', '#b98a7a'], ground('#3f5a3a', 330) + P('M150 350 L192 280 H208 L250 350 Z', '#c9b193') + t);
-};
 
 /* WISCONSIN */
-/* an old paper mill on the Fox River */
-S.wi_mill = function () {
-  var w = '';
-  for (var r = 0; r < 2; r++) for (var i = 0; i < 7; i++) w += R(228 + i * 22, 284 + r * 20, 11, 13, (i + r) % 3 ? '#ffd98a' : '#5a3b44');
-  return wrap(['#26325a', '#8f8fbe'],
-    R(350, 204, 17, 90, '#8a4638') + R(347, 204, 23, 7, '#b86a54') + C(356, 192, 11, '#dfe3ee', ' opacity=".7"') + C(344, 176, 15, '#dfe3ee', ' opacity=".55"') + C(322, 164, 18, '#dfe3ee', ' opacity=".35"') +
-    R(216, 272, 172, 58, '#9a5342') + P('M216 272 L238 256 L260 272 L282 256 L304 272 L326 256 L348 272 Z', '#4d3b52') + w +
-    pine(20, 326, 60, '#24483f') + pine(50, 328, 42, '#2f5a4c') + pine(82, 326, 52, '#24483f') +
-    ground('#2c4a3c', 326) + P('M0 336 Q100 330 200 338 T400 334 V350 H0 Z', '#3f6fa8') + L('M30 343 h40 M180 346 h34 M300 342 h46', '#bfd8f0', 2));
-};
-/* Hearthstone, the gabled house above the river */
-S.wi_hearthstone = function () {
-  return wrap(['#2d2f5c', '#c98e8e'],
-    tree(36, 330, 24, '#355f46') + tree(84, 334, 15, '#41704f') +
-    R(236, 280, 126, 52, '#b88a5e') + P('M228 284 L262 244 L296 284 Z', '#5a3f4f') + P('M288 284 L330 236 L372 284 Z', '#4d3546') + P('M248 284 L262 262 L276 284 Z', '#e7d6c2') + P('M312 284 L330 258 L348 284 Z', '#e7d6c2') +
-    R(348, 232, 11, 34, '#8a4638') + R(362, 260, 28, 72, '#a97a52') + P('M358 262 L376 232 L394 262 Z', '#5a3f4f') +
-    R(248, 292, 18, 24, '#ffd98a', ' rx="8"') + R(278, 292, 18, 24, '#ffd98a', ' rx="8"') + R(312, 296, 22, 36, '#5a3a2c', ' rx="9"') + R(342, 292, 14, 22, '#ffd98a', ' rx="6"') + R(370, 278, 12, 18, '#ffd98a', ' rx="5"') +
-    R(228, 320, 92, 4, '#e7d6c2') + L('M234 322 V334 M256 322 V334 M278 322 V334 M300 322 V334', '#e7d6c2', 3) +
-    ground('#2f4a3a', 334));
-};
 /* Lake Winnebago at sunset with a sailboat */
 S.wi_lake = function () {
   var rip = '';
@@ -135,14 +90,14 @@ S.pa_gaslamps = function () {
     var x = i * 46 - 4, h = 34 + (i * 7) % 26, y = 326 - h;
     town += R(x, y, 44, h, cols[i % 6]) + R(x - 1, y - 4, 46, 5, '#d8c8b8') + R(x + 8, y + 9, 9, 12, '#ffd98a') + R(x + 27, y + 9, 9, 12, i % 2 ? '#ffd98a' : '#2c2438');
   }
-  return wrap(['#1f2352', '#6e5a8e'], town + ground('#2b2c3c', 326) + P('M130 350 L188 326 H212 L270 350 Z', '#3f5a3a') +
+  return wrap(['#1f2352', '#6e5a8e'],  mountains() + town + ground('#2b2c3c', 326) + P('M130 350 L188 326 H212 L270 350 Z', '#3f5a3a') +
     lamp(40, 346, 1.15) + lamp(120, 336, .8) + lamp(280, 336, .8) + lamp(360, 346, 1.15) + lamp(200, 330, .55));
 };
 /* the Wynken, Blynken and Nod fountain on The Green: three children sailing a wooden shoe */
 S.pa_fountain = function () {
   var b = '#6f9c88';
   function kid(x, y) { return P('M' + (x - 8) + ' ' + (y + 22) + ' Q' + x + ' ' + y + ' ' + (x + 8) + ' ' + (y + 22) + ' Z', b) + C(x, y + 3, 7, b); }
-  return wrap(['#232b5a', '#8a78ab'],
+  return wrap(['#232b5a', '#8a78ab'], mountains() + 
     C(62, 232, 20, '#f6e6b0') + C(71, 226, 18, '#38386a') + tree(30, 326, 24, '#2f5a48') + tree(384, 322, 24, '#2f5a48') + tree(152, 330, 14, '#3b6b55') +
     kid(272, 252) + kid(298, 244) + kid(324, 254) + L('M306 250 V216', b, 3) + P('M309 218 Q334 232 309 246 Z', '#a9cbbb') +
     P('M246 272 Q250 298 296 298 Q346 298 358 262 Q340 276 320 272 Z', b) + R(292, 296, 12, 22, '#8d857b') +
@@ -150,15 +105,113 @@ S.pa_fountain = function () {
     L('M248 320 Q252 288 268 302 M350 320 Q346 288 330 302 M262 322 Q270 300 282 310 M334 322 Q326 300 314 310', '#cfeaff', 2.4) +
     ground('#2f4f3c', 336));
 };
-/* Pine Creek Gorge */
+/* Pine Creek Gorge: ridge after ridge, steep wooded walls and the creek far below */
 S.pa_gorge = function () {
-  var f = '';
-  for (var i = 0; i < 9; i++) f += pine(8 + i * 17, 286 + i * 6, 26, i % 3 ? '#2f5a48' : '#b5652f') + pine(392 - i * 17, 284 + i * 6, 26, i % 3 ? '#2a5042' : '#c98a2f');
-  return wrap(['#31336a', '#e0957a'],
-    P('M0 270 Q80 240 150 282 Q200 308 250 276 Q320 232 400 262 V350 H0 Z', '#5a5288') +
-    P('M0 254 Q60 250 110 300 Q150 340 176 350 H0 Z', '#3f6650') + P('M400 248 Q330 250 282 298 Q246 340 222 350 H400 Z', '#34584a') +
-    P('M196 296 Q214 306 194 318 Q172 332 196 350 H226 Q196 334 214 322 Q236 308 204 294 Z', '#7fc0e0') + f +
-    L('M286 214 q7 -7 14 0 q7 -7 14 0 M330 236 q5 -5 10 0 q5 -5 10 0', '#20202c', 2.4));
+  var far = P('M0 164 L52 132 L104 160 L156 140 L204 172 L258 138 L310 126 L362 154 L400 136 V350 H0 Z', '#5a5288') +
+    P('M0 196 L44 176 L100 200 L150 190 L200 214 L252 186 L300 176 L352 196 L400 180 V350 H0 Z', '#48608a');
+  var spur = P('M70 224 L138 214 L196 312 L120 330 Z', '#3a5a64') + P('M330 218 L262 210 L206 300 L290 322 Z', '#365660');
+  var walls = P('M0 178 Q34 170 62 188 L96 236 L128 262 L152 306 L184 350 H0 Z', '#3f6650') +
+    P('M400 170 Q362 164 334 186 L306 232 L268 262 L250 304 L218 350 H400 Z', '#34584a');
+  var cliffs = P('M62 190 L76 208 L72 236 L58 212 Z', '#9a8478') + P('M128 264 L140 286 L130 300 L120 276 Z', '#9a8478') + P('M334 188 L322 210 L330 236 L342 208 Z', '#8a746c') + P('M268 264 L256 290 L266 300 L278 276 Z', '#8a746c');
+  var creek = P('M198 232 Q212 246 194 260 Q172 276 204 292 Q232 308 196 326 Q176 340 184 350 H218 Q206 336 228 324 Q256 304 224 288 Q200 276 214 262 Q232 246 204 232 Z', '#7fc0e0');
+  var woods = '', cols = ['#2f5a48', '#2a4c3e', '#c8842c', '#2f5a48', '#b0602c', '#3f6e50', '#2a4c3e'], k = 0;
+  [[4, 188, 60, 232], [2, 222, 98, 262], [4, 262, 126, 298], [6, 304, 150, 338], [396, 182, 338, 222], [398, 218, 300, 256], [396, 258, 262, 294], [394, 300, 240, 340]].forEach(function (r) {
+    for (var i = 0; i < 7; i++, k++) woods += pine(r[0] + (r[2] - r[0]) * i / 6, r[1] + (r[3] - r[1]) * i / 6 + (k % 3) * 4, 20 + (k % 4) * 3, cols[k % cols.length]);
+  });
+  return wrap(['#2e2650', '#c9806a'], far + spur + creek + walls + cliffs + woods +
+    L('M150 188 q7 -7 14 0 q7 -7 14 0 M232 206 q5 -5 10 0 q5 -5 10 0', '#20202c', 2.4));
+};
+
+/* Muncie: Shafer Tower on one side, Minnetrista on the other (from the Muncie Kombat stages) */
+S.in_muncie = function () {
+  var t = P('M34 120 L46 88 L58 120 Z', '#3c2c3c') + R(33, 118, 26, 164, '#a4553f') + R(33, 118, 6, 164, '#d8c8a8') + R(53, 118, 6, 164, '#d8c8a8') +
+    P('M39 148 v-12 a7 7 0 0 1 14 0 v12 Z', '#ffd98a') + C(46, 168, 8, '#f4ecd4') + L('M46 163 v5 h4', '#3c2c3c', 1.6) + R(42, 186, 8, 60, '#ffd98a', ' opacity=".8"') +
+    R(29, 130, 34, 4, '#d8c8a8') + R(27, 270, 38, 12, '#d8c8a8') + C(46, 84, 3, '#ffd98a');
+  var m = R(246, 242, 144, 40, '#c9bc9c') + P('M278 282 V226 L294 206 H342 L358 226 V282 Z', '#e2d4ae') + P('M294 210 H342 L350 222 H286 Z', '#2a2a36') +
+    R(292, 230, 52, 20, '#2a2a36') + R(296, 233, 9, 14, '#ffc060') + R(309, 233, 9, 14, '#ffc060') + R(322, 233, 9, 14, '#ffc060') + R(335, 233, 6, 14, '#ffc060') +
+    R(304, 256, 28, 26, '#2a2030') + R(307, 259, 10, 23, '#ffd070') + R(319, 259, 10, 23, '#ffd070') + R(242, 238, 152, 6, '#e2d4ae');
+  for (var x = 250; x < 390; x += 14) if (x < 272 || x > 362) m += R(x, 244, 5, 38, '#efe4c8');
+  m += '<ellipse cx="262" cy="256" rx="10" ry="20" transform="rotate(25 262 256)" fill="none" stroke="#3a3a44" stroke-width="4"/>';
+  return wrap(['#2e2650', '#c9736a'], tree(14, 284, 13, '#2f5a48') + tree(92, 286, 17, '#3f6e50') + tree(392, 284, 13, '#2f5a48') + t + m + ground('#2f4c3a', 286) +
+    L('M120 320 Q200 300 280 320', '#b8a48a', 10));
+};
+
+/* Cuyahoga Valley: the layered sandstone of Brandywine Falls, fall woods, the boardwalk and the scenic railroad */
+S.oh_valley = function () {
+  var cols = ['#c8842c', '#b0502c', '#d8a838', '#3f6e50', '#8a3a2a', '#2f5a48'];
+  var woods = function (x0, x1, y, r, n, k) { var o = ''; for (var i = 0; i < n; i++) o += C(x0 + (x1 - x0) * i / (n - 1), y + ((i * 7) % 11) - 5, r + (i * 5) % 7, cols[(i + k) % cols.length]); return o; };
+  var back = woods(-6, 406, 212, 16, 24, 0) + R(0, 214, 400, 140, '#4a4438') + woods(0, 400, 232, 14, 22, 3);
+  var rock = P('M196 228 L372 222 L388 350 H176 Z', '#6a5048');
+  for (var y = 240; y < 330; y += 13) rock += L('M' + (196 - (y - 228) * .15) + ' ' + y + ' L' + (372 + (y - 228) * .1) + ' ' + (y - 3), '#8a6a5a', 3);
+  var water = P('M262 224 H300 L306 244 L318 246 L330 272 L340 274 L354 316 H214 L228 280 L240 278 L246 252 L258 248 Z', '#cfe8f6');
+  [[268, 228, 262, 250], [280, 228, 280, 258], [292, 228, 298, 250], [254, 252, 240, 282], [270, 256, 264, 292], [290, 256, 294, 296], [310, 250, 320, 280], [236, 284, 224, 314], [256, 292, 250, 316], [280, 298, 280, 318], [304, 290, 310, 316], [328, 278, 342, 312]].forEach(function (w) { water += L('M' + w[0] + ' ' + w[1] + ' L' + w[2] + ' ' + w[3], '#fff', 3.5); });
+  var foam = '<ellipse cx="284" cy="320" rx="82" ry="11" fill="#7fc0e0"/>';
+  for (var i = 0; i < 9; i++) foam += C(226 + i * 14, 316 + (i % 3) * 2, 6 + (i % 2) * 3, '#eef8ff', ' opacity=".85"');
+  var sides = woods(180, 232, 238, 13, 4, 1) + woods(336, 404, 232, 16, 4, 2) + woods(366, 404, 270, 15, 3, 4);
+  var train = R(6, 266, 36, 22, '#c94a3a') + R(10, 254, 18, 13, '#c94a3a') + R(14, 258, 10, 7, '#ffe9a8') + R(46, 268, 44, 20, '#e8c060') + R(94, 268, 44, 20, '#e8c060') + R(46, 268, 92, 4, '#7a3a2a');
+  for (var x = 50; x < 134; x += 10) if (x < 86 || x > 94) train += R(x, 275, 6, 7, '#3a2e3a');
+  for (var w = 12; w < 138; w += 14) train += C(w, 290, 4, '#20202c');
+  var walk = L('M0 318 L180 318', '#a8784a', 5) + L('M0 304 L180 304', '#c8986a', 2.5);
+  for (var p = 6; p < 184; p += 22) walk += R(p, 302, 4, 30, '#8a5a38');
+  return wrap(['#2e2650', '#d0906a'], back + rock + water + foam + sides + R(0, 294, 158, 5, '#8a7a6a') + train + walk + ground('#2f4a38', 334));
+};
+
+/* Akron: the All-America (Y) Bridge arches, the Huntington Tower and the Quaker Square silos */
+S.oh_akron = function () {
+  var win = function (x, y, w, h) { var o = ''; for (var j = y; j < y + h; j += 10) for (var i = x; i < x + w - 3; i += 8) if ((i * 7 + j) % 5 > 0) o += R(i, j, 4, 5, '#ffd98a'); return o; };
+  var silos = '';
+  for (var x = 6; x < 120; x += 19) silos += R(x, 178, 19, 80, '#dccfb4') + '<ellipse cx="' + (x + 9.5) + '" cy="178" rx="9.5" ry="5" fill="#f0e8d0"/>' + R(x + 14, 178, 5, 80, '#000', ' opacity=".2"') + R(x + 7, 196, 5, 7, '#ffd98a') + R(x + 7, 216, 5, 7, '#ffd98a') + R(x + 7, 236, 5, 7, '#ffd98a');
+  silos += R(20, 162, 86, 16, '#a4553f') + win(26, 166, 74, 8);
+  var tower = R(264, 160, 56, 100, '#c8a480') + R(272, 130, 40, 32, '#c8a480') + R(279, 110, 26, 22, '#d8b890') + R(285, 98, 14, 14, '#d8b890') + P('M285 98 L292 86 L299 98 Z', '#8a5a52') +
+    L('M292 88 V48 M286 62 H298 M288 74 H296', '#e8dcc0', 2.2) + C(292, 48, 3.5, '#ff6a6a') + win(270, 168, 48, 84) + win(277, 136, 34, 22) + win(284, 114, 20, 14);
+  var rest = R(214, 196, 44, 64, '#6a5a80') + win(220, 202, 36, 54) + R(326, 178, 34, 82, '#4a6080') + win(332, 184, 26, 72) + R(362, 204, 36, 56, '#8a5248') + win(368, 210, 28, 46) + R(128, 222, 34, 38, '#6a4a5a') + win(134, 228, 26, 28);
+  var bridge = R(-4, 258, 408, 12, '#b8b0a0') + R(-4, 252, 408, 3, '#e0d8c4');
+  for (var a = -10; a < 400; a += 82) bridge += P('M' + a + ' 350 V270 H' + (a + 82) + ' V350 H' + (a + 74) + ' C' + (a + 74) + ' 268 ' + (a + 8) + ' 268 ' + (a + 8) + ' 350 Z', '#948c80');
+  for (var l = 20; l < 400; l += 60) bridge += L('M' + l + ' 252 v-14', '#3a3448', 2) + C(l, 236, 3.5, '#ffe9a8');
+  var valley = R(0, 270, 400, 80, '#2a4a3c');
+  for (var t = 0; t < 26; t++) valley += C(t * 16, 326 + (t % 3) * 6, 12 + t % 4, t % 2 ? '#2f5a48' : '#3f6e50');
+  return wrap(['#2e2650', '#c9736a'], silos + rest + tower + valley + bridge);
+};
+
+/* Cleveland: Terminal Tower, Key Tower, the Rock Hall pyramid and a freighter on Lake Erie */
+S.oh_cleveland = function () {
+  var win = function (x, y, w, h) { var o = ''; for (var j = y; j < y + h; j += 10) for (var i = x; i < x + w - 3; i += 8) if ((i * 3 + j) % 4 > 0) o += R(i, j, 4, 5, '#ffd98a'); return o; };
+  var term = R(8, 224, 100, 40, '#b8a890') + win(14, 230, 92, 30) + R(34, 168, 48, 58, '#cbbb9c') + win(40, 174, 40, 48) + R(30, 164, 56, 5, '#e8dcc0') +
+    R(42, 134, 32, 30, '#d8c8a8') + win(47, 140, 24, 20) + R(46, 116, 24, 18, '#cbbb9c') + L('M50 118 v14 M58 118 v14 M66 118 v14', '#7a6a5a', 2.5) + R(43, 112, 30, 5, '#e8dcc0') +
+    P('M49 112 Q50 94 58 84 Q66 94 67 112 Z', '#d8c8a8') + L('M58 86 V58', '#e8dcc0', 2.5) + C(58, 57, 3, '#ff6a6a');
+  var key = R(122, 156, 40, 108, '#7a8aae') + win(128, 164, 32, 96) + R(126, 146, 32, 11, '#9aaace') + P('M126 146 L142 112 L158 146 Z', '#aebcde') + L('M142 112 V88 M132 146 L142 112 L152 146', '#e8ecf8', 1.6);
+  var rest = R(92, 196, 30, 68, '#6a5a72') + win(98, 202, 22, 58) + R(164, 204, 36, 60, '#7a5a62') + win(170, 210, 28, 50) + R(202, 186, 30, 78, '#5a5074') + win(208, 192, 22, 68) + R(236, 222, 28, 42, '#6a4a5a') + win(241, 228, 20, 32);
+  var rock = R(378, 204, 20, 60, '#e8e4ee') + win(381, 210, 16, 50) + P('M280 264 L352 176 L390 264 Z', '#7fc8d8') + P('M352 176 L390 264 L356 264 Z', '#5aa0bc') +
+    L('M352 176 L304 264 M352 176 L328 264 M352 176 L356 264 M306 232 H376 M329 204 H364', '#e8f8ff', 1.6) + R(268, 244, 50, 20, '#d8d4e0') + win(272, 248, 44, 12);
+  var boat = P('M128 296 H262 L250 316 H140 Z', '#a03a34') + R(140, 290, 96, 7, '#3a3448') + R(232, 272, 22, 24, '#f4f0e8') + R(236, 277, 14, 6, '#3a5a7a') + R(244, 262, 6, 11, '#3a3448');
+  return wrap(['#2e2650', '#d0906a'], term + rest + key + rock + R(0, 264, 400, 86, '#3f6aa8') + R(0, 262, 400, 6, '#8a8090') + boat + L('M20 290 h44 M60 322 h38 M300 292 h48 M330 320 h34 M170 332 h30', '#a8c4ec', 2.4));
+};
+
+/* Appleton: the downtown farmers market on College Avenue */
+S.wi_market = function () {
+  var shops = '';
+  [[0, 204, 52, '#9a5240'], [52, 188, 46, '#6a5a7a'], [98, 216, 44, '#b08a5a'], [258, 212, 44, '#4f6a5c'], [302, 186, 50, '#9a5240'], [352, 206, 48, '#7a4a52']].forEach(function (b) {
+    shops += R(b[0], b[1], b[2], 284 - b[1], b[3]) + R(b[0], b[1], b[2], 6, '#e8dcc0');
+    for (var x = b[0] + 8; x < b[0] + b[2] - 8; x += 14) shops += R(x, b[1] + 14, 7, 11, '#ffd98a');
+  });
+  var tent = function (x, col) {
+    var o = R(x + 3, 260, 3, 46, '#d8d0c0') + R(x + 70, 260, 3, 46, '#d8d0c0') + P('M' + (x - 4) + ' 262 L' + (x + 38) + ' 234 L' + (x + 80) + ' 262 Z', col);
+    for (var i = 0; i < 6; i++) o += C(x + 3 + i * 14, 262, 7, i % 2 ? '#fffaf0' : col);
+    o += R(x + 8, 286, 60, 14, '#8a5a3a');
+    ['#e0484a', '#f0a030', '#6aaa48', '#8a4a9a', '#e0484a', '#f0d040'].forEach(function (c, i) { o += C(x + 13 + i * 10, 284, 5.5, c); });
+    return o;
+  };
+  return wrap(['#2e2650', '#d08a68'], shops + ground('#3a3648', 286) + tent(10, '#d0504a') + tent(104, '#3f8a6a') + tent(312, '#3a6ab0'));
+};
+
+/* a Lake Michigan beach with dunes and a red lighthouse */
+S.wi_beach = function () {
+  var grass = '';
+  [14, 30, 52, 76, 340, 362, 384].forEach(function (x) { grass += L('M' + x + ' 300 q-4 -16 -10 -22 M' + x + ' 300 q0 -18 2 -28 M' + x + ' 300 q4 -14 12 -20', '#8a9a48', 2.4); });
+  var light = R(300, 248, 92, 12, '#8a8088') + P('M326 248 L332 176 H350 L356 248 Z', '#c8463c') + R(329, 212, 24, 14, '#fffaf0') + R(330, 164, 22, 12, '#2a2a34') + R(335, 166, 12, 8, '#ffe9a8') + P('M328 164 L341 150 L354 164 Z', '#c8463c') + C(341, 170, 16, '#ffe9a8', ' opacity=".25"');
+  return wrap(['#2e2650', '#e0906a'], C(84, 244, 26, '#ffd27a') + R(0, 244, 400, 106, '#3f6aa8') + L('M20 258 h44 M110 266 h34 M190 256 h40 M250 272 h30 M60 278 h28', '#a8c4ec', 2.2) + light +
+    P('M0 286 Q60 272 130 296 Q210 320 290 292 Q350 272 400 282 V350 H0 Z', '#d8b888') + L('M0 284 Q60 270 130 294 Q210 318 290 290 Q350 270 400 280', '#f4f0e8', 3) + grass +
+    L('M188 318 q8 -3 14 0 M206 330 q8 -3 14 0', '#b89868', 4));
 };
 
 window.CRITTERS.scenes = S;
