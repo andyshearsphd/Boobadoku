@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v30",
+  build: "v31",
   showVersion: true,
 
   title: "Boobadoku",
@@ -53,7 +53,7 @@ window.CONFIG = {
      where they show up. lines: said now and then when placed, on the win screen and on visits, taking turns. */
   cats: [
     { name: "Cunty", art: "cunty", tier: "always", lines: ["You found me. Do you want a medal?", "Get your finger off my square.", "Oh, good. You can see.", "I was hiding. From you, specifically."] },
-    { name: "Gene", art: "gene", talkArt: "geneyell", tier: "always", lines: ["HI! SCRITCHES?!? SCRITCHES!!!"] },
+    { name: "Gene", art: "gene", talkArt: "geneyell", tier: "always", lines: ["HI! SCRITCHES?!? SCRITCHES!!!", "TOOK YOU LONG ENOUGH! I'VE BEEN YELLING!", "THERE I AM! GOD, I'M BEAUTIFUL!"] },
     { name: "Tiddies", art: "tiddies", tier: "always", lines: ["Even a blind squirrel, Mom.", "Poke me again and see what happens.", "I let you have that one.", "Wow. Only took forever, sweetie."] },
     { name: "Ada", art: "ada", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Hi, Foster Mom! Is this a snuggling square?", "Watch the elbows. Here comes a cuddle!", "Did somebody say snack? I'm already here.", "Found my spot! Now where's yours?"], winLines: ["You did it! Celebration snuggles. Brace yourself."] },
     { name: "Annie", art: "annie", color: "#c9a6f2", tier: "good", places: ["in", "oh"], winLines: ["Again! Again! Let's do another one!"], lines: [

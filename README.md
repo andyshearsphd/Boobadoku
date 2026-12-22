@@ -2,11 +2,11 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v30** (shown on the front screen), built on doku-engine **1.16.0** (recorded in `engine/VERSION`).
+**Version: v31** (shown on the front screen), built on doku-engine **1.16.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
-Cunty, Tiddies and Gene talk smack when you find them. A guest critter speaks up half the time when found; otherwise one of the trio does, and the guest gets its turn on a later miss or mark, or on the win screen. Their lines are in `config.js` (`cats`).
+Cunty, Tiddies and Gene talk smack when you find them. A guest critter speaks up half the time when found; otherwise one of the trio does, and the guest gets its turn on a later miss or mark, or (one of the rarest still waiting) on the win screen. Their lines are in `config.js` (`cats`).
 
 ## The cast
 
