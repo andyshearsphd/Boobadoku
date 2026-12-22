@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v16** (shown on the front screen), built on doku-engine **1.11.1** (recorded in `engine/VERSION`).
+**Version: v17** (shown on the front screen), built on doku-engine **1.11.1** (recorded in `engine/VERSION`).
 
 ## The cast
 
@@ -20,7 +20,7 @@ A critter logic puzzle for phones, built on [doku-engine](https://github.com/and
 | `config.js` | Name, colors, critters, host and guest lines, cameos, voices, levels, words |
 | `critters.js` | One drawing per critter (dogs, cats, birds, a rat). Cunty and Tiddies match Ruedoku |
 | `scenes.js` | The background scenes for each place |
-| `assets/` | Home Screen icon (`icon.png`, `icon-512.png`) |
+| `assets/` | Home Screen icon (`icon.png`, `icon-512.png`) and the About page photo (`about.jpg`) |
 | `engine/` | Pinned copy of doku-engine. Only changed on purpose with `sh tools/sync.sh` from a doku-engine checkout |
 
 ## Dark mode
