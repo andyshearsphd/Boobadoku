@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v29",
+  build: "v30",
   showVersion: true,
 
   title: "Boobadoku",
@@ -52,9 +52,9 @@ window.CONFIG = {
   /* Everyone who can be on a board. tier: "always" (every board), "fave", "good" or "rare". places: the states
      where they show up. lines: said now and then when placed, on the win screen and on visits, taking turns. */
   cats: [
-    { name: "Cunty", art: "cunty", tier: "always" },
-    { name: "Gene", art: "gene", tier: "always" },
-    { name: "Tiddies", art: "tiddies", tier: "always" },
+    { name: "Cunty", art: "cunty", tier: "always", lines: ["You found me. Do you want a medal?", "Get your finger off my square.", "Oh, good. You can see.", "I was hiding. From you, specifically."] },
+    { name: "Gene", art: "gene", talkArt: "geneyell", tier: "always", lines: ["HI! SCRITCHES?!? SCRITCHES!!!"] },
+    { name: "Tiddies", art: "tiddies", tier: "always", lines: ["Even a blind squirrel, Mom.", "Poke me again and see what happens.", "I let you have that one.", "Wow. Only took forever, sweetie."] },
     { name: "Ada", art: "ada", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Hi, Foster Mom! Is this a snuggling square?", "Watch the elbows. Here comes a cuddle!", "Did somebody say snack? I'm already here.", "Found my spot! Now where's yours?"], winLines: ["You did it! Celebration snuggles. Brace yourself."] },
     { name: "Annie", art: "annie", color: "#c9a6f2", tier: "good", places: ["in", "oh"], winLines: ["Again! Again! Let's do another one!"], lines: [
       "I figured it out already. Take your time, Foster Mom!",
@@ -326,7 +326,7 @@ window.CONFIG = {
   ],
 
   /* Who is on an n by n board, besides the three "always": [faves, goods, rares]. Rares start at 8 by 8. */
-  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 1, winChance: 0.15 },
+  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 0.5, everyoneSpeaks: true, winChance: 0.15 },
 
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
