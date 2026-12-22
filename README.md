@@ -2,13 +2,15 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v11** (shown on the front screen), built on doku-engine **1.10.0** (recorded in `engine/VERSION`).
+**Version: v12** (shown on the front screen), built on doku-engine **1.11.0** (recorded in `engine/VERSION`).
 
 ## The cast
 
 - **Hosts:** Cunty and Tiddies, a pair of hecklers who answer each other. Gene barges in often and loudly.
-- **Board critters (27):** each level deals its critters from the whole list.
-- **Cameo dogs (12):** a small chance after each round that a visiting dog takes the speech bubble.
+- **Board critters (45):** each puzzle gets its own cast. Cunty, Tiddies and Gene are always there; the rest are dealt by tier (`tier` in `config.js`, counts per board size in `casting.mix`). Rare ones only show on 8x8 and up.
+- **Places:** puzzles take turns through Indiana, Ohio, Wisconsin and Pennsylvania, each with three background scenes and its own critters.
+- **Petey:** in Ohio rounds, a wrong guess can bring him in (`gag`).
+- **Cameo dogs (11):** a small chance after each round that a visiting dog takes the speech bubble.
 - **Sounds:** cats meow, dogs bark. They are synthesized in the browser and were not heard while building, so they need tuning by ear (`audio.voices` in `config.js`).
 
 ## Files
@@ -17,6 +19,7 @@ A critter logic puzzle for phones, built on [doku-engine](https://github.com/and
 | --- | --- |
 | `config.js` | Name, colors, critters, host and guest lines, cameos, voices, levels, words |
 | `critters.js` | One drawing per critter (dogs, cats, birds, a rat). Cunty and Tiddies match Ruedoku |
+| `scenes.js` | The background scenes for each place |
 | `assets/` | Home Screen icon (`icon.png`, `icon-512.png`) |
 | `engine/` | Pinned copy of doku-engine. Only changed on purpose with `sh tools/sync.sh` from a doku-engine checkout |
 
@@ -41,5 +44,5 @@ Same as Ruedoku: 3 lives, a hint, combos, colorblind patterns, undo, a daily puz
 ## Notes
 
 - Voice: Cunty and Tiddies are sardonic hecklers, Gene is a social bulldozer. Never tease Mom about her weight, her skill as a dog groomer, her care of her pets, or her mental health.
-- Cameo lines and critter personalities are still a first draft.
+- Foster critters call the player "Foster Mom".
 - Some animals appear as icons only, with no jokes about them. Their handling is set by the owner.

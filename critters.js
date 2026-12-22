@@ -247,6 +247,48 @@ A.ada = dog({ id: 'ada', fur: '#d9b583', ear: 'rose', earFill: '#3a3640', muzzle
   head: 'M11 52 Q11 20 50 20 Q89 20 89 52 Q89 76 69 86 Q59 91 50 91 Q41 91 31 86 Q11 76 11 52 Z',
   wrinkles: '<path d="M38 30 Q50 36 62 30 M40 36 Q50 41 60 36" stroke="#9b7440" stroke-width="2.2" fill="none" stroke-linecap="round"/>', whisk: '' });
 
+/* NEW FOR v12 */
+var GREY = '<path d="M30 70 L12 67 M30 75 L13 79 M70 70 L88 67 M70 75 L87 79" stroke="#b9b4c6" stroke-width="2" stroke-linecap="round"/>';
+A.chaz = dog({ id: 'chaz', fur: '#35313c', ear: 'drop', earFill: '#2a2730', muzzle: '#b9b6c2', mrx: 19, mry: 15, nose: '#1a171f', eyeCol: '#4a3220', er: 4.8, ey: 50,
+  marks: '<ellipse cx="34" cy="42" rx="10" ry="4" fill="#a9a5b4" opacity=".7"/><ellipse cx="66" cy="42" rx="10" ry="4" fill="#a9a5b4" opacity=".7"/>',
+  brows: '<path d="M25 43 Q34 37 43 45 M75 43 Q66 37 57 45" stroke="#d8d5de" stroke-width="3" fill="none" stroke-linecap="round"/>', whisk: GREY });
+A.rufus = dog({ id: 'rufus', fur: '#d6a462', ear: 'drop', earFill: '#a9713a', muzzle: '#eccf9c', mrx: 19, mry: 14, tongue: true,
+  earExtra: '<path d="M22 66 Q4 92 16 94 Q28 92 27 66 Z" fill="#a9713a" ' + ST + '/>',
+  wrinkles: '<path d="M32 27 Q50 34 68 27 M34 33 Q50 39 66 33 M22 62 Q25 72 34 75 M78 62 Q75 72 66 75" stroke="#8a5a28" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+  jowl: '<path d="M26 78 Q22 93 38 90 Q42 84 38 79 Z" fill="#eccf9c" ' + SW + '/><path d="M74 78 Q78 93 62 90 Q58 84 62 79 Z" fill="#eccf9c" ' + SW + '/>', whisk: TAN });
+A.petey = dog({ id: 'petey', fur: '#b86f34', ear: 'drop', earFill: '#7a3f1c', muzzle: '#fffaf0', mrx: 16, mry: 13, ex: 16, er: 4.6,
+  head: 'M17 50 Q17 21 50 21 Q83 21 83 50 Q83 73 66 84 Q58 90 50 90 Q42 90 34 84 Q17 73 17 50 Z',
+  marks: '<path d="M44 20 Q50 40 46 66 L54 66 Q50 40 56 20Z" fill="#fffaf0"/><path d="M17 26 Q34 16 44 24 Q34 38 17 40Z M83 26 Q66 16 56 24 Q66 38 83 40Z" fill="#2e2a33"/>',
+  brows: '<path d="M25 37 L43 46 M75 37 L57 46" stroke="#2a1d17" stroke-width="4" stroke-linecap="round"/>', tongue: true, whisk: W_INK });
+A.archie = dog({ id: 'archie', fur: '#2d2a33', ear: 'drop', earFill: '#17161b', muzzle: '#45414c', mrx: 21, mry: 15, nose: '#0f0e12', nrx: 9.5, eyeCol: '#5a3a1e',
+  head: 'M13 26 Q14 20 24 20 L76 20 Q86 20 87 26 L89 70 Q88 84 74 88 Q62 92 50 92 Q38 92 26 88 Q12 84 11 70 Z',
+  wrinkles: '<path d="M37 28 Q50 33 63 28" stroke="#5a5563" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  brows: browDots('#4a4552'), whisk: TAN });
+A.meathead = dog({ id: 'meathead', fur: '#2d2a33', ear: 'drop', earFill: '#17161b', muzzle: '#45414c', mrx: 19, mry: 14, nose: '#0f0e12', eyeCol: '#5a3a1e', mouth: 'open',
+  head: 'M14 30 Q16 20 30 20 L70 20 Q84 20 86 30 L88 66 Q86 84 68 88 Q58 92 50 92 Q42 92 32 88 Q14 84 12 66 Z',
+  marks: '<path d="M46 20 Q50 34 54 20Z" fill="#fffdfa"/>',
+  brows: '<path d="M26 38 Q34 30 43 37 M74 38 Q66 30 57 37" stroke="#8d88a0" stroke-width="3.4" fill="none" stroke-linecap="round"/>', whisk: TAN });
+A.carlton = dog({ id: 'carlton', fur: '#e4dccb', ear: 'tipped', earFill: '#b9ae98', muzzle: '#f4efe4', mrx: 17, mry: 13, ey: 52, er: 5, eyeCol: '#4a3220',
+  head: 'M8 56 L14 46 L10 40 L20 34 L20 25 L31 26 L38 18 L46 22 L54 21 L62 18 L69 26 L80 25 L80 34 L90 40 L86 46 L92 56 L86 60 L90 68 L80 72 L80 82 L68 82 L62 91 L52 88 L44 92 L36 86 L24 86 L22 76 L11 72 L16 62 Z',
+  marks: '<ellipse cx="50" cy="26" rx="16" ry="9" fill="#cfc4ad"/><ellipse cx="18" cy="68" rx="9" ry="8" fill="#cfc4ad"/>',
+  brows: '<path d="M26 44 Q33 41 42 40 M74 44 Q67 41 58 40" stroke="#9a8f78" stroke-width="2.8" fill="none" stroke-linecap="round"/>', whisk: '' });
+function rooster(o) {
+  var s = (o.back || '') +
+    '<path d="M28 100 Q26 72 36 62 L64 62 Q74 72 72 100 Z" fill="' + o.fur + '" ' + ST + '/>' +
+    '<path d="M38 84 Q44 90 50 84 Q56 90 62 84" stroke="rgba(59,47,74,.35)" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="50" cy="48" r="29" fill="' + o.head + '" ' + ST + '/>' + (o.top || '');
+  [37, 63].forEach(function (x) { s += '<circle cx="' + x + '" cy="45" r="7" fill="#ffd34d" ' + SW + '/>' + eyeDog(x, 45, 4); });
+  s += '<path d="M37 36 L46 ' + o.brow + ' M63 36 L54 ' + o.brow + '" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/>';
+  s += '<path d="M40 56 Q50 50 60 56 L50 74 Z" fill="#f2a93b" ' + ST + '/><path d="M42 58 L58 58" stroke="' + ink + '" stroke-width="1.6"/>';
+  s += '<path d="M43 68 Q36 86 45 87 Q50 86 49 74 Z M57 68 Q64 86 55 87 Q50 86 51 74 Z" fill="#d6342c" ' + SW + '/>';
+  return function (anim) { return svg(anim, s); };
+}
+A.dorothy = rooster({ fur: '#f7f4ec', head: '#fffdfa', brow: 38,
+  top: '<path d="M32 26 Q26 8 39 13 Q40 -2 50 9 Q60 -2 61 13 Q74 8 68 26 Q50 16 32 26 Z" fill="#d6342c" ' + ST + '/>' });
+A.randy = rooster({ fur: '#4a3b6b', head: '#e8a23a', brow: 37,
+  back: '<path d="M26 36 Q6 56 10 86 Q18 76 20 82 Q24 70 30 72 Q28 56 34 44 Z M74 36 Q94 56 90 86 Q82 76 80 82 Q76 70 70 72 Q72 56 66 44 Z" fill="#c92f26" ' + ST + '/>',
+  top: '<path d="M22 40 Q20 14 50 15 Q80 14 78 40 Q70 26 60 27 Q56 33 46 25 Q36 33 22 40 Z" fill="#c92f26" ' + ST + '/>' });
+
 /* Pug mouth fix: use dog default; Ruedoku crossovers */
 
 /* Cunty: black and white tuxedo with a white blaze and a permanent scowl. Board icon only. */

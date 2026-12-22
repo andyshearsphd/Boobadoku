@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v11",
+  build: "v12",
   showVersion: true,
 
   title: "Boobadoku",
@@ -48,37 +48,304 @@ window.CONFIG = {
     floaters: ["\uD83D\uDC3E", "\u2728", "\uD83D\uDC96", "\u2B50", "\uD83E\uDDB4"]
   },
 
-  /* Each level deals its critters from this whole list (critterOrder shuffle). */
-  critterOrder: "shuffle",
+  /* Everyone who can be on a board. tier: "always" (every board), "fave", "good" or "rare". places: the states
+     where they show up. lines: said now and then when placed, on the win screen and on visits, taking turns. */
   cats: [
-    { name: "Bella", art: "bella", color: "#c9a6f2", image: "", line: "" },
-    { name: "Buttercup", art: "buttercup", color: "#c9a6f2", image: "", line: "" },
-    { name: "Charley", art: "charley", color: "#c9a6f2", image: "", line: "" },
-    { name: "Clyde", art: "clyde", color: "#c9a6f2", image: "", line: "" },
-    { name: "Cunty", art: "cunty", color: "#c9a6f2", image: "", line: "" },
-    { name: "Daisy", art: "daisy", color: "#c9a6f2", image: "", line: "" },
-    { name: "Ellie", art: "ellie", color: "#c9a6f2", image: "", line: "" },
-    { name: "Gary", art: "gary", color: "#c9a6f2", image: "", line: "" },
-    { name: "Gene", art: "gene", color: "#c9a6f2", image: "", line: "" },
-    { name: "Howard", art: "howard", color: "#c9a6f2", image: "", line: "" },
-    { name: "Jack", art: "jack", color: "#c9a6f2", image: "", line: "" },
-    { name: "Kelsey", art: "kelsey", color: "#c9a6f2", image: "", line: "" },
-    { name: "Kody", art: "kody", color: "#c9a6f2", image: "", line: "" },
-    { name: "Lucy", art: "lucy", color: "#c9a6f2", image: "", line: "" },
-    { name: "Oliver", art: "oliver", color: "#c9a6f2", image: "", line: "" },
-    { name: "Otis", art: "otis", color: "#c9a6f2", image: "", line: "" },
-    { name: "Peggy", art: "peggy", color: "#c9a6f2", image: "", line: "" },
-    { name: "Rex", art: "rex", color: "#c9a6f2", image: "", line: "" },
-    { name: "Rikki", art: "rikki", color: "#c9a6f2", image: "", line: "" },
-    { name: "Roger", art: "rogerbird", color: "#c9a6f2", image: "", line: "" },
-    { name: "Roger", art: "rogerdog", color: "#c9a6f2", image: "", line: "" },
-    { name: "Simon", art: "simon", color: "#c9a6f2", image: "", line: "" },
-    { name: "Ted", art: "ted", color: "#c9a6f2", image: "", line: "" },
-    { name: "Tiddies", art: "tiddies", color: "#c9a6f2", image: "", line: "" },
-    { name: "Toby", art: "toby", color: "#c9a6f2", image: "", line: "" },
-    { name: "Tyson", art: "tyson", color: "#c9a6f2", image: "", line: "" },
-    { name: "Zack", art: "zack", color: "#c9a6f2", image: "", line: "" }
+    { name: "Cunty", art: "cunty", tier: "always" },
+    { name: "Gene", art: "gene", tier: "always" },
+    { name: "Tiddies", art: "tiddies", tier: "always" },
+    { name: "Ada", art: "ada", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
+    { name: "Annie", art: "annie", color: "#c9a6f2", tier: "good", places: ["in", "oh"], lines: [
+      "I figured it out already. Take your time, Foster Mom!",
+      "Again! Again! Let's do another one!",
+      "Good girl reporting for duty.",
+      "I brought my wrinkles. All the good ones.",
+      "I've got energy. Where do you want it?"
+    ] },
+    { name: "Archie", art: "archie", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Meathead's excited, so I'll be the calm one.",
+      "Good one, Foster Mom. Solid thinking.",
+      "Want to play after? I'll play now too.",
+      "Smart, loyal, happy. That's the whole report."
+    ] },
+    { name: "Bear", art: "bear", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "Shake? Witness the Triumph of the Doggy Spirit.",
+      "That's shake number 690, Foster Mom. Try to act moved.",
+      "Three legs, one paw for you.",
+      "Big dog, coming through.",
+      "I'm just happy to be in the pack!"
+    ] },
+    { name: "Bella", art: "bella", color: "#c9a6f2", tier: "fave", places: ["in", "pa"], lines: [
+      "FOOOOOOOOD!",
+      "FOOOOOOOOD! Oh. Hi, Mom. FOOOOOOOOD!",
+      "Waaaterrrr... That's me being subtle.",
+      "Welcome to the store. Treats go right here, in my mouth.",
+      "I'd move, Mom, but I've decided not to.",
+      "People come from all over to see me. They bring snacks.",
+      "You solved it! That calls for FOOOOOOOOD!"
+    ] },
+    { name: "Bernard", art: "bernard", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Run? Did someone say run? Nobody did? RUN!",
+      "Foster Mom! Hi! Around the block! Now?",
+      "I did a lap while you were thinking.",
+      "That was great! Let's celebrate by running.",
+      "My eyes get like this when I'm happy. So, always.",
+      "Skinny dog, big plans, zero brakes."
+    ] },
+    { name: "Buttercup", art: "buttercup", color: "#c9a6f2", tier: "fave", places: ["in", "oh"], lines: [
+      "I saved you a grape. It's in my face.",
+      "Don't check my pouch. There's definitely no banana.",
+      "Vegetables? For me? Don't mind if I do.",
+      "Good job, Mom! I'll store that in my cheeks for later.",
+      "Psst. The strawberry stash is full. We're rich.",
+      "You do squares, I do fruit logistics.",
+      "I'd share my snacks, but then they'd be out of my face."
+    ] },
+    { name: "Carlton", art: "carlton", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "Oh. Hi. Is it okay if I watch?",
+      "You did good, Foster Mom. I wagged. Did you see?",
+      "I like it here.",
+      "I came out from behind the couch for this.",
+      "I'm getting braver. Look, I said a thing."
+    ] },
+    { name: "Charley", art: "charley", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
+      "Charley's here. You're welcome.",
+      "Good news, Mom. You're cooler just for knowing me.",
+      "Every dog in this puzzle is going to follow me. Watch.",
+      "Finish this one and we'll go for a hike.",
+      "Is that water? Tell me that's water. I'm jumping in.",
+      "Hey, you okay? I'm right here.",
+      "Nice one! I love watching you win.",
+      "Chase me, everybody. Stay behind me, though."
+    ] },
+    { name: "Chaz", art: "chaz", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Don't mind me. I'm retired.",
+      "Take all the time you like. I've got nothing but.",
+      "Lovely work, Foster Mom. I watched most of it awake.",
+      "Back at the home we'd call that a big day.",
+      "I'm a good boy. Have been for ages.",
+      "Wake me when it's snack time."
+    ] },
+    { name: "Clyde", art: "clyde", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
+      "My bowl's empty. Yes, I know I just ate.",
+      "I threw up. Unrelated: I'm hungry again.",
+      "I was here first. Just so everyone's clear.",
+      "Good job, Mom. Now do one that dispenses food.",
+      "I love you best. Don't tell the others. Actually, tell them.",
+      "You're spending a lot of time on squares that aren't kibble.",
+      "I'd help, but I'm saving my energy for dinner.",
+      "I ate until I couldn't. Then I could again. Resilience."
+    ] },
+    { name: "Crosby", art: "crosby", color: "#c9a6f2", tier: "fave", places: ["pa"], lines: [
+      "Stand back, Foster Mom. I've got this square.",
+      "Three pounds of pure fight!",
+      "You won! I helped by being enormous.",
+      "Point me at the problem. Lower. Lower. There."
+    ] },
+    { name: "Daisy", art: "daisy", color: "#c9a6f2", tier: "fave", places: ["oh", "wi"], lines: [
+      "The D Train is coming through!",
+      "There was a blinking light. What did I miss?",
+      "I brought you some drool. It's on the ceiling now.",
+      "I want to be on your lap. So that's happening.",
+      "You did it! I think. What did you do?",
+      "Snuggle time. This is not a request the train can cancel.",
+      "Hi, Mom! Hi. Were we doing something?",
+      "I shook my head. You should check the walls."
+    ] },
+    { name: "Dorothy", art: "dorothy", color: "#c9a6f2", tier: "good", places: ["pa"], lines: [
+      "I am magnificent, and also here!",
+      "Fear not! I have pecked the danger.",
+      "COCK A DOODLE CONGRATULATIONS!",
+      "Behold my feathers. Now behold your square.",
+      "Bravest bird in the yard. Ask me. I'll tell you."
+    ] },
+    { name: "Duke", art: "duke", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
+    { name: "Ellie", art: "ellie", color: "#c9a6f2", tier: "rare", places: ["in", "wi"], lines: [
+      "Hey Ellie! That's me! Hey Ellie!",
+      "KAAAAY! KAY! Look what Mom did!",
+      "This calls for a dance. Everything calls for a dance.",
+      "Ellie! Ellie's here! Start the party!"
+    ] },
+    { name: "Flippy", art: "flippy", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "Hi, Foster Mom! Happy to be here.",
+      "You go first. No, you. I insist.",
+      "I'm Flippy now. Felipe never got invited anywhere.",
+      "You're in charge. Everybody's in charge. Great system.",
+      "Good job! I'm on my back about it."
+    ] },
+    { name: "Howard", art: "howard", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [
+      "HAHAHAHA! Oh, we haven't started yet.",
+      "Come closer, Mom. Closer. HAHAHA!",
+      "Nice move. I'd bite it.",
+      "I don't get the joke either. HAHAHA!",
+      "I mumbled something funny earlier. You had to be there."
+    ] },
+    { name: "Jack", art: "jack", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
+    { name: "Kelsey", art: "kelsey", color: "#c9a6f2", tier: "good", places: ["in", "oh", "wi"], lines: [
+      "Say it in the voice, Mom. You know the voice.",
+      "Dance dance? Fine. But only because it's you.",
+      "Ooh, one square. Alert the media.",
+      "I'd applaud, but I'm a bird.",
+      "That was good. I'm as surprised as anyone.",
+      "You're my favorite person. Don't make it weird."
+    ] },
+    { name: "Kody", art: "kody", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
+      "Where's Charley? I'll do whatever he's doing.",
+      "I was watching you. From around the corner. Normal stuff.",
+      "I found some water. You know what I did.",
+      "Charley says nice job. So I also say nice job.",
+      "Don't turn around. I'm not doing anything weird.",
+      "I'd solve it, but I'm following someone.",
+      "Creeper? I prefer quiet enthusiast."
+    ] },
+    { name: "Lucy", art: "lucy", color: "#c9a6f2", tier: "fave", places: ["oh", "wi", "pa"], lines: [
+      "Behold, I struggle. Is anyone filming?",
+      "I have only three legs and SO much talent.",
+      "I was fine a second ago. Now that you're looking, I'm a struggle.",
+      "Call me Lucifer. Or Fur. Call me often.",
+      "Have you seen me today? I have. In the mirror. Stunning.",
+      "I'm collecting for charity. Get those bills out, people!",
+      "Barack Obama wrote two books. I ate both.",
+      "You won? Lovely. Let's talk about my performance."
+    ] },
+    { name: "Meathead", art: "meathead", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "YEAH, Foster Mom! Crushing it!",
+      "One more level! You've got another rep in you!",
+      "Do you even solve? You do! I'm so proud!",
+      "I've been lifting. Mostly sticks. BIG sticks.",
+      "Any chicks around? Asking for my whole self.",
+      "Great form on that square, seriously."
+    ] },
+    { name: "Mollie", art: "mollie", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Has anyone seen a rogue kitten? I'm on the case!",
+      "You could set a dinner plate on my back. Please fill it.",
+      "Did someone say snacks? I am extremely fluffy.",
+      "Jolly good show, Foster Mom!",
+      "I found a kitten! Or a sock. Big day either way.",
+      "Collie on duty, and having a wonderful time."
+    ] },
+    { name: "Oliver", art: "oliver", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [] },
+    { name: "Otis", art: "otis", color: "#c9a6f2", tier: "rare", places: ["in", "oh"], lines: [
+      "Watch this trick!",
+      "I'm doing my scary dance. Be scared. Give me stuff.",
+      "Shotgun! I ride in the front.",
+      "Kiss? Kiss. Might be a bite. Kiss!",
+      "I'm a charmer. Check your fingers anyway."
+    ] },
+    { name: "Peggy", art: "peggy", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
+      "Hi! I don't know you, and I love you!",
+      "I was built from spare parts. Great parts. Wrong order.",
+      "Snnnrrk. I'm awake. That's just how I sound.",
+      "It's not sleep apnea. It's just plain apnea.",
+      "Eat, nap, repeat. You're welcome to join.",
+      "Take me anywhere, Mom. I'm great at parties.",
+      "Is your dealer here? Asking for no reason. Snrrk.",
+      "I'm not saying I have the munchies. I'm saying all snacks.",
+      "95% fat and 5% bunions!"
+    ] },
+    { name: "Petey", art: "petey", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [] },
+    { name: "Randy", art: "randy", color: "#c9a6f2", tier: "rare", places: ["pa"], lines: [
+      "Business up front. Rooster in the back.",
+      "You're welcome for the hair.",
+      "I knew the answer. I chose not to say.",
+      "I challenged the hint button. I'm winning.",
+      "No comb. Don't need one. Look at this flow."
+    ] },
+    { name: "Rex", art: "rex", color: "#c9a6f2", tier: "fave", places: ["in", "pa"], lines: [
+      "You're back! I was so worried! It was four seconds!",
+      "Don't leave. I'll come with. I'll be so small.",
+      "I'm fifteen pounds of pure zoom.",
+      "I am no longer allowed near the stove.",
+      "Snuggle break! Quick! I've got laps to run after.",
+      "You did it! I'm running about it!"
+    ] },
+    { name: "Rikki", art: "rikki", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
+      "Who goes there? Do you have a hot dog?",
+      "This is my space. Rent is one hot dog.",
+      "I'll allow it, Mom. I'm always watching the door.",
+      "My tail is wagging. That's off the record.",
+      "Very smart move. I'd know. I'm very smart.",
+      "I made a perfect circle out back. Don't go look.",
+      "For a hot dog, I saw nothing."
+    ] },
+    { name: "Roger", art: "rogerbird", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [] },
+    { name: "Roger", art: "rogerdog", color: "#c9a6f2", tier: "good", places: ["in", "pa"], lines: [
+      "I'm doing dog. How am I doing?",
+      "Is there whipped cream? I'd do anything. Maybe not sit.",
+      "Bark? Is that the one? Bark.",
+      "You saved me, Mom. Now save me some whipped cream.",
+      "I tried to fetch your answer. I brought back a leaf.",
+      "I love you a whole lot. I'm sure that's a dog thing."
+    ] },
+    { name: "Rufus", art: "rufus", color: "#c9a6f2", tier: "rare", places: ["in", "wi"], lines: [
+      "You said sit. I heard party.",
+      "I'm not listening, but I'm having a great time!",
+      "Short legs, extra skin, no rules.",
+      "Look at this face, Foster Mom. You can't be mad.",
+      "I knocked something over in your honor!"
+    ] },
+    { name: "Simon", art: "simon", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
+    { name: "Stanley", art: "stanley", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Yes, I look like Charley. I am the handsome one.",
+      "A splendid move, Foster Mom. Carry on.",
+      "I shall supervise from a reclined position.",
+      "Huh. I appear to be winning with you.",
+      "Once I was on my back and... never mind. Huh.",
+      "Regal, relaxed, and only occasionally damp."
+    ] },
+    { name: "Ted", art: "ted", color: "#c9a6f2", tier: "good", places: ["wi", "pa"], lines: [
+      "Is this a puzzle or can we cuddle? Both? Both.",
+      "I'm on your lap now. Play around me.",
+      "Good job. You've earned a snack. Bring me one too.",
+      "Clyde says there's food. I'm here to confirm.",
+      "You're warm. I'm staying.",
+      "Eat, cuddle, cheer you on. Full schedule."
+    ] },
+    { name: "Toby", art: "toby", color: "#c9a6f2", tier: "good", places: ["oh", "wi"], lines: [] },
+    { name: "Tyson", art: "tyson", color: "#c9a6f2", tier: "rare", places: ["in", "pa"], lines: [
+      "Good. You didn't quit. I like that.",
+      "New friend? Get over here.",
+      "I don't tolerate nonsense. That wasn't nonsense.",
+      "Wanna wrestle after this?",
+      "Solid work, Mom."
+    ] },
+    { name: "Victor", art: "victor", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "...Huh? Oh. Congratulations.",
+      "I was out in space. It's nice. Big.",
+      "Tall dog, floppy ears, coming through.",
+      "Are we eating? I could eat. Again.",
+      "I stood here the whole time, stoically."
+    ] },
+    { name: "Waylon", art: "waylon", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Foster Mom! I brought all of me for cuddles!",
+      "Lab manners, Rottweiler volume. WOOF!",
+      "Smart move! I saw that.",
+      "Scoot over. I'm a lap dog now.",
+      "Keep going, I'm right here being huge and helpful.",
+      "I love you this much. It's a big dog's much."
+    ] },
+    { name: "Zack", art: "zack", color: "#c9a6f2", tier: "good", places: ["oh", "wi"], lines: [
+      "Hi, Mom. I like you. From right here.",
+      "Is that a McDonald's bag? Asking sweetly.",
+      "One cheeseburger per solved puzzle. That's the deal.",
+      "My wing does its own thing. So do I.",
+      "Nice work. I'm not much for hands, but high wing."
+    ] }
   ],
+
+  /* Who is on an n by n board, besides the three "always": [faves, goods, rares]. Rares start at 8 by 8. */
+  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 0.45, winChance: 0.6 },
+
+  /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
+  places: [
+    { id: "in", name: "Indiana", scenes: ["in_buffalo", "in_depot", "in_jars"] },
+    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_locks", "oh_birches"] },
+    { id: "wi", name: "Wisconsin", scenes: ["wi_mill", "wi_hearthstone", "wi_lake"] },
+    { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge"] }
+  ],
+
+  /* Petey: pops up after some wrong guesses, gloats and bolts. */
+  gag: { enabled: true, name: "Petey", art: "petey", places: ["oh"], chance: 0.35, lines: ["WRONG! Catch me if you can!", "Ha! Nope. Bye!", "Come get me. Closer. Closer. NOPE!", "I saw that. I'm telling everyone. Zoom!", "Wrong square, slowpoke. See ya!"] },
   photoShape: "rounded",
 
   /* ---------- The hosts: Cunty and Tiddies heckle, Gene barges in ---------- */
@@ -181,29 +448,54 @@ window.CONFIG = {
       crosby: {f: 520, d: 0.3, g: 1, style: "bark"},
       duke: {f: 180, d: 0.5, g: 1, style: "bark"},
       flippy: {f: 240, d: 0.4, g: 1, style: "bark"},
-      maggie: {f: 380, d: 0.32, g: 1, style: "bark"},
       mollie: {f: 190, d: 0.45, g: 1, style: "bark"},
       stanley: {f: 240, d: 0.4, g: 1, style: "bark"},
       victor: {f: 110, d: 0.6, g: 1.2, style: "bark"},
-      waylon: {f: 170, d: 0.5, g: 1, style: "bark"}
+      waylon: {f: 170, d: 0.5, g: 1, style: "bark"},
+      bella: {f: 230, d: 0.55, g: 1.2, style: "bark"},
+      charley: {f: 240, d: 0.4, g: 1, style: "bark"},
+      daisy: {f: 140, d: 0.55, g: 1.2, style: "bark"},
+      kody: {f: 330, d: 0.35, g: 1, style: "bark"},
+      lucy: {f: 360, d: 0.4, g: 1, style: "bark"},
+      peggy: {f: 380, d: 0.3, g: 1, style: "bark"},
+      rex: {f: 560, d: 0.25, g: 1, style: "bark"},
+      rikki: {f: 300, d: 0.4, g: 1, style: "bark"},
+      rogerdog: {f: 200, d: 0.45, g: 1, style: "bark"},
+      tyson: {f: 160, d: 0.5, g: 1.1, style: "bark"},
+      chaz: {f: 130, d: 0.6, g: 0.9, style: "bark"},
+      rufus: {f: 280, d: 0.4, g: 1.1, style: "bark"},
+      petey: {f: 480, d: 0.28, g: 1, style: "bark"},
+      archie: {f: 190, d: 0.45, g: 1, style: "bark"},
+      carlton: {f: 170, d: 0.4, g: 0.7, style: "bark"},
+      meathead: {f: 210, d: 0.45, g: 1.2, style: "bark"},
+      buttercup: {f: 1400, d: 0.3, g: 0.9, style: "squeak"},
+      dorothy: {f: 620, d: 0.7, g: 1, style: "squawk"},
+      randy: {f: 480, d: 0.7, g: 1, style: "squawk"},
+      ellie: {f: 900, d: 0.5, g: 1, style: "squawk"},
+      howard: {f: 1100, d: 0.45, g: 0.9, style: "squawk"},
+      kelsey: {f: 1000, d: 0.4, g: 0.9, style: "squawk"},
+      otis: {f: 1500, d: 0.4, g: 1, style: "chirp"},
+      zack: {f: 600, d: 0.55, g: 1, style: "squawk"},
+      clyde: {f: 430, d: 0.45, g: 1, bend: 1.2},
+      ted: {f: 400, d: 0.45, g: 1, bend: 1.2},
+      simon: {f: 1600, d: 0.35, g: 0.9, style: "chirp"}
     },
     sadVoices: ["cunty", "tiddies", "gene"]
   },
 
-  /* ---------- Cameos: a chance after each round that a visiting dog takes the bubble ---------- */
+  /* ---------- Cameos: a chance after each round that a visiting dog from that state takes the bubble ---------- */
   cameos: [
-    { name: "Ada", art: "ada", chance: 0.03, hash: "ada", line: "Hi, Mom! Just passing through." },
-    { name: "Annie", art: "annie", chance: 0.03, hash: "annie", line: "Wrinkles are a lifestyle, Mom." },
-    { name: "Bear", art: "bear", chance: 0.03, hash: "bear", line: "Big dog, coming through." },
-    { name: "Bernard", art: "bernard", chance: 0.03, hash: "bernard", line: "Three colors and all of them handsome." },
-    { name: "Crosby", art: "crosby", chance: 0.03, hash: "crosby", line: "Small, but I have opinions." },
-    { name: "Duke", art: "duke", chance: 0.03, hash: "duke", line: "Hi, Mom! Don't mind me." },
-    { name: "Flippy", art: "flippy", chance: 0.03, hash: "flippy", line: "Hi, Mom! Happy to be here." },
-    { name: "Maggie", art: "maggie", chance: 0.03, hash: "maggie", line: "Small, spotted and here." },
-    { name: "Mollie", art: "mollie", chance: 0.03, hash: "mollie", line: "Did someone say snacks? I am extremely fluffy." },
-    { name: "Stanley", art: "stanley", chance: 0.03, hash: "stanley", line: "Yes, I look like Charley. I am the handsome one." },
-    { name: "Victor", art: "victor", chance: 0.03, hash: "victor", line: "Tall dog, floppy ears, coming through." },
-    { name: "Waylon", art: "waylon", chance: 0.03, hash: "waylon", line: "Hi, Mom! Keep going, I'm just visiting." }
+    { name: "Ada", art: "ada", places: ["in"], chance: 0.03, hash: "ada", line: "Hi, Foster Mom! Just passing through." },
+    { name: "Annie", art: "annie", places: ["in", "oh"], chance: 0.03, hash: "annie" },
+    { name: "Bear", art: "bear", places: ["oh"], chance: 0.03, hash: "bear" },
+    { name: "Bernard", art: "bernard", places: ["oh"], chance: 0.03, hash: "bernard" },
+    { name: "Crosby", art: "crosby", places: ["pa"], chance: 0.03, hash: "crosby" },
+    { name: "Duke", art: "duke", places: ["in"], chance: 0.03, hash: "duke", line: "Hi, Foster Mom! Don't mind me." },
+    { name: "Flippy", art: "flippy", places: ["oh"], chance: 0.03, hash: "flippy" },
+    { name: "Mollie", art: "mollie", places: ["oh"], chance: 0.03, hash: "mollie" },
+    { name: "Stanley", art: "stanley", places: ["oh"], chance: 0.03, hash: "stanley" },
+    { name: "Victor", art: "victor", places: ["oh"], chance: 0.03, hash: "victor" },
+    { name: "Waylon", art: "waylon", places: ["oh"], chance: 0.03, hash: "waylon" }
   ],
 
   rare: { enabled: false, name: "Gene", art: "gene", chance: 0.001, hash: "rare", line: "Wait, *Gene* is on the board?!" },
