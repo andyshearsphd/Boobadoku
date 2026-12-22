@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v20** (shown on the front screen), built on doku-engine **1.12.0** (recorded in `engine/VERSION`).
+**Version: v21** (shown on the front screen), built on doku-engine **1.13.0** (recorded in `engine/VERSION`).
 
 ## The cast
 
@@ -31,7 +31,7 @@ Gene has two drawings: `gene` (underbite, on the board) and `geneyell` (whenever
 
 ## Versions
 
-The game's own version is `build` in `config.js`. It goes up on every push and is shown under the subtitle on the front screen next to the engine version, so a phone showing an old number has an old copy. iPhone Home Screen shortcuts cache old versions: after an update, delete the shortcut and add it again.
+The game's own version is `build` in `config.js`. It goes up on every push and is shown under the subtitle on the front screen next to the engine version, so a phone showing an old number has an old copy. The game notices a new build when opened and reloads itself. Do not delete the Home Screen shortcut to update: that can erase saved progress. To move progress, use Settings, Move progress.
 
 ## Rules
 

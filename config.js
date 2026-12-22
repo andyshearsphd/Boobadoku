@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v20",
+  build: "v21",
   showVersion: true,
 
   title: "Boobadoku",
