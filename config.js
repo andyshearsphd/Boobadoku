@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v19",
+  build: "v20",
   showVersion: true,
 
   title: "Boobadoku",
@@ -54,10 +54,9 @@ window.CONFIG = {
     { name: "Cunty", art: "cunty", tier: "always" },
     { name: "Gene", art: "gene", tier: "always" },
     { name: "Tiddies", art: "tiddies", tier: "always" },
-    { name: "Ada", art: "ada", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
-    { name: "Annie", art: "annie", color: "#c9a6f2", tier: "good", places: ["in", "oh"], lines: [
+    { name: "Ada", art: "ada", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Hi, Foster Mom! Is this a snuggling square?", "Watch the elbows. Here comes a cuddle!", "Did somebody say snack? I'm already here.", "Found my spot! Now where's yours?"], winLines: ["You did it! Celebration snuggles. Brace yourself."] },
+    { name: "Annie", art: "annie", color: "#c9a6f2", tier: "good", places: ["in", "oh"], winLines: ["Again! Again! Let's do another one!"], lines: [
       "I figured it out already. Take your time, Foster Mom!",
-      "Again! Again! Let's do another one!",
       "Good girl reporting for duty.",
       "I brought my wrinkles. All the good ones.",
       "I've got energy. Where do you want it?"
@@ -75,20 +74,18 @@ window.CONFIG = {
       "Big dog, coming through.",
       "I'm just happy to be in the pack!"
     ] },
-    { name: "Bella", art: "bella", color: "#c9a6f2", tier: "fave", places: ["in", "pa"], lines: [
+    { name: "Bella", art: "bella", color: "#c9a6f2", tier: "fave", places: ["in", "pa"], winLines: ["You solved it! That calls for FOOOOOOOOD!"], lines: [
       "FOOOOOOOOD!",
       "FOOOOOOOOD! Oh. Hi, Mom. FOOOOOOOOD!",
       "Waaaterrrr... That's me being subtle.",
       "Welcome to the store. Treats go right here, in my mouth.",
       "I'd move, Mom, but I've decided not to.",
-      "People come from all over to see me. They bring snacks.",
-      "You solved it! That calls for FOOOOOOOOD!"
+      "People come from all over to see me. They bring snacks."
     ] },
-    { name: "Bernard", art: "bernard", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+    { name: "Bernard", art: "bernard", color: "#c9a6f2", tier: "good", places: ["oh"], winLines: ["That was great! Let's celebrate by running."], lines: [
       "Run? Did someone say run? Nobody did? RUN!",
       "Foster Mom! Hi! Around the block! Now?",
       "I did a lap while you were thinking.",
-      "That was great! Let's celebrate by running.",
       "My eyes get like this when I'm happy. So, always.",
       "Skinny dog, big plans, zero brakes."
     ] },
@@ -108,14 +105,13 @@ window.CONFIG = {
       "I came out from behind the couch for this.",
       "I'm getting braver. Look, I said a thing."
     ] },
-    { name: "Charley", art: "charley", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
+    { name: "Charley", art: "charley", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], winLines: ["Nice one! I love watching you win."], lines: [
       "Charley's here. You're welcome.",
       "Good news, Mom. You're cooler just for knowing me.",
       "Every dog in this puzzle is going to follow me. Watch.",
       "Finish this one and we'll go for a hike.",
       "Is that water? Tell me that's water. I'm jumping in.",
       "Hey, you okay? I'm right here.",
-      "Nice one! I love watching you win.",
       "Chase me, everybody. Stay behind me, though."
     ] },
     { name: "Chaz", art: "chaz", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
@@ -126,43 +122,39 @@ window.CONFIG = {
       "I'm a good boy. Have been for ages.",
       "Wake me when it's snack time."
     ] },
-    { name: "Clyde", art: "clyde", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
+    { name: "Clyde", art: "clyde", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], winLines: ["Good job, Mom. Now do one that dispenses food."], lines: [
       "My bowl's empty. Yes, I know I just ate.",
       "I threw up. Unrelated: I'm hungry again.",
       "I was here first. Just so everyone's clear.",
-      "Good job, Mom. Now do one that dispenses food.",
       "I love you best. Don't tell the others. Actually, tell them.",
       "You're spending a lot of time on squares that aren't kibble.",
       "I'd help, but I'm saving my energy for dinner.",
       "I ate until I couldn't. Then I could again. Resilience."
     ] },
-    { name: "Crosby", art: "crosby", color: "#c9a6f2", tier: "fave", places: ["pa"], lines: [
+    { name: "Crosby", art: "crosby", color: "#c9a6f2", tier: "fave", places: ["pa"], winLines: ["You won! I helped by being enormous."], lines: [
       "Stand back, Foster Mom. I've got this square.",
       "Three pounds of pure fight!",
-      "You won! I helped by being enormous.",
       "Point me at the problem. Lower. Lower. There.",
       "Did you feel the ground shake? That was me.",
       "I've bitten off bigger squares than that.",
       "Nobody panic. The big guy's here."
     ] },
-    { name: "Daisy", art: "daisy", color: "#c9a6f2", tier: "fave", places: ["oh", "wi"], lines: [
+    { name: "Daisy", art: "daisy", color: "#c9a6f2", tier: "fave", places: ["oh", "wi"], winLines: ["You did it! I think. What did you do?"], lines: [
       "The D Train is coming through!",
       "There was a blinking light. What did I miss?",
       "I brought you some drool. It's on the ceiling now.",
       "I want to be on your lap. So that's happening.",
-      "You did it! I think. What did you do?",
       "Snuggle time. This is not a request the train can cancel.",
       "Hi, Mom! Hi. Were we doing something?",
       "I shook my head. You should check the walls."
     ] },
-    { name: "Dorothy", art: "dorothy", color: "#c9a6f2", tier: "good", places: ["pa"], lines: [
+    { name: "Dorothy", art: "dorothy", color: "#c9a6f2", tier: "good", places: ["pa"], winLines: ["COCK A DOODLE CONGRATULATIONS!"], lines: [
       "I am magnificent, and also here!",
       "Fear not! I have pecked the danger.",
-      "COCK A DOODLE CONGRATULATIONS!",
       "Behold my feathers. Now behold your square.",
       "Bravest bird in the yard. Ask me. I'll tell you."
     ] },
-    { name: "Duke", art: "duke", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
+    { name: "Duke", art: "duke", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Ready when you are, Foster Mom.", "Shop dog on duty. This square checks out.", "Good spot. I'd have picked it too.", "I can sit. I can stay. I can cheer."], winLines: ["Nicely done, Foster Mom. Very smart work."] },
     { name: "Ellie", art: "ellie", color: "#c9a6f2", tier: "rare", places: ["in", "wi"], lines: [
       "Hey Ellie! That's me! Hey Ellie!",
       "KAAAAY! KAY! Look what Mom did!",
@@ -183,7 +175,7 @@ window.CONFIG = {
       "I don't get the joke either. HAHAHA!",
       "I mumbled something funny earlier. You had to be there."
     ] },
-    { name: "Jack", art: "jack", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
+    { name: "Jack", art: "jack", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["OORAH!", "Hold still, Mom. Is that a mole?"], winLines: ["Puzzle complete! OORAH!"] },
     { name: "Kelsey", art: "kelsey", color: "#c9a6f2", tier: "good", places: ["in", "oh", "wi"], lines: [
       "Say it in the voice, Mom. You know the voice.",
       "Dance dance? Fine. But only because it's you.",
@@ -201,19 +193,17 @@ window.CONFIG = {
       "I'd solve it, but I'm following someone.",
       "Creeper? I prefer quiet enthusiast."
     ] },
-    { name: "Lucy", art: "lucy", color: "#c9a6f2", tier: "fave", places: ["oh", "wi", "pa"], lines: [
+    { name: "Lucy", art: "lucy", color: "#c9a6f2", tier: "fave", places: ["oh", "wi", "pa"], winLines: ["You won? Lovely. Let's talk about my performance."], lines: [
       "Behold, I struggle. Is anyone filming?",
       "I have only three legs and SO much talent.",
       "I was fine a second ago. Now that you're looking, I'm a struggle.",
       "Call me Lucifer. Or Fur. Call me often.",
       "Have you seen me today? I have. In the mirror. Stunning.",
       "I'm collecting for charity. Get those bills out, people!",
-      "Barack Obama wrote two books. I ate both.",
-      "You won? Lovely. Let's talk about my performance."
+      "Barack Obama wrote two books. I ate both."
     ] },
-    { name: "Meathead", art: "meathead", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+    { name: "Meathead", art: "meathead", color: "#c9a6f2", tier: "good", places: ["oh"], winLines: ["One more level! You've got another rep in you!"], lines: [
       "YEAH, Foster Mom! Crushing it!",
-      "One more level! You've got another rep in you!",
       "Do you even solve? You do! I'm so proud!",
       "I've been lifting. Mostly sticks. BIG sticks.",
       "Any chicks around? Asking for my whole self.",
@@ -227,7 +217,7 @@ window.CONFIG = {
       "I found a kitten! Or a sock. Big day either way.",
       "Collie on duty, and having a wonderful time."
     ] },
-    { name: "Oliver", art: "oliver", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [] },
+    { name: "Oliver", art: "oliver", color: "#c9a6f2", tier: "good", places: ["oh"], lines: ["Is there a bat in here? I'm ready.", "Have you seen Clyde? I saved him a spot.", "Ooh, a square! Want to play?", "One head bonk for you. Excellent move."], winLines: ["You did it, Mom! I never doubted you."] },
     { name: "Otis", art: "otis", color: "#c9a6f2", tier: "rare", places: ["in", "oh"], lines: [
       "Watch this trick!",
       "I'm doing my scary dance. Be scared. Give me stuff.",
@@ -246,7 +236,7 @@ window.CONFIG = {
       "I'm not saying I have the munchies. I'm saying all snacks.",
       "95% fat and 5% bunions!"
     ] },
-    { name: "Petey", art: "petey", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [] },
+    { name: "Petey", art: "petey", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: ["Fine. I'll sit here. For now.", "You think this square can hold me?", "Don't get comfy, Foster Mom. I've got exits."] },
     { name: "Randy", art: "randy", color: "#c9a6f2", tier: "rare", places: ["pa"], lines: [
       "Business up front. Rooster in the back.",
       "You're welcome for the hair.",
@@ -254,13 +244,12 @@ window.CONFIG = {
       "I challenged the hint button. I'm winning.",
       "No comb. Don't need one. Look at this flow."
     ] },
-    { name: "Rex", art: "rex", color: "#c9a6f2", tier: "fave", places: ["in", "pa"], lines: [
+    { name: "Rex", art: "rex", color: "#c9a6f2", tier: "fave", places: ["in", "pa"], winLines: ["You did it! I'm running about it!"], lines: [
       "You're back! I was so worried! It was four seconds!",
       "Don't leave. I'll come with. I'll be so small.",
       "I'm fifteen pounds of pure zoom.",
       "I am no longer allowed near the stove.",
-      "Snuggle break! Quick! I've got laps to run after.",
-      "You did it! I'm running about it!"
+      "Snuggle break! Quick! I've got laps to run after."
     ] },
     { name: "Rikki", art: "rikki", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
       "Who goes there? Do you have a hot dog?",
@@ -271,7 +260,7 @@ window.CONFIG = {
       "I made a perfect circle out back. Don't go look.",
       "For a hot dog, I saw nothing."
     ] },
-    { name: "Roger", art: "rogerbird", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [] },
+    { name: "Roger", art: "rogerbird", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: ["Doot doot doo!", "Sing with me, Mom. You know this one.", "I brought you a snack. Open up.", "Dancing in my square. Do not interrupt.", "Good choice. Obviously. It's me.", "I'd move over, but no."], winLines: ["DOOT DOOT! Victory song! Join in, Mom."] },
     { name: "Roger", art: "rogerdog", color: "#c9a6f2", tier: "good", places: ["in", "pa"], lines: [
       "I'm doing dog. How am I doing?",
       "Is there whipped cream? I'd do anything. Maybe not sit.",
@@ -287,7 +276,7 @@ window.CONFIG = {
       "Look at this face, Foster Mom. You can't be mad.",
       "I knocked something over in your honor!"
     ] },
-    { name: "Simon", art: "simon", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [] },
+    { name: "Simon", art: "simon", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Se\u00f1or Simon Bolivar, at your service!", "Watch this! Ta da!", "Is Otis here? We have plans.", "Full name, please. It's a formal square."], winLines: ["Bravo, Mom! Se\u00f1or Simon Bolivar approves."] },
     { name: "Stanley", art: "stanley", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
       "Yes, I look like Charley. I am the handsome one.",
       "A splendid move, Foster Mom. Carry on.",
@@ -304,7 +293,7 @@ window.CONFIG = {
       "You're warm. I'm staying.",
       "Eat, cuddle, cheer you on. Full schedule."
     ] },
-    { name: "Toby", art: "toby", color: "#c9a6f2", tier: "good", places: ["oh", "wi"], lines: [] },
+    { name: "Toby", art: "toby", color: "#c9a6f2", tier: "good", places: ["oh", "wi"], lines: ["Hi, Foster Mom! Let's chat.", "Scritches go right here.", "Is that a walnut? Tell me it's a walnut."], winLines: ["Hooray, Foster Mom! Walnuts for everybody!"] },
     { name: "Tyson", art: "tyson", color: "#c9a6f2", tier: "rare", places: ["in", "pa"], lines: [
       "Good. You didn't quit. I like that.",
       "New friend? Get over here.",
@@ -312,8 +301,7 @@ window.CONFIG = {
       "Wanna wrestle after this?",
       "Solid work, Mom."
     ] },
-    { name: "Victor", art: "victor", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
-      "...Huh? Oh. Congratulations.",
+    { name: "Victor", art: "victor", color: "#c9a6f2", tier: "rare", places: ["oh"], winLines: ["...Huh? Oh. Congratulations."], lines: [
       "I was out in space. It's nice. Big.",
       "Tall dog, floppy ears, coming through.",
       "Are we eating? I could eat. Again.",
@@ -337,7 +325,7 @@ window.CONFIG = {
   ],
 
   /* Who is on an n by n board, besides the three "always": [faves, goods, rares]. Rares start at 8 by 8. */
-  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 0.45, winChance: 0.6 },
+  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 1, winChance: 0.15 },
 
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
