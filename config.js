@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v17",
+  build: "v18",
   showVersion: true,
 
   title: "Boobadoku",
@@ -503,7 +503,7 @@ window.CONFIG = {
 
   rare: { enabled: false, name: "Gene", art: "gene", chance: 0.001, hash: "rare", line: "Wait, *Gene* is on the board?!" },
 
-  about: { photo: "assets/about.jpg?v=17", caption: "", paragraphs: [
+  about: { photo: "assets/about.jpg?v=17", caption: "Boobadoo (“Mom”)", paragraphs: [
     "Boobadoku is a Meowdoku tribute created to honor Cunty, Tiddies and Gene, our dysfunctional crew of critters, and a lifetime of crews just like them.",
     "But really, Boobadoku is about my beloved wife and partner of 23 years, my Boobadoo. My meanol.",
     "I loooooooooooove you, Booba!"
