@@ -99,11 +99,38 @@ A.bella = dog({ id: 'bella', fur: '#c0623a', ear: 'semi', earFill: '#8f3a1c', mu
 A.rogerdog = dog({ id: 'rogerdog', fur: '#2b2830', ear: 'drop', earFill: '#222028', muzzle: '#3a3640', mrx: 18, mry: 14, nose: '#0f0e12', eyeCol: '#5a3a1e',
   head: 'M11 50 Q11 20 50 20 Q89 20 89 50 Q89 75 69 86 Q59 91 50 91 Q41 91 31 86 Q11 75 11 50 Z',
   marks: '<path d="M44 20 Q50 30 56 20Z" fill="#3a3640"/>', brows: '<ellipse cx="34" cy="38" rx="4.4" ry="3" fill="#4a4552"/><ellipse cx="66" cy="38" rx="4.4" ry="3" fill="#4a4552"/>', whisk: '<path d="M30 70 L12 67 M30 75 L13 79 M70 70 L88 67 M70 75 L87 79" stroke="#8d88a0" stroke-width="2" stroke-linecap="round"/>' });
-A.gene = dog({ id: 'gene', fur: '#d1a463', ear: 'small', earFill: '#26222b', muzzle: '#fffaf0', mrx: 22, mry: 15, nose: '#14121a', nrx: 9, mouth: 'open',
-  head: 'M7 50 Q7 18 50 18 Q93 18 93 50 Q93 76 72 88 Q60 94 50 94 Q40 94 28 88 Q7 76 7 50 Z',
-  marks: '<path d="M44 18 Q50 40 47 62 L53 62 Q50 40 56 18Z" fill="#fffaf0"/><ellipse cx="22" cy="48" rx="10" ry="9" fill="#26222b"/>', ex: 21, ey: 44, er: 5.4,
-  brows: '<path d="M22 32 L40 38 M78 32 L60 38" stroke="#26222b" stroke-width="4" stroke-linecap="round"/>',
-  jowl: '<path d="M14 72 Q8 94 32 92 Q38 84 34 76 Z" fill="#fffaf0" ' + ST + '/><path d="M86 72 Q92 94 68 92 Q62 84 66 76 Z" fill="#fffaf0" ' + ST + '/>', whisk: '' });
+/* Gene: drawn from photos (black folded ears, eye mask, thin blaze, grizzled muzzle, underbite) */
+A.gene = (function () {
+  var tan = '#c58f55', ear = '#33241f', mask = '#4a352c', muz = '#5a5156', white = '#f7f2ea';
+  var head = 'M13 48 Q13 16 50 15 Q87 16 87 48 Q89 66 86 74 Q82 92 62 95 Q50 98 38 95 Q18 92 14 74 Q11 66 13 48 Z';
+  var s = '';
+  var e = '<path d="M27 21 Q10 12 3 25 Q-4 40 3 56 Q8 62 13 52 Q15 38 30 31 Z" fill="' + ear + '" ' + ST + '/><path d="M20 22 Q8 24 6 40" stroke="#6a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  var eL = '<g class="r-earL">' + e + '</g>', eR = '<g transform="translate(100 0) scale(-1 1)">' + e + '</g>';
+  s += '<path d="' + head + '" fill="' + tan + '"/><clipPath id="hc-gene"><path d="' + head + '"/></clipPath><g clip-path="url(#hc-gene)">';
+  /* dark mask around the eyes */
+  s += '<path d="M19 46 Q23 30 38 34 Q46 40 44 54 Q40 66 28 64 Q17 60 19 46 Z M81 46 Q77 30 62 34 Q54 40 56 54 Q60 66 72 64 Q83 60 81 46 Z" fill="' + mask + '"/>';
+  /* blaze */
+  s += '<path d="M49 15 Q51 30 47 42 Q45 52 39 62 L61 62 Q55 52 53 42 Q49 30 52 15 Z" fill="' + white + '"/>';
+  s += '</g><path d="' + head + '" fill="none" ' + ST + '/>' + eL + eR;
+  /* furrowed forehead */
+  s += '<path d="M42 24 Q45 29 43 34 M58 24 Q55 29 57 34" stroke="#8a5c34" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  /* muzzle: white rim, grizzled centre */
+  s += '<path d="M50 54 Q64 53 71 64 Q82 76 75 87 Q64 93 50 86 Q36 93 25 87 Q18 76 29 64 Q36 53 50 54 Z" fill="' + white + '"/>';
+  s += '<path d="M50 60 Q62 58 69 68 Q79 80 72 86 Q62 90 50 83 Q38 90 28 86 Q21 80 31 68 Q38 58 50 60 Z" fill="' + muz + '"/>';
+  /* big round eyes, looking up */
+  [31, 69].forEach(function (x) {
+    s += '<g class="r-eye"><ellipse cx="' + x + '" cy="47" rx="7.4" ry="7" fill="#fff"/><circle cx="' + x + '" cy="45.8" r="6" fill="#2b1710"/><circle cx="' + (x - 2) + '" cy="43.6" r="2.1" fill="#fff"/></g>';
+  });
+  s += '<path d="M22 37 Q30 31 41 38 M78 37 Q70 31 59 38" stroke="#2c1d18" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M32 86 Q50 80 68 86 Q66 96 50 97 Q34 96 32 86 Z" fill="#3a2a30" ' + ST + '/>';
+    /* the underbite: two little teeth */
+    s += '<path d="M43 87 h6 v-5 q-3 -2 -6 0 Z M51 87 h6 v-5 q-3 -2 -6 0 Z" fill="#fff6d8" stroke="' + ink + '" stroke-width="1"/>';
+    s += '<path d="M33 87 Q50 83 67 87" stroke="#b86a7c" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  /* very large nose */
+  s += '<path d="M33 61 Q37 53 50 54 Q63 53 67 61 Q68 73 58 76 Q53 77 50 73 Q47 77 42 76 Q32 73 33 61 Z" fill="#17131a"/><ellipse cx="41" cy="67" rx="3.6" ry="4.4" fill="#000"/><ellipse cx="59" cy="67" rx="3.6" ry="4.4" fill="#000"/><ellipse cx="44" cy="58" rx="6" ry="2" fill="#fff" opacity=".35"/><path d="M50 73 V81" stroke="#17131a" stroke-width="2"/>';
+  s += '<path d="M29 74 L9 70 M29 79 L10 83 M71 74 L91 70 M71 79 L90 83" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>';
+  return function (anim) { return svg(anim, s); };
+})();
 
 /* CATS */
 function cat(o) {

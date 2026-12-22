@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v9** (shown on the front screen), built on doku-engine **1.8.2** (recorded in `engine/VERSION`).
+**Version: v10** (shown on the front screen), built on doku-engine **1.8.2** (recorded in `engine/VERSION`).
 
 ## The cast
 
@@ -34,5 +34,6 @@ Same as Ruedoku: 3 lives, a hint, combos, colorblind patterns, undo, a daily puz
 
 ## Notes
 
-- Host lines, cameo lines and critter personalities are a first draft and will be refined.
+- Voice: Cunty and Tiddies are sardonic hecklers, Gene is a social bulldozer. Never tease Mom about her weight, her skill as a dog groomer, her care of her pets, or her mental health.
+- Cameo lines and critter personalities are still a first draft.
 - Some animals appear as icons only, with no jokes about them. Their handling is set by the owner.
