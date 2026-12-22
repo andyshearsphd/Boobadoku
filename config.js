@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v12",
+  build: "v13",
   showVersion: true,
 
   title: "Boobadoku",
@@ -140,7 +140,10 @@ window.CONFIG = {
       "Stand back, Foster Mom. I've got this square.",
       "Three pounds of pure fight!",
       "You won! I helped by being enormous.",
-      "Point me at the problem. Lower. Lower. There."
+      "Point me at the problem. Lower. Lower. There.",
+      "Did you feel the ground shake? That was me.",
+      "I've bitten off bigger squares than that.",
+      "Nobody panic. The big guy's here."
     ] },
     { name: "Daisy", art: "daisy", color: "#c9a6f2", tier: "fave", places: ["oh", "wi"], lines: [
       "The D Train is coming through!",
