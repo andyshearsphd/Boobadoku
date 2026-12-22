@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v14",
+  build: "v15",
   showVersion: true,
 
   title: "Boobadoku",
@@ -426,7 +426,7 @@ window.CONFIG = {
           back: ["YOU LEFT! I NOTICED! I TOLD EVERYONE! LOUDLY!", "YOU'RE BACK! I TOOK YOUR SPOT. IT'S MINE NOW.", "FINALLY! I HAVE THINGS TO YELL."],
           place: ["YES! THAT WAS MY IDEA!", "GOOD ONE! GIVE ME THE CREDIT!", "NAILED IT! SPEAKING OF ME, HI!"],
           mark: ["X! PUT ONE ON THE CATS!", "WHY ARE YOU LOOKING THERE? I'M OVER HERE.", "MARK IT! I'D LICK IT BUT IT'S A PHONE."],
-          wrong: ["THAT'S OKAY! LOOK AT MY FACE INSTEAD!"],
+          wrong: ["THAT'S OKAY! LOOK AT MY FACE INSTEAD!", "WRONG! DO IT AGAIN! I LIKED THE NOISE!", "NO! NOT THERE! THERE'S NO ME THERE!", "WRONG! QUICK! BLAME A CAT!"],
           hint: ["ASK ME! ASK ME! I DON'T KNOW! ASK ME ANYWAY!", "THE HINT IS ME. THE ANSWER IS ALSO ME."],
           undo: ["TAKE IT BACK! LIKE I NEVER DO!", "DO IT AGAIN! I LIKE WHEN THINGS MOVE!"],
           idle: ["YOU'RE NOT DOING ANYTHING! GREAT! SCRITCHES!!!!", "HELLO?! I'M BREATHING ON YOU! ON PURPOSE!", "I HAVE CLIMBED INTO YOUR BUSINESS."],
