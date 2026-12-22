@@ -51,7 +51,7 @@ function dog(o) {
   s += '<ellipse cx="50" cy="' + (o.ny || 62) + '" rx="' + (o.nrx || 8) + '" ry="5.4" fill="' + (o.nose || '#2a1d17') + '"/><ellipse cx="47.6" cy="' + ((o.ny || 62) - 1.6) + '" rx="2.4" ry="1.3" fill="#fff" opacity=".55"/>';
   if (o.mouth === 'open') {
     s += '<path d="M36 72 Q50 74 64 72 Q62 90 50 90 Q38 90 36 72 Z" fill="#7a2230" ' + SW + '/><path d="M43 83 Q50 98 57 83 Q50 80 43 83 Z" fill="#ff8fa3" ' + SW + '/><path d="M50 67 L50 72" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>';
-  } else {
+  } else if (o.mouth !== 'none') {
     s += '<path d="M50 67 L50 73 M50 73 Q44 80 37 75 M50 73 Q56 80 63 75" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>';
   }
   if (o.tongue) s += '<path d="M46 78 Q50 91 54 78 Z" fill="#ff8fa3" ' + SW + '/>';
@@ -246,11 +246,11 @@ A.victor = dog({ id: 'victor', fit: 0.93, fitY: 40, fur: '#d2a468', ear: 'flop',
 A.annie = dog({ id: 'annie', fur: '#d9ad6e', ear: 'rose', earFill: '#b98648', muzzle: '#5e3f2c', mrx: 23, mry: 17, nrx: 10, ny: 63, er: 4.6, ey: 47,
   head: 'M13 50 Q13 19 50 19 Q87 19 87 50 Q89 68 80 80 Q68 92 50 92 Q32 92 20 80 Q11 68 13 50 Z',
   wrinkles: '<path d="M32 28 Q50 34 68 28 M37 35 Q50 39 63 35" stroke="#9b6e32" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 40 Q33 36 42 41 M76 40 Q67 36 58 41" stroke="#9b6e32" stroke-width="2.4" fill="none" stroke-linecap="round"/>', extra: '<path d="M50 67 L50 73 M50 73 Q44 80 37 75 M50 73 Q56 80 63 75" fill="none" stroke="#1d120c" stroke-width="2.4" stroke-linecap="round"/>', whisk: TAN });
-A.bernard = dog({ id: 'bernard', fur: '#fbf8f2', ear: 'fold', earFill: '#ece5d8', muzzle: '#fffdfa', mrx: 20, mry: 15, nose: '#2a1d17', nrx: 9, er: 6.4, ey: 46, eyeCol: '#3a2416', tongue: true,
-  head: 'M17 46 Q17 18 50 18 Q83 18 83 46 Q83 68 70 82 Q60 92 50 92 Q40 92 30 82 Q17 68 17 46 Z',
+A.bernard = dog({ id: 'bernard', fur: '#fbf8f2', ear: 'fold', earFill: '#ece5d8', muzzle: '#fffdfa', mrx: 20, mry: 15, nose: '#2a1d17', nrx: 9, er: 6.4, ey: 46, eyeCol: '#3a2416', mouth: 'none',
+  head: 'M17 46 Q17 18 50 18 Q83 18 83 46 Q83 60 77 69 Q82 79 77 87 Q70 94 61 89 Q56 93 50 93 Q44 93 39 89 Q30 94 23 87 Q18 79 23 69 Q17 60 17 46 Z',
   marks: '<ellipse cx="34" cy="46" rx="10.5" ry="10.5" fill="#fff" stroke="#c9c0b2" stroke-width="1.6"/><ellipse cx="66" cy="46" rx="10.5" ry="10.5" fill="#fff" stroke="#c9c0b2" stroke-width="1.6"/>',
   wrinkles: '<path d="M60 58 Q73 59 72 70 Q65 74 58 66 Z" fill="#b07a4a"/>',
-  brows: '<path d="M25 32 Q33 26 42 32 M75 32 Q67 26 58 32" stroke="#a99f92" stroke-width="2.6" fill="none" stroke-linecap="round"/>', jowl: '<path d="M50 72 C44 66 33 68 32 78 C30 90 40 93 44 85 C45 82 46 79 50 77 C54 79 55 82 56 85 C60 93 70 90 68 78 C67 68 56 66 50 72 Z" fill="#fffdfa" stroke="#3b2f4a" stroke-width="2.4" stroke-linejoin="round"/><path d="M50 67 L50 76" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/><g fill="#a99f92"><circle cx="38" cy="77" r="1"/><circle cx="41" cy="80" r="1"/><circle cx="62" cy="77" r="1"/><circle cx="59" cy="80" r="1"/></g>', whisk: '' });
+  brows: '<path d="M25 32 Q33 26 42 32 M75 32 Q67 26 58 32" stroke="#a99f92" stroke-width="2.6" fill="none" stroke-linecap="round"/>', jowl: '<path d="M46 78 Q45 89 50 89 Q55 89 54 78 Z" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="1.6"/><path d="M50 67 L50 75 C48 82 40 86 33 83 C28 81 26 76 27 72 M50 75 C52 82 60 86 67 83 C72 81 74 76 73 72" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/><g fill="#a99f92"><circle cx="36" cy="73" r="1"/><circle cx="39" cy="77" r="1"/><circle cx="34" cy="78" r="1"/><circle cx="64" cy="73" r="1"/><circle cx="61" cy="77" r="1"/><circle cx="66" cy="78" r="1"/></g>', whisk: '' });
 A.flippy = dog({ id: 'flippy', fur: '#2b2830', ear: 'rose', earFill: '#222028', muzzle: '#4a4552', mrx: 19, mry: 14, nose: '#0f0e12', tongue: true, eyeCol: '#5a3a1e',
   head: 'M9 52 Q9 20 50 20 Q91 20 91 52 Q91 76 70 87 Q60 92 50 92 Q40 92 30 87 Q9 76 9 52 Z', whisk: TAN });
 A.duke = dog({ id: 'duke', fur: '#2f2c34', ear: 'drop', earFill: '#26222b', muzzle: '#44404b', mrx: 17, mry: 14, nose: '#0f0e12', eyeCol: '#5a3a1e',
