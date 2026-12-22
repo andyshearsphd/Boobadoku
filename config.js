@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v10",
+  build: "v11",
   showVersion: true,
 
   title: "Boobadoku",
@@ -24,6 +24,19 @@ window.CONFIG = {
     candy: ["#d81b60", "#f4511e", "#f9a825", "#00a896", "#3949ab", "#8e24aa"],
     /* bold jewel region colors, at least 10 */
     palette: ["#ff7a90", "#ffb347", "#ffd93d", "#57cc99", "#2ec4b6", "#4d8bf0", "#9b5de5", "#f15bb5", "#ff9770", "#80ed99"],
+    /* Dark mode: the starting choice, with a switch in Settings. Only what differs from the colors above. */
+    mode: "dark",
+    dark: {
+      background: "#21162e",
+      ink: "#130b1c",
+      accent: "#ff86b3",
+      accent2: "#e8b94a",
+      card: "#352546",
+      gradient: ["#21162e", "#2b1b3b", "#182636"],
+      candy: ["#f0629a", "#f28a55", "#f2bd4e", "#3fc0a6", "#6f8df2", "#ab7cec"],
+      palette: ["#d4607c", "#d98645", "#dcbc55", "#4c9a68", "#46b3b3", "#4a74c4", "#8259c2", "#c26bb8", "#94654e", "#a3bd62"],
+      floaters: ["\u2B50", "\uD83D\uDC3E", "\uD83C\uDF19", "\u2728", "\uD83E\uDDB4"]
+    },
     font: 'ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Helvetica Neue", sans-serif',
     fontFile: "",
     icon: "assets/icon.png"
@@ -134,7 +147,7 @@ window.CONFIG = {
         }
       },
       {
-        name: "Gene", art: "gene",
+        name: "Gene", art: "geneyell",
         weight: 1.6,
         lines: {
           welcome: ["MOVE. I'M HERE. IT'S ABOUT ME NOW.", "MOM! MOM! MOM! HI! LOOK AT ME! MOM!", "WERE THE CATS TALKING? ANYWAY, I'M TALKING."],

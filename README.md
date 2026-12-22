@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v10** (shown on the front screen), built on doku-engine **1.8.2** (recorded in `engine/VERSION`).
+**Version: v11** (shown on the front screen), built on doku-engine **1.10.0** (recorded in `engine/VERSION`).
 
 ## The cast
 
@@ -19,6 +19,12 @@ A critter logic puzzle for phones, built on [doku-engine](https://github.com/and
 | `critters.js` | One drawing per critter (dogs, cats, birds, a rat). Cunty and Tiddies match Ruedoku |
 | `assets/` | Home Screen icon (`icon.png`, `icon-512.png`) |
 | `engine/` | Pinned copy of doku-engine. Only changed on purpose with `sh tools/sync.sh` from a doku-engine checkout |
+
+## Dark mode
+
+The game starts in dark mode. Settings has a Dark mode switch, and the phone remembers the choice. The dark colors are `theme.dark` in `config.js`, and `theme.mode` is the starting look.
+
+Gene has two drawings: `gene` (underbite, on the board) and `geneyell` (whenever he is talking).
 
 ## Versions
 
