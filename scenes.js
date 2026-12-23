@@ -339,6 +339,55 @@ S.oh_ravenna = function () {
   for (i = 0; i < 13; i++) { var bx = 214 + i * 13.500, by = 266 - Math.sin(i / 12 * Math.PI) * 14 + (i % 2) * 2.500; if (bx > 294 && bx < 352) by += 3; bulbs += (DAY ? '' : C(bx, by, 5, cb[i % 5], ' opacity=".3"')) + C(bx, by, DAY ? 1.500 : 2, cb[i % 5]); }
   return wrap({ seed: 141, lst: 22, az: 65 }, h, bulbs + fire + man);
 };
+/* Swensons Drive-In, Akron: the red and white stand, cars with their lights on and a curb server at a dead run */
+S.oh_swensons = function () {
+  var h = '', i;
+  h += tree(150, 306, 15, '#2f5a48') + tree(388, 304, 20, '#2f5a48') + tree(14, 304, 18, '#3b6b55') + R(0, 300, 400, 50, '#4a4a56');
+  /* the stand: brick below, glass all round, a deep red and white roof band */
+  h += R(186, 262, 176, 46, '#f4efe4') + R(186, 292, 176, 16, '#a4553f');
+  for (i = 0; i < 7; i++) if (i !== 3) h += R(192 + i * 24, 269, 20, 21, '#ffd98a') + L('M' + (202 + i * 24) + ' 269 v21', '#f4efe4', 1.4);
+  h += R(264, 266, 20, 42, '#c0201c') + R(267, 269, 14, 25, '#ffd98a');
+  h += P('M170 243 H378 L371 265 H177 Z', '#c8201c') + R(170, 240, 208, 4, '#fffaf0') + R(177, 264, 194, 3, '#fffaf0') +
+    '<text x="274" y="260" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-style="italic" font-weight="900" font-size="17" letter-spacing=".6" fill="' + (DAY ? '#fffaf0' : '#ffe9a8') + '">Swensons</text>';
+  /* parking lines */
+  for (i = 0; i < 6; i++) h += L('M' + (24 + i * 72) + ' 318 l-9 20', '#d8d4c4', 1.8);
+  function car(x, y, c, d) {   /* d: 1 faces right, -1 faces left; the lights are on, which is how you order */
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + d + ' 1)">' + P('M31 -9 L78 -17 V3 L31 -4 Z', '#ffc65a', ' opacity=".22"') + P('M-34 0 V-11 Q-33 -15 -27 -15 L-20 -16 Q-13 -27 -6 -27 H7 Q14 -27 20 -16 L29 -14 Q34 -13 34 -8 V0 Z', c) +
+      P('M-16 -16 Q-10 -24 -5 -24 H-1 V-16 Z M2 -24 H7 Q12 -23 16 -16 H2 Z', '#bcd6e6') + C(-20, 0, 6.5, '#20202c') + C(20, 0, 6.5, '#20202c') + C(-20, 0, 2.6, '#c8ccd4') + C(20, 0, 2.6, '#c8ccd4') + C(32, -9, 2.4, '#ffe9a8') + R(-35, -11, 3, 5, '#d6342c') + '</g>';
+  }
+  h += car(60, 332, '#3f8fa8', 1) + car(346, 334, '#e0a83a', -1);
+  /* the curb server: white shirt, black pants, tray up, at a sprint */
+  h += '<g transform="translate(176 336)">' + L('M0 -18 L10 -10 L6 0 M0 -18 L-8 -9 L-17 -12', '#20202c', 4.4) + L('M5 0.500 h5 M-17 -12 l-2 -4', '#fffaf0', 3) + P('M-5 -17 L-1 -34 Q3 -37 8 -34 L6 -17 Z', '#fffaf0') + L('M3 -31 L-7 -27 L-12 -32', '#fffaf0', 3.6) + L('M5 -32 L14 -30 L17 -38', '#fffaf0', 3.6) + C(17, -39, 1.9, '#e0a880') + C(-12.500, -32.500, 1.9, '#e0a880') +
+    C(6, -41, 5.2, '#e0a880') + P('M0.600 -41 Q0 -48 6.500 -47 Q12 -46.500 11 -42.500 Q6 -45 3 -40 Z', '#5a3426') + R(7, -42, 21, 2.4, '#c8ccd4') + P('M9 -42 q0 -5 4.500 -5 q4.500 0 4.500 5 Z', '#d8923a') + P('M20 -52 h6 l-1 10 h-4 Z', '#f4d0d8') + L('M23.500 -52 l1.500 -5', '#c8201c', 1.4) + '</g>';
+  return wrap({ seed: 57, lst: 14, az: 200 }, h);
+};
+/* Gillett, Pennsylvania, from the top of the mountain: long ridges, the valley road and the farms far below */
+S.pa_gillett = function () {
+  var h = '', i, k = 0;
+  h += P('M0 196 Q60 176 120 188 T240 180 T340 186 T400 178 V350 H0 Z', DAY ? '#7aa6b8' : '#5a5a90') + P('M0 214 Q70 192 140 206 T270 200 T400 204 V350 H0 Z', DAY ? '#558a92' : '#4c5a88') + P('M0 236 Q50 208 128 224 Q170 234 206 236 Q262 214 324 216 Q370 218 400 228 V350 H0 Z', DAY ? '#3f7a62' : '#40587a');
+  /* the valley floor */
+  var top = h; h = '';
+  h += P('M0 256 Q110 234 206 238 Q310 236 400 254 V350 H0 Z', '#6f9a4c');
+  h += P('M112 246 L160 240 L168 252 L104 259 Z', '#c8a850') + P('M166 240 L212 238.500 L218 249 L174 252 Z', '#4f7f3c') + P('M88 262 L166 254 L170 270 L70 278 Z', '#8ab04e') + P('M236 239 L292 241 L306 252 L236 250 Z', '#d8b85a') + P('M298 241 L350 246 L372 258 L314 253 Z', '#5a8a42') + P('M238 253 L310 255 L330 270 L240 269 Z', '#7a5a3c') + P('M320 257 L384 263 L400 276 L340 271 Z', '#9aba54') + P('M20 262 L82 254 L62 276 L0 282 V266 Z', '#4f7f3c');
+  for (i = 0; i < 5; i++) h += L('M' + (246 + i * 14) + ' 254.500 l' + (1 + i * 3) + ' 14', '#96724e', 1.2);
+  h += P('M222 238 Q214 246 224 254 Q234 263 218 274 Q208 284 214 300 H226 Q220 286 230 276 Q244 262 232 253 Q222 246 227 238 Z', '#7fc0e0') + L('M202 238 Q196 250 200 262 Q204 276 188 300', '#d8d0bc', 3.2);
+  /* a farm: red barn, silo, white house */
+  function barn(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + R(17, -22, 7, 22, '#c8ccd4') + '<ellipse cx="20.500" cy="-22" rx="3.500" ry="3" fill="#9aa0ac"/>' + P('M-14 0 V-12 L-10 -18 L0 -22 L10 -18 L14 -12 V0 Z', '#b0302a') + L('M-15.500 -11.500 L-10.500 -18.500 L0 -23 L10.500 -18.500 L15.500 -11.500', '#6a6a74', 2) + R(-5, -10, 10, 10, '#fffaf0') + R(-4, -9, 8, 9, '#8a2420') + L('M-4 -9 L4 0 M4 -9 L-4 0', '#fffaf0', 1.1) + '</g>'; }
+  function house(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + R(-7, -9, 14, 9, '#f4f0e4') + P('M-9 -8.500 L0 -15 L9 -8.500 Z', '#5a6070') + R(-4.500, -6, 3, 3.500, '#ffd98a') + R(1.500, -6, 3, 3.500, '#ffd98a') + '</g>'; }
+  h += barn(286, 267, .72) + house(266, 266, .7) + barn(140, 263, .6) + house(158, 264, .6) + house(186, 250, .45) + house(179, 252, .45) + house(192, 253, .45) + house(344, 258, .45);
+  for (i = 0; i < 26; i++) { var x = (i * 53) % 400, y = 243 + Math.abs(x - 206) * .055 + (i % 4) * 5; if ((x > 100 && x < 165) || (x > 240 && x < 315)) continue; h += C(x, y, 2.2 + i % 3 * .7, ['#2f5a48', '#3f6e50', '#b8702c', '#2f5a48'][i % 4]); }
+  h = top + '<g transform="translate(0 9)">' + h + '</g>';
+  /* the mountaintop: wooded shoulders, a grassy top, ledges, a split rail fence and black-eyed Susans */
+  /* treetops falling away below the edge */
+  [[284, 17, 0], [292, 20, 9], [301, 24, 3]].forEach(function (q, n) { for (i = -1; i < 25; i++) { var px = i * 17 + q[2], dip = Math.max(0, 1 - Math.abs(px - 205) / 205); h += pine(px, q[0] + 8 + dip * 18, q[1] + (i * 7 + n) % 5, [['#4a7a5c', '#54805a', '#c8842c', '#4a7a5c'], ['#3a6a50', '#b0602c', '#3f6e50', '#3a6a50'], ['#2f5a48', '#34624c', '#2a4c3e', '#a85a2c']][n][(i + 4) % 4]); } });
+  h += pine(8, 322, 78, '#2a4c3e') + pine(34, 326, 52, '#2f5a48') + pine(394, 322, 84, '#2a4c3e') + pine(370, 326, 54, '#2f5a48');
+  h += P('M0 318 Q80 316 140 326 L262 330 Q330 318 400 316 V350 H0 Z', '#6f8a48') + P('M138 338 L146 322 L176 314 L232 312 L262 320 L272 334 L250 350 H150 Z', '#8a847c') + P('M146 322 L176 314 L232 312 L262 320 L226 327 L182 328 Z', '#c4beb2') + L('M182 328 L178 350 M226 327 L232 350 M178 339 L230 338', '#6a645c', 1.6);
+  [[92, 332], [120, 334], [64, 331], [36, 329], [8, 327]].forEach(function (q, n) { h += R(q[0] - 2, q[1] - 17, 4.5, 21, '#7a6248'); if (n) h += ''; });
+  h += L('M4 316 L120 324 M4 323 L120 331', '#a08a68', 3);
+  [[284, 336], [292, 330], [304, 337], [318, 330], [332, 335], [346, 326], [360, 333], [376, 326], [388, 334], [300, 344], [326, 343]].forEach(function (q) { h += L('M' + q[0] + ' ' + (q[1] + 8) + ' V' + q[1], '#3f6e30', 1.5) + C(q[0], q[1], 3.8, '#f0b82a') + C(q[0], q[1], 1.6, '#4a2a1a'); });
+  return wrap({ seed: 131, lst: 21, az: 20, dark: true }, h);
+};
+
 /* every scene is drawn for a sunny day or for the night */
 Object.keys(S).forEach(function (k) { var f = S[k]; S[k] = function (dark) { DAY = !dark; return f(); }; });
 window.CRITTERS.scenes = S;
