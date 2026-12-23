@@ -50,12 +50,13 @@ function dog(o) {
   s += eyeDog(o.ex ? 50 - o.ex : 34, o.ey || 49, o.er, o.eyeCol) + eyeDog(o.ex ? 50 + o.ex : 66, o.ey || 49, o.er, o.eyeCol);
   if (o.brows) s += o.brows;
   s += '<ellipse cx="50" cy="' + (o.ny || 62) + '" rx="' + (o.nrx || 8) + '" ry="5.4" fill="' + (o.nose || '#2a1d17') + '"/><ellipse cx="47.6" cy="' + ((o.ny || 62) - 1.6) + '" rx="2.4" ry="1.3" fill="#fff" opacity=".55"/>';
+  /* tongues are tucked in: their top edge follows the mouth and the mouth line is drawn over it */
+  if (o.tongue) s += '<path d="M44 76.8 Q48.6 76 50 72.6 Q51.4 76 56 76.8 Q56.6 88 50 88 Q43.4 88 44 76.8 Z" fill="#ff8fa3" ' + SW + '/>';
   if (o.mouth === 'open') {
     s += '<path d="M36 72 Q50 74 64 72 Q62 90 50 90 Q38 90 36 72 Z" fill="#7a2230" ' + SW + '/><path d="M43 83 Q50 98 57 83 Q50 80 43 83 Z" fill="#ff8fa3" ' + SW + '/><path d="M50 67 L50 72" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>';
   } else if (o.mouth !== 'none') {
     s += '<path d="M50 67 L50 73 M50 73 Q44 80 37 75 M50 73 Q56 80 63 75" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>';
   }
-  if (o.tongue) s += '<path d="M46 78 Q50 91 54 78 Z" fill="#ff8fa3" ' + SW + '/>';
   if (o.jowl) s += o.jowl;
   s += (o.whisk ? o.whisk : '');
   s += (o.extra || '');
@@ -79,9 +80,14 @@ A.rikki = dog({ id: 'rikki', fur: '#2e2a33', ear: 'fold', earFill: '#3a3542', mu
 A.kody = dog({ id: 'kody', fur: '#c4552f', ear: 'semi', earFill: '#b04624', muzzle: '#d8693a', mrx: 15, mry: 12,
   head: 'M13 52 L18 44 L14 36 L23 33 L22 22 L33 24 L38 16 L46 21 L54 21 L62 16 L67 24 L78 22 L77 33 L86 36 L82 44 L87 52 Q86 74 68 85 Q58 91 50 91 Q42 91 32 85 Q14 74 13 52 Z',
   beard: '<path d="M40 82 Q42 90 46 88 L50 92 L54 88 Q58 90 60 82 Q55 85 50 85 Q45 85 40 82 Z" fill="#e3b9a0"/>', brows: '<path d="M26 40 L42 43 M74 40 L58 43" stroke="#7a2a12" stroke-width="3.4" stroke-linecap="round"/>', whisk: '' });
-A.lucy = dog({ id: 'lucy', fur: '#c9955a', ear: 'erect', earFill: '#c9955a', earInner: 'M23 38 L22 14 L40 26 Z', earInnerFill: '#2a2229', muzzle: '#2a2229', mrx: 19, mry: 15, nose: '#14121a',
-  marks: '<ellipse cx="50" cy="72" rx="28" ry="26" fill="#2a2229"/><path d="M30 44 Q34 38 42 42 L40 54 Q32 54 30 44Z M70 44 Q66 38 58 42 L60 54 Q68 54 70 44Z" fill="#2a2229"/>',
-  eyeCol: '#6b3a12', whisk: '<path d="M30 70 L12 67 M30 75 L13 79 M70 70 L88 67 M70 75 L87 79" stroke="#8d88a0" stroke-width="2" stroke-linecap="round"/>' });
+/* Lucy, from her photo: golden tan, ears that go out sideways and tip over with dark ends, dark eyes, dark shepherd nose */
+EARS.wing = 'M36 25 Q22 13 5 17 Q-8 22 -12 36 Q-7 41 0 37 Q10 43 22 47 Z';
+A.lucy = dog({ id: 'lucy', fit: 0.92, fur: '#d69a50', ear: 'wing', earFill: '#b57736', muzzle: '#2f262b', mrx: 13, mry: 14, nose: '#100e13', nrx: 8, ny: 67, ex: 17, ey: 46, er: 5.2, eyeCol: '#23150d', mouth: 'none',
+  head: 'M14 43 Q15 18 50 18 Q85 18 86 43 Q87 57 76 65 Q68 70 66 80 Q62 94 50 94 Q38 94 34 80 Q32 70 24 65 Q13 57 14 43 Z',
+  earExtra: '<path d="M5 17 Q-8 22 -12 36 Q-7 41 0 37 Q3 28 14 17 Q9 16 5 17 Z" fill="#4a3022" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>',
+  marks: '<ellipse cx="50" cy="26" rx="27" ry="12" fill="#c27f38"/><path d="M21 52 Q26 65 40 66 L43 57 Q30 60 21 52 Z M79 52 Q74 65 60 66 L57 57 Q70 60 79 52 Z" fill="#edc489"/><path d="M50 55 Q38 56 33 72 L32 98 H68 L67 72 Q62 56 50 55 Z" fill="#2f262b"/><path d="M23 46 Q30 38 42 43 Q43 51 36 53 Q28 53 23 46 Z M77 46 Q70 38 58 43 Q57 51 64 53 Q72 53 77 46 Z" fill="#4a3022"/>',
+  brows: '<path d="M27 36 Q34 32 41 36 M73 36 Q66 32 59 36" stroke="#efc88f" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M46 28 L47 35 M54 28 L53 35" stroke="#9c6228" stroke-width="2.2" stroke-linecap="round"/>',
+  jowl: '<path d="M43 82.6 C46.5 81.5 49 79.5 50 76.6 C51 79.5 53.5 81.5 57 82.6 Q57.6 94 50 94 Q42.4 94 43 82.6 Z" fill="#ff8fa3" ' + SW + '/><path d="M50 71 L50 76.6 C48 82.5 42 84 38 81 M50 76.6 C52 82.5 58 84 62 81" fill="none" stroke="#8d8494" stroke-width="2.2" stroke-linecap="round"/>', whisk: '' });
 A.daisy = dog({ id: 'daisy', fit: 0.88, fitY: 40, fur: '#a8442c', ear: 'hang', earFill: '#7a2a1a', muzzle: '#241a1b', mrx: 27, mry: 18, nose: '#0c0a0e', nrx: 11, ny: 62, ex: 18, ey: 43, er: 5.6, eyeCol: '#c8892f',
   head: 'M7 46 Q7 17 50 17 Q93 17 93 46 Q96 66 86 78 Q72 92 50 92 Q28 92 14 78 Q4 66 7 46 Z',
   marks: '<ellipse cx="32" cy="45" rx="14" ry="11" fill="#33201f"/><ellipse cx="68" cy="45" rx="14" ry="11" fill="#33201f"/><ellipse cx="50" cy="76" rx="34" ry="21" fill="#2b1c1d"/>',
@@ -267,7 +273,7 @@ A.bernard = dog({ id: 'bernard', fur: '#fbf8f2', ear: 'fold', earFill: '#ece5d8'
   head: 'M17 46 Q17 18 50 18 Q83 18 83 46 Q83 60 77 69 Q82 79 77 87 Q70 94 61 89 Q56 93 50 93 Q44 93 39 89 Q30 94 23 87 Q18 79 23 69 Q17 60 17 46 Z',
   marks: '<ellipse cx="34" cy="46" rx="10.5" ry="10.5" fill="#fff" stroke="#c9c0b2" stroke-width="1.6"/><ellipse cx="66" cy="46" rx="10.5" ry="10.5" fill="#fff" stroke="#c9c0b2" stroke-width="1.6"/>',
   wrinkles: '<path d="M60 58 Q73 59 72 70 Q65 74 58 66 Z" fill="#b07a4a"/>',
-  brows: '<path d="M25 32 Q33 26 42 32 M75 32 Q67 26 58 32" stroke="#a99f92" stroke-width="2.6" fill="none" stroke-linecap="round"/>', jowl: '<path d="M46 78 Q45 89 50 89 Q55 89 54 78 Z" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="1.6"/><path d="M50 67 L50 75 C48 82 40 86 33 83 C28 81 26 76 27 72 M50 75 C52 82 60 86 67 83 C72 81 74 76 73 72" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/><g fill="#a99f92"><circle cx="36" cy="73" r="1"/><circle cx="39" cy="77" r="1"/><circle cx="34" cy="78" r="1"/><circle cx="64" cy="73" r="1"/><circle cx="61" cy="77" r="1"/><circle cx="66" cy="78" r="1"/></g>', whisk: '' });
+  brows: '<path d="M25 32 Q33 26 42 32 M75 32 Q67 26 58 32" stroke="#a99f92" stroke-width="2.6" fill="none" stroke-linecap="round"/>', jowl: '<path d="M43 82 C46.5 80.5 49 78 50 74.6 C51 78 53.5 80.5 57 82 Q57.6 92 50 92 Q42.4 92 43 82 Z" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 67 L50 75 C48 82 40 86 33 83 C28 81 26 76 27 72 M50 75 C52 82 60 86 67 83 C72 81 74 76 73 72" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/><g fill="#a99f92"><circle cx="36" cy="73" r="1"/><circle cx="39" cy="77" r="1"/><circle cx="34" cy="78" r="1"/><circle cx="64" cy="73" r="1"/><circle cx="61" cy="77" r="1"/><circle cx="66" cy="78" r="1"/></g>', whisk: '' });
 A.flippy = dog({ id: 'flippy', fur: '#2b2830', ear: 'rose', earFill: '#222028', muzzle: '#4a4552', mrx: 19, mry: 14, nose: '#0f0e12', tongue: true, eyeCol: '#5a3a1e',
   head: 'M9 52 Q9 20 50 20 Q91 20 91 52 Q91 76 70 87 Q60 92 50 92 Q40 92 30 87 Q9 76 9 52 Z', whisk: TAN });
 A.duke = dog({ id: 'duke', fur: '#2f2c34', ear: 'drop', earFill: '#26222b', muzzle: '#44404b', mrx: 17, mry: 14, nose: '#0f0e12', eyeCol: '#5a3a1e',
@@ -361,6 +367,42 @@ function tiddiesSvg(anim) {
     '<path d="M28 68 L9 64 M29 73 L10 77 M72 68 L91 64 M71 73 L90 77" stroke="#8a84a0" stroke-width="2" stroke-linecap="round"/>' +
     '</g></g></svg>';
 }
+/* Crosby's buddy */
+A.thor = dog({ id: 'thor', fit: 0.93, fitY: 40, fur: '#fbf9f4', ear: 'flop', earFill: '#e9e3d8', muzzle: '#fffdfa', mrx: 16, mry: 15, nose: '#3a3038', nrx: 9, ny: 62, ex: 13, ey: 40, er: 5, eyeCol: '#4a3220', mouth: 'none',
+  head: 'M23 36 Q23 10 50 10 Q77 10 77 36 Q77 48 73 56 Q84 66 83 82 Q81 99 68 98 Q60 97 57 91 Q53 95 50 95 Q47 95 43 91 Q40 97 32 98 Q19 99 17 82 Q16 66 27 56 Q23 48 23 36 Z',
+  marks: '<path d="M24 74 Q22 90 32 95 M76 74 Q78 90 68 95" stroke="#d9d0c4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 21 Q50 26 66 21" stroke="#ddd5c9" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  wrinkles: '<ellipse cx="37" cy="51" rx="6" ry="2.6" fill="#f2d3cf"/><ellipse cx="63" cy="51" rx="6" ry="2.6" fill="#f2d3cf"/>',
+  brows: '<path d="M30 33 Q36 29 43 33 M70 33 Q64 29 57 33" stroke="#b3a898" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+  jowl: '<path d="M42 84.6 C46 83 49 79.6 50 74.6 C51 79.6 54 83 58 84.6 Q58.4 96.5 50 96.5 Q41.6 96.5 42 84.6 Z" fill="#ff8fa3" stroke-linejoin="round" ' + SW + '/><path d="M50 67 L50 75 C48 84 40 89 32 86 C27 84 24 79 25 73 M50 75 C52 84 60 89 68 86 C73 84 76 79 75 73" fill="none" stroke="#3b2f4a" stroke-width="2.6" stroke-linecap="round"/><g fill="#b3a898"><circle cx="36" cy="76" r="1.3"/><circle cx="41" cy="79" r="1.3"/><circle cx="64" cy="76" r="1.3"/><circle cx="59" cy="79" r="1.3"/></g>', whisk: '' });
+/* the A to H litter, from their photo: mostly cream with floppy tan ears, one brown and white, one black, tan and white.
+   Nobody remembers for certain which name goes with which coat. */
+EARS.pupflap = 'M36 27 Q22 14 8 22 Q-3 32 1 53 Q6 60 13 54 Q20 42 33 37 Z';
+function pup(o) {
+  return dog({ id: 'pup' + o.n, fur: o.fur || '#fdf4e6', ear: 'pupflap', earFill: o.ear || '#e6b88c', muzzle: '#fffdf8', mrx: 14, mry: 10.5, ny: 65, nrx: 6.4, nose: o.nose || '#3a2622', ex: 17, ey: 53, er: 7, eyeCol: '#2b1a14', mouth: o.open ? 'open' : '',
+    head: 'M14 54 Q14 24 50 24 Q86 24 86 54 Q86 72 70 82 Q60 88 50 88 Q40 88 30 82 Q14 72 14 54 Z', marks: o.marks || '',
+    wrinkles: '<ellipse cx="22" cy="66" rx="5.4" ry="3.4" fill="#ffb3c8" opacity=".7"/><ellipse cx="78" cy="66" rx="5.4" ry="3.4" fill="#ffb3c8" opacity=".7"/>', brows: o.brows, whisk: '' });
+}
+/* two colored sides with a white blaze between them */
+function sides(col) { return '<path d="M8 18 H45 Q46 40 41 54 Q33 68 20 70 L8 66 Z M92 18 H55 Q54 40 59 54 Q67 68 80 70 L92 66 Z" fill="' + col + '"/>'; }
+var TANEYE = '<ellipse cx="32" cy="51" rx="14" ry="14" fill="#efcba3"/>';
+var PUPS = [
+  { n: 'Adelaide' },
+  { n: 'Boston', ear: '#2c2730', marks: sides('#37313b') + '<ellipse cx="22" cy="68" rx="11" ry="9" fill="#d9a066"/><ellipse cx="78" cy="68" rx="11" ry="9" fill="#d9a066"/>', brows: '<ellipse cx="33" cy="40" rx="4" ry="2.8" fill="#d9a066"/><ellipse cx="67" cy="40" rx="4" ry="2.8" fill="#d9a066"/>', open: true },
+  { n: 'Cheyenne', ear: '#7d4a28', marks: sides('#b9763f') },
+  { n: 'Dakota', ear: '#dba673', marks: TANEYE },
+  { n: 'Easton', marks: '<g transform="translate(100 0) scale(-1 1)">' + TANEYE + '</g>', open: true },
+  { n: 'Fargo', ear: '#efcfae', nose: '#c9808a' },
+  { n: 'Georgia', ear: '#dba673', marks: '<path d="M14 40 Q28 20 46 24 Q42 40 28 42 Q20 44 14 52 Z" fill="#e6b88c"/>', open: true },
+  { n: 'Houston', ear: '#d29a63', marks: '<ellipse cx="50" cy="30" rx="13" ry="8" fill="#efcba3"/>' }
+];
+PUPS.forEach(function (p) { A['pup' + p.n.toLowerCase()] = pup(p); });
+A.puppies = function (anim) {
+  return '<svg viewBox="0 0 400 268" style="overflow:visible" aria-hidden="true">' + PUPS.map(function (p, i) {
+    var x = (i % 4) * 100 + 5, y = i < 4 ? 0 : 134;
+    return A['pup' + p.n.toLowerCase()](anim).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="90" height="90"') + '<text x="' + (x + 45) + '" y="' + (y + 108) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="17" fill="#ffe9f4">' + p.n + '</text>';
+  }).join('') + '</svg>';
+};
+
 /* the three hosts together, for notes and special days */
 function group(hat) {
   var who = [['tiddies', 0, 34, 88], ['geneyell', 74, 22, 112], ['cunty', 172, 34, 88]];

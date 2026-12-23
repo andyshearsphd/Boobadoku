@@ -4,10 +4,21 @@
  * A doku-engine game. Words, critters, colors and the name live here. The drawings are in critters.js.
  * Never change `seed` or `title` once the game is in someone's hands: they name the saved progress.
  */
+var PUPPY_LINES = [
+  "Foster Mom! Foster Mom! Watch me! Are you watching?",
+  "You're the best foster mom in the whole world!",
+  "I'm happy! Are you happy? I'm SO happy!",
+  "Play with me! No, me! No, ME!",
+  "I have a tail! Look! It goes!",
+  "I love you more than naps!",
+  "Again! Again! Again!",
+  "I'm this many!",
+  "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!"
+];
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v33",
+  build: "v34",
   showVersion: true,
 
   title: "Boobadoku",
@@ -318,6 +329,16 @@ window.CONFIG = {
       "You're warm. I'm staying.",
       "Eat, cuddle, cheer you on. Full schedule."
     ] },
+    { name: "Thor", art: "thor", color: "#c9a6f2", tier: "rare", places: ["pa"], lines: [
+      "Is this seat taken, Foster Mom? It's your lap. I'm sitting.",
+      "I am a small dog. Ignore what you see.",
+      "Crosby said I could have half the square. He is very generous.",
+      "Did someone say dinner? No? I heard dinner.",
+      "I will hold very still and look noble. Is there food?",
+      "My head is in your lap. The rest of me is coming.",
+      "I'm with Crosby. He's the big one.",
+      "...Hm? Oh. Hello, Foster Mom. Snack?"
+    ] },
     { name: "Toby", art: "toby", color: "#c9a6f2", tier: "good", places: ["oh", "wi"], lines: ["Hi, Foster Mom! Let's chat.", "Scritches go right here.", "Is that a walnut? Tell me it's a walnut."], winLines: ["Hooray, Foster Mom! Walnuts for everybody!"] },
     { name: "Tyson", art: "tyson", color: "#c9a6f2", tier: "rare", places: ["in", "pa"], lines: [
       "Good. You didn't quit. I like that.",
@@ -346,7 +367,16 @@ window.CONFIG = {
       "One cheeseburger per solved puzzle. That's the deal.",
       "My wing does its own thing. So do I.",
       "Nice work. I'm not much for hands, but high wing."
-    ] }
+    ] },
+    /* the A to H litter: only at the puppy party, all sharing PUPPY_LINES */
+    { name: "Adelaide", art: "pupadelaide", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Boston", art: "pupboston", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Cheyenne", art: "pupcheyenne", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Dakota", art: "pupdakota", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Easton", art: "pupeaston", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Fargo", art: "pupfargo", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Georgia", art: "pupgeorgia", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Houston", art: "puphouston", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES }
   ],
 
   /* Who is on an n by n board, besides the three "always": [faves, goods, rares]. Rares start at 8 by 8. */
@@ -396,6 +426,7 @@ window.CONFIG = {
       daily: ["A new one every day. Nobody asked me.", "Daily puzzle, Mom. Lower your expectations accordingly.", "Oh, we're doing this daily now? Gross."],
       back: ["Back to the scene of the crime.", "Oh. It's you again.", "I kept your seat warm. With my butt."],
       place: ["Even a broken clock, Mom.", "Fine. That one can stay.", "Look at you, using your eyes."],
+      found: ["Oh, terrific. You found {name}.", "{name}. Wonderful. My day is complete.", "Look, it's {name}. Contain yourself, Mom.", "You found {name}. Somebody call the news.", "Oh good, {name}. It was getting too quiet.", "{name}. Fine. I'll move over. Slightly.", "That's {name}. You're welcome.", "And there's {name}. Thrilling."],
       mark: ["Ooh, an X. Very brave.", "Ruling things out. Like you did with good taste.", "Careful. That X has a family."],
       wrong: ["Interesting choice, Mom. Did you make it with your eyes closed?", "No. And I think you knew that.", "Bold. Wrong, but bold.", "She raised us, you know. Explains nothing. Explains everything."],
       hint: ["A hint? Already? We just got here.", "Cheating with extra steps. Proud of you.", "Here. Don't tell people you know me."],
@@ -425,6 +456,7 @@ window.CONFIG = {
           daily: ["Today's puzzle, served with today's disappointment.", "Today's puzzle! I've already seen it. Yikes.", "A fresh one, Mom. Try not to step in it."],
           back: ["Welcome back. We didn't save your seat.", "Look who crawled back.", "Mom's back! Quick, look busy. Or asleep."],
           place: ["Oh, that was actually right. Weird.", "Look at you go. So. Exciting.", "Lucky guess. I won't tell."],
+          found: ["Ooh, {name}. And it only took all day.", "You found {name}! I knew all along. I just enjoyed watching.", "{name} says hi. I'm paraphrasing.", "Mom found {name}. Everyone act surprised.", "{name} was right there, sweetie. Right there.", "Yay, {name}. That was my yay voice.", "{name}! Quick, look happy.", "Of course it's {name}. It's always {name}."],
           mark: ["An X. Thrilling television.", "Yes, Mom, not there. We all know not there.", "So careful. Who's watching? Oh. Us."],
           wrong: ["Oh, honey. No.", "But you looked so sure!", "Mom. Mother. Ma'am.", "I'd call that a choice. Not a good one, but a choice."],
           hint: ["A hint? How the mighty have peaked.", "Look over there, dear. No, with your glasses.", "Help has arrived. Again."],
@@ -455,6 +487,7 @@ window.CONFIG = {
           daily: ["IS THIS TODAY'S? I'M ALSO TODAY'S. PET ME.", "MOM. PUZZLE LATER. ME NOW. FINE, BOTH. ME FIRST."],
           back: ["YOU LEFT! I NOTICED! I TOLD EVERYONE! LOUDLY!", "YOU'RE BACK! I TOOK YOUR SPOT. IT'S MINE NOW.", "FINALLY! I HAVE THINGS TO YELL."],
           place: ["YES! THAT WAS MY IDEA!", "GOOD ONE! GIVE ME THE CREDIT!", "NAILED IT! SPEAKING OF ME, HI!"],
+          found: ["{name}! {name}! IT'S {name}! HI {name}!", "YOU FOUND {name}! NOW FIND ME!", "OH LOOK, {name}! ANYWAY, BACK TO ME!", "{name} IS GREAT! I'M BETTER! BUT {name} IS GREAT!", "IS THAT {name}?! I'M GOING TO SIT ON {name}!", "{name}! DID YOU BRING SNACKS?!", "MOVE OVER, {name}! I NEED THAT SQUARE!", "I SMELLED {name} FIRST! THAT COUNTS!"],
           mark: ["X! PUT ONE ON THE CATS!", "WHY ARE YOU LOOKING THERE? I'M OVER HERE.", "MARK IT! I'D LICK IT BUT IT'S A PHONE."],
           wrong: ["THAT'S OKAY! LOOK AT MY FACE INSTEAD!", "WRONG! DO IT AGAIN! I LIKED THE NOISE!", "NO! NOT THERE! THERE'S NO ME THERE!", "WRONG! QUICK! BLAME A CAT!"],
           hint: ["ASK ME! ASK ME! I DON'T KNOW! ASK ME ANYWAY!", "THE HINT IS ME. THE ANSWER IS ALSO ME."],
@@ -509,6 +542,15 @@ window.CONFIG = {
       kelsey: {f: 1000, d: 0.4, g: 0.9, style: "squawk"},
       otis: {f: 1500, d: 0.4, g: 1, style: "chirp"},
       zack: {f: 600, d: 0.55, g: 1, style: "squawk"},
+      thor: {f: 105, d: 0.6, g: 1.2, style: "bark"},
+      pupadelaide: {f: 700, d: 0.18, g: 0.8, style: "bark"},
+      pupboston: {f: 745, d: 0.18, g: 0.8, style: "bark"},
+      pupcheyenne: {f: 790, d: 0.18, g: 0.8, style: "bark"},
+      pupdakota: {f: 835, d: 0.18, g: 0.8, style: "bark"},
+      pupeaston: {f: 880, d: 0.18, g: 0.8, style: "bark"},
+      pupfargo: {f: 925, d: 0.18, g: 0.8, style: "bark"},
+      pupgeorgia: {f: 970, d: 0.18, g: 0.8, style: "bark"},
+      puphouston: {f: 1015, d: 0.18, g: 0.8, style: "bark"},
       patrick: {f: 230, d: 0.42, g: 0.9, style: "bark"},
       mabel: {f: 250, d: 0.95, g: 1.2, style: "squawk"},
       clyde: {f: 430, d: 0.45, g: 1, bend: 1.2},
@@ -585,21 +627,40 @@ window.CONFIG = {
   },
   milestones: [
     { every: 50, hash: "fifty", art: "geneyell", name: "Gene", quote: "{n} LEVELS! I COUNTED THEM MYSELF! I CAN'T COUNT!" },
-    { every: 100, hash: "hundred", art: "cunty", name: "Cunty", quote: "{n} levels, Mom. Even we are a little impressed." }
+    { every: 100, hash: "hundred", art: "cunty", name: "Cunty", quote: "{n} levels, Mom. Even we are a little impressed." },
+    { every: 250, hash: "puppypicture", art: "puppies", name: "The puppies", quote: "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!" }
   ],
 
   /* ---------- Special events. Put #hash after the web address to look at one early. ---------- */
   notes: [
     { id: "xmas2026", hash: "xmas", art: "xmastrio", until: "2027-01-31", title: "To: Mom", text: "Merry Christmas, Mom! We love you so much that we helped Dad make this game for you.", button: "Open it" },
-    { id: "birthday", hash: "birthday", on: "11-11", art: "partytrio", title: "Happy birthday!", text: "We got you us, Mom. Again. No returns.", button: "Best gift ever" },
-    { id: "anniversary", hash: "anniversary", on: "07-09", art: "trio", title: "Happy anniversary!", text: "Dad still loooooooves you, Mom. We talked it over and we've decided to allow it.", button: "Aww" },
-    { id: "mothersday", hash: "mothersday", on: "mothersday", art: "trio", title: "Happy Mother's Day!", text: "From all of us, Mom. Even the ones who only stayed a little while.", button: "Aww" }
+    { id: "birthday", hash: "birthday", on: "11-11", gift: { hints: 3, rescues: 1 }, art: "partytrio", title: "Happy birthday!", text: "We got you us, Mom. Again. No returns.", button: "Best gift ever" },
+    { id: "anniversary", hash: "anniversary", on: "07-09", gift: { hints: 3, rescues: 1 }, art: "trio", title: "Happy anniversary!", text: "Dad still loooooooves you, Mom. We talked it over and we've decided to allow it.", button: "Aww" },
+    { id: "mothersday", hash: "mothersday", on: "mothersday", gift: { hints: 3, rescues: 1 }, art: "trio", title: "Happy Mother's Day!", text: "From all of us, Mom. Even the ones who only stayed a little while.", button: "Aww" }
   ],
   streak: {
-    every: 7, art: "trio", title: "{n} days in a row!", button: "Obviously", hash: "streak",
+    every: 7, gifts: [{ hints: 3 }, { hints: 6 }, { hints: 10 }], art: "trio", title: "{n} days in a row!", button: "Obviously", hash: "streak",
     text: ["A whole week, Mom. It's almost like you enjoy our company.", "Another week. We've started expecting you. Don't let it go to your head.", "You keep coming back. We keep judging. It's beautiful, really."]
   },
-  parade: { every: 10, title: "{n} in a row!", hash: "parade" },
+  parade: { every: 10, title: "Ten in a row!", text: "We threw you a parade!", lead: "geneyell", button: "Take a bow", hash: "parade" },
+  /* one rescue every 50 levels: gives a bone back when they run out */
+  rescue: {
+    every: 50, title: "You got a rescue!", button: "Thanks, I think", hash: "rescue",
+    from: [
+      { name: "Cunty", art: "cunty", line: "Here. It's a rescue. We both know you'll need it." },
+      { name: "Tiddies", art: "tiddies", line: "I found you a rescue, Mom. It was under the couch. Don't ask." },
+      { name: "Gene", art: "geneyell", line: "I BROUGHT YOU A RESCUE! IT FLOATS! I CHEWED IT A LITTLE!" }
+    ],
+    used: [
+      { name: "Cunty", art: "cunty", line: "And she floats. Unbelievable." },
+      { name: "Tiddies", art: "tiddies", line: "One bone, Mom. Make it last." },
+      { name: "Gene", art: "geneyell", line: "I SAVED YOU! I'M A HERO! SCRITCHES!" }
+    ]
+  },
+  /* the puppy party: level 250, 500 and so on. Only the eight puppies are on the board. */
+  parties: [
+    { id: "puppies", every: 250, size: 8, place: "oh", title: "Puppy party!", hash: "puppies", say: { name: "Gene", art: "geneyell", line: "EIGHT PUPPIES?! WHO GAVE THEM MY SPOT?!" } }
+  ],
   takeover: {
     enabled: true, name: "Gene", art: "geneyell", chance: 0.04, hash: "takeover",
     lines: ["COMING THROUGH! NO REASON! BYE!", "MOM! DID YOU MISS ME? I WAS RIGHT THERE!", "IS THERE FOOD IN THIS PUZZLE?!", "NOBODY MOVE! I FORGOT WHY I CAME IN HERE!"]

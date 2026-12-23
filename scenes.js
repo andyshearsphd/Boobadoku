@@ -109,38 +109,9 @@ S.pa_gorge = function () {
     L('M150 188 q7 -7 14 0 q7 -7 14 0 M232 206 q5 -5 10 0 q5 -5 10 0', '#20202c', 2.4));
 };
 
-/* Muncie: Shafer Tower on one side, Minnetrista on the other (from the Muncie Kombat stages) */
+/* Muncie: Minnetrista at dusk, the stage from Muncie Kombat as it is there (a picture of it, assets/minnetrista.jpg) */
 S.in_muncie = function () {
-  var t = P('M34 120 L46 88 L58 120 Z', '#3c2c3c') + R(33, 118, 26, 164, '#a4553f') + R(33, 118, 6, 164, '#d8c8a8') + R(53, 118, 6, 164, '#d8c8a8') +
-    P('M39 148 v-12 a7 7 0 0 1 14 0 v12 Z', '#ffd98a') + C(46, 168, 8, '#f4ecd4') + L('M46 163 v5 h4', '#3c2c3c', 1.6) + R(42, 186, 8, 60, '#ffd98a', ' opacity=".8"') +
-    R(29, 130, 34, 4, '#d8c8a8') + R(27, 270, 38, 12, '#d8c8a8') + C(46, 84, 3, '#ffd98a');
-  var m = R(246, 242, 144, 40, '#c9bc9c') + P('M278 282 V226 L294 206 H342 L358 226 V282 Z', '#e2d4ae') + P('M294 210 H342 L350 222 H286 Z', '#2a2a36') +
-    R(292, 230, 52, 20, '#2a2a36') + R(296, 233, 9, 14, '#ffc060') + R(309, 233, 9, 14, '#ffc060') + R(322, 233, 9, 14, '#ffc060') + R(335, 233, 6, 14, '#ffc060') +
-    R(304, 256, 28, 26, '#2a2030') + R(307, 259, 10, 23, '#ffd070') + R(319, 259, 10, 23, '#ffd070') + R(242, 238, 152, 6, '#e2d4ae');
-  for (var x = 250; x < 390; x += 14) if (x < 272 || x > 362) m += R(x, 244, 5, 38, '#efe4c8');
-  m += '<ellipse cx="262" cy="256" rx="10" ry="20" transform="rotate(25 262 256)" fill="none" stroke="#3a3a44" stroke-width="4"/>';
-  return wrap(['#2e2650', '#c9736a'], tree(14, 284, 13, '#2f5a48') + tree(92, 286, 17, '#3f6e50') + tree(392, 284, 13, '#2f5a48') + ground('#2f4c3a', 286) + '<g transform="translate(-30 0)">' + t + '</g><g transform="translate(318 342) scale(.76) translate(-318 -282)">' + m + '</g>' +
-    L('M90 332 Q170 310 214 332', '#b8a48a', 10));
-};
-
-/* Cuyahoga Valley: the layered sandstone of Brandywine Falls, fall woods, the boardwalk and the scenic railroad */
-S.oh_valley = function () {
-  var cols = ['#c8842c', '#b0502c', '#d8a838', '#3f6e50', '#8a3a2a', '#2f5a48'];
-  var woods = function (x0, x1, y, r, n, k) { var o = ''; for (var i = 0; i < n; i++) o += C(x0 + (x1 - x0) * i / (n - 1), y + ((i * 7) % 11) - 5, r + (i * 5) % 7, cols[(i + k) % cols.length]); return o; };
-  var back = woods(-6, 406, 212, 16, 24, 0) + R(0, 214, 400, 140, '#4a4438') + woods(0, 400, 232, 14, 22, 3);
-  var rock = P('M196 228 L372 222 L388 350 H176 Z', '#6a5048');
-  for (var y = 240; y < 330; y += 13) rock += L('M' + (196 - (y - 228) * .15) + ' ' + y + ' L' + (372 + (y - 228) * .1) + ' ' + (y - 3), '#8a6a5a', 3);
-  var water = P('M262 224 H300 L306 244 L318 246 L330 272 L340 274 L354 316 H214 L228 280 L240 278 L246 252 L258 248 Z', '#cfe8f6');
-  [[268, 228, 262, 250], [280, 228, 280, 258], [292, 228, 298, 250], [254, 252, 240, 282], [270, 256, 264, 292], [290, 256, 294, 296], [310, 250, 320, 280], [236, 284, 224, 314], [256, 292, 250, 316], [280, 298, 280, 318], [304, 290, 310, 316], [328, 278, 342, 312]].forEach(function (w) { water += L('M' + w[0] + ' ' + w[1] + ' L' + w[2] + ' ' + w[3], '#fff', 3.5); });
-  var foam = '<ellipse cx="284" cy="320" rx="82" ry="11" fill="#7fc0e0"/>';
-  for (var i = 0; i < 9; i++) foam += C(226 + i * 14, 316 + (i % 3) * 2, 6 + (i % 2) * 3, '#eef8ff', ' opacity=".85"');
-  var sides = woods(180, 232, 238, 13, 4, 1) + woods(336, 404, 232, 16, 4, 2) + woods(366, 404, 270, 15, 3, 4);
-  var train = R(6, 266, 36, 22, '#c94a3a') + R(10, 254, 18, 13, '#c94a3a') + R(14, 258, 10, 7, '#ffe9a8') + R(46, 268, 44, 20, '#e8c060') + R(94, 268, 44, 20, '#e8c060') + R(46, 268, 92, 4, '#7a3a2a');
-  for (var x = 50; x < 134; x += 10) if (x < 86 || x > 94) train += R(x, 275, 6, 7, '#3a2e3a');
-  for (var w = 12; w < 138; w += 14) train += C(w, 290, 4, '#20202c');
-  var walk = L('M0 318 L180 318', '#a8784a', 5) + L('M0 304 L180 304', '#c8986a', 2.5);
-  for (var p = 6; p < 184; p += 22) walk += R(p, 302, 4, 30, '#8a5a38');
-  return wrap(['#2e2650', '#d0906a'], back + rock + water + foam + sides + R(0, 294, 158, 5, '#8a7a6a') + train + walk + ground('#2f4a38', 334));
+  return wrap(['#2a0e2a', '#6a2a2a'], '<defs><linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".4" stop-color="#fff"/></linearGradient><mask id="mm"><rect x="0" y="183.5" width="400" height="166.5" fill="url(#mf)"/></mask></defs><image href="assets/minnetrista.jpg" x="0" y="183.5" width="400" height="166.5" mask="url(#mm)" preserveAspectRatio="none"/>');
 };
 
 /* Akron: the All-America (Y) Bridge arches, the Huntington Tower and the Quaker Square silos */
@@ -201,5 +172,20 @@ S.wi_beach = function () {
     L('M188 318 q8 -3 14 0 M206 330 q8 -3 14 0', '#b89868', 4));
 };
 
+
+/* Cuyahoga Valley: one big waterfall over a sandstone ledge, fall trees along the rim */
+S.oh_valley = function () {
+  var fall = ['#d8902c', '#c4552c', '#e0b03c', '#a8402a', '#4f7a4c', '#d8902c', '#e0b03c'], rim = '', i;
+  for (i = 0; i < 15; i++) rim += C(-6 + i * 30, 226 + (i * 7) % 9, 19 + (i * 5) % 6, ['#7a3f3a', '#8a5238', '#6a4a3a'][i % 3]);
+  for (i = 0; i < 13; i++) if (i < 7 || i > 9) rim += R(6 + i * 32, 240, 4, 14, '#3b2a2a') + C(8 + i * 32, 234 + (i * 5) % 7, 15 + (i * 3) % 5, fall[i % 7]);
+  var rock = P('M0 254 Q110 246 214 252 L222 258 H338 L346 252 Q376 248 400 252 V336 H0 Z', '#7d5a4a');
+  [[262, '#a87c64'], [276, '#5f4238'], [288, '#a87c64'], [302, '#5f4238'], [314, '#946a56']].forEach(function (b, n) { rock += L('M0 ' + b[0] + ' Q60 ' + (b[0] - 5) + ' 120 ' + b[0] + ' T' + (216 - n * 5) + ' ' + b[0] + ' M' + (346 + n * 5) + ' ' + b[0] + ' Q376 ' + (b[0] - 4) + ' 400 ' + b[0], b[1], 4.5); });
+  var water = P('M226 250 Q282 243 336 250 L340 262 Q346 268 348 282 L360 322 H202 L214 282 Q216 268 222 262 Z', '#a9d8f2');
+  for (i = 0; i < 9; i++) { var a = 232 + i * 12.2, z = 208 + i * 18; water += L('M' + a + ' 250 Q' + (a - (4 - i) * 1.5) + ' 280 ' + z + ' 320', i % 2 ? '#dff2fd' : '#ffffff', i % 2 ? 4 : 7); }
+  var pool = P('M150 330 Q200 314 282 316 Q366 314 400 328 V350 H60 Q90 338 150 330 Z', '#4a9acb') + L('M176 340 h40 M250 344 h54 M330 338 h36', '#cfeaff', 2.4);
+  var mist = ''; for (i = 0; i < 11; i++) mist += C(204 + i * 15.6, 321 + (i % 3) * 2, 8 + (i % 2) * 3, '#ffffff', ' opacity=".9"');
+  var bank = P('M0 326 Q60 318 108 332 Q90 342 62 350 H0 Z', '#3b5a3e') + tree(26, 330, 17, '#c4552c') + tree(66, 334, 12, '#e0b03c');
+  return wrap(['#2e2650', '#d0906a'], rim + rock + water + pool + mist + bank);
+};
 window.CRITTERS.scenes = S;
 })();

@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v33** (shown on the front screen), built on doku-engine **1.18.0** (recorded in `engine/VERSION`).
+**Version: v34** (shown on the front screen), built on doku-engine **1.19.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -10,7 +10,17 @@ Cunty, Tiddies and Gene talk smack when you find them. A guest critter speaks up
 
 ## Special events
 
-All in `config.js`. Put the word after `#` in the web address to see one early: `#xmas`, `#birthday`, `#anniversary`, `#mothersday`, `#streak` (every 7 dailies in a row), `#fifty` and `#hundred` (every 50 levels), `#parade` (10 rounds in a row with three stars, shows after a win), `#takeover` (Gene, in a level). Poke the face on the front screen 13 times to see Cunty give up. The Christmas note shows until its button is tapped, once per phone; Reset progress brings it back.
+All in `config.js`. Put the word after `#` in the web address (in a new tab) to see one early:
+
+- `#xmas`: the Christmas note, until its button is tapped, once per phone. Reset progress brings it back.
+- `#birthday`, `#anniversary`, `#mothersday`: 3 hints and 1 rescue each.
+- `#streak`: every 7 dailies in a row, 3 hints, then 6, then 10, then over again. Gift hints are kept until used.
+- `#fifty`, `#hundred`: every 50 levels. `#rescue`: the rescue that follows, which gives one bone back after losing.
+- `#puppies`: the puppy party, level 250, 500 and so on. `#puppypicture`: the screen after it.
+- `#parade`: ten rounds in a row with three stars. `#takeover`: Gene, in a level.
+- Poke the face on the front screen 13 times to see Cunty give up.
+
+Drawings: tongues are always tucked in, under the mouth line.
 
 ## The cast
 
