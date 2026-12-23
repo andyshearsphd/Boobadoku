@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v41",
+  build: "v42",
   showVersion: true,
 
   title: "Boobadoku",
@@ -652,7 +652,91 @@ window.CONFIG = {
     { every: 50, hash: "fifty", art: "geneyell", name: "Gene", quote: "{n} LEVELS! I COUNTED THEM MYSELF! I CAN'T COUNT!" },
     { every: 100, hash: "hundred", art: "cunty", name: "Cunty", quote: "{n} levels, Mom. Even we are a little impressed." },
     { every: 200, hash: "reunion", art: "reunion", wide: true, name: "The fosters", quote: "Hi, Foster Mom! Look! It's all of us! Thanks for the couch!" },
-    { every: 250, hash: "puppypicture", art: "puppies", wide: true, name: "The puppies", quote: "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!" }
+    { every: 250, hash: "puppypicture", art: "puppies", wide: true, name: "The puppies", quote: "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!" },
+    /* level 1000: the Roast of Mom, Dad's letter, the credits */
+    { every: 1000, hash: "thousand", art: "trio", quote: "{n} levels, Mom. Even we are a little impressed.",
+      show: {
+        replay: "Watch the roast",
+        roast: {
+          title: "The Roast of Mom", skip: "Skip the roast", end: "Open Dad's note",
+          desk: [{ name: "Cunty", art: "cunty" }, { name: "Tiddies", art: "tiddies" }],
+          script: [
+            { name: "Cunty", art: "cunty", line: "Welcome to the Roast of Mom. One thousand levels. We had time to write." },
+            { name: "Tiddies", art: "tiddies", line: "We worked on it at 3 a.m. On your chest." },
+            { name: "Clyde", art: "clyde", line: "I was her first. The rest of you are sequels." },
+            { name: "Kelsey", art: "kelsey", line: "She says 'dance dance' in that voice. And I DANCED. We both have to live with that." },
+            { name: "Crosby", art: "crosby", line: "I weigh three pounds, Foster Mom. I'm still the biggest dog here." },
+            { name: "Lucy", art: "lucy", line: "A thousand levels and no trophy? I've limped for less." },
+            { name: "Flippy", art: "flippy", line: "I was Felipe. Then I was Flippy. Then I got adopted. That's branding, Foster Mom." },
+            { name: "Mitzi", art: "mitzi", line: "I love her. The rest of you have ankles I would like to eat." },
+            { name: "Gene", art: "geneyell", line: "MOM! YOU HAVE TWO HANDS! WHY AM I ONLY GETTING ONE?!" },
+            { name: "Cunty", art: "cunty", line: "A thousand puzzles to find us, Mom. We live with you." },
+            { name: "Tiddies", art: "tiddies", line: "You picked me up when I was two weeks old. You never really put me down.", soft: true },
+            { name: "Cunty", art: "cunty", line: "Fine. We love you. Nobody write that down. Now sit. Dad has something to say.", soft: true }
+          ]
+        },
+        note: {
+          title: "A note from Dad", photo: "assets/us.webp", button: "Roll the credits",
+          text: "Dearest Boobadoo of Boobadoku fame,\nI’ve loved living life and having our fur babies for over 23 years and I can’t wait to do 23 more. I loooooooooove you and I always will!"
+        },
+        credits: {
+          title: "The Credits", skip: "Skip the credits", end: "Take a bow",
+          roll: [
+            { role: "Directed by", who: "cunty", name: "Cunty, under protest" },
+            { role: "Produced by", who: "tiddies", name: "Tiddies, who found it like this" },
+            { role: "Star, stunts and snacks", who: "gene" },
+            { role: "Leading man", who: "charley" },
+            { role: "Assistant to Charley", who: "kody" },
+            { role: "Distinguished gentleman", who: "patrick" },
+            { role: "Drama", who: "lucy" },
+            { role: "Music and dance", who: "ellie" },
+            { role: "Choreography", who: "kelsey" },
+            { role: "Trumpet", who: "rogerbird", name: "Roger the bird" },
+            { role: "Laugh track", who: "howard" },
+            { role: "Improv", who: "otis" },
+            { role: "As himself", who: "simon", name: "Señor Simon Bolivar" },
+            { role: "Sound effects", who: "peggy", name: "Peggy, asleep and awake" },
+            { role: "Water effects", who: "daisy" },
+            { role: "Wet floor signs", who: "maggie" },
+            { role: "Hair", who: "randy" },
+            { role: "Wake-up calls", who: "dorothy" },
+            { role: "Wrinkles", who: "rufus" },
+            { role: "Wardrobe", who: "stanley" },
+            { role: "Sign language", who: "mabel" },
+            { role: "Script supervisor", who: "annie" },
+            { role: "Philosophy", who: "victor" },
+            { role: "Naming consultant", who: "flippy" },
+            { role: "Craft services", who: "bella" },
+            { role: "Quality control, catering", who: "clyde" },
+            { role: "Fruit storage", who: "buttercup" },
+            { role: "Walnuts", who: "toby" },
+            { role: "Cheeseburgers", who: "zack" },
+            { role: "Whipped cream", who: "rogerdog", name: "Roger the dog" },
+            { role: "Security, paid in hot dogs", who: "rikki" },
+            { role: "Head of security, three pounds", who: "crosby" },
+            { role: "Bouncer", who: "tyson" },
+            { role: "Intimidation", who: "mitzi" },
+            { role: "Escape coordinator", who: "petey" },
+            { role: "Kitten wrangler", who: "mollie" },
+            { role: "Bat wrangler", who: "oliver" },
+            { role: "Personal trainer", who: "meathead" },
+            { role: "Heavy lifting", who: "archie" },
+            { role: "Speed", who: "rex" },
+            { role: "Laps around the block", who: "bernard" },
+            { role: "Handshakes", who: "bear" },
+            { role: "Hugs", who: "waylon" },
+            { role: "Cuddles", who: "ted" },
+            { role: "Head of snuggles", who: "ada" },
+            { role: "Lap dog", who: "thor" },
+            { role: "Shop manager", who: "duke" },
+            { role: "Morale (\"Oorah!\")", who: "jack" },
+            { role: "Very good boy", who: "carlton" },
+            { role: "Executive producer, retired", who: "chaz" },
+            { role: "Stunt puppies", who: "puppies" }
+          ],
+          last: { role: "And starring", name: "Mom.", photo: "assets/about.jpg?v=17" }
+        }
+      } }
   ],
 
   /* ---------- Special events. Put #hash after the web address to look at one early. ---------- */
