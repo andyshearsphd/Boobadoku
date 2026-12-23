@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v36",
+  build: "v37",
   showVersion: true,
 
   title: "Boobadoku",
@@ -647,7 +647,38 @@ window.CONFIG = {
   /* fills in as she finds everyone; tap a picture to hear from them */
   album: {
     enabled: true, button: "Album", title: "Family album", text: "{n} of {all} found", unknown: "???",
-    done: { art: "trio", title: "You found everybody!", text: "The whole crew, Mom. Every last one. We'd clap, but somebody has to look unimpressed.", button: "My babies", gift: { hints: 3, rescues: 1 } }
+    done: { art: "trio", title: "You found everybody!", text: "The whole crew, Mom. Every last one. We'd clap, but somebody has to look unimpressed.", button: "My babies", gift: { hints: 3, rescues: 1 } },
+    /* the Everybody Parade: Cunty and Tiddies call it from the desk. at: said as that one goes by */
+    parade: {
+      title: "The Everybody Parade", hash: "everybody", replay: "Watch the parade", skip: "Skip the parade", end: "Take it all in",
+      desk: [{ name: "Cunty", art: "cunty" }, { name: "Tiddies", art: "tiddies" }],
+      script: [
+        { name: "Tiddies", line: "Good morning, and welcome to the Everybody Parade! I'm Tiddies." },
+        { name: "Cunty", line: "And I'm being held here against my will." },
+        { name: "Tiddies", line: "Leading us off, it's Charley! The crowd goes wild!", at: "charley" },
+        { name: "Cunty", line: "The crowd is Mom." },
+        { name: "Tiddies", line: "Here comes Lucy, waving to her fans.", at: "lucy" },
+        { name: "Cunty", line: "She's collecting donations. Hide your wallet." },
+        { name: "Tiddies", line: "Ooh, Daisy! Looking radiant!", at: "daisy" },
+        { name: "Cunty", line: "That's drool. The front row was warned." },
+        { name: "Tiddies", line: "And Clyde has stopped the parade to ask about lunch.", at: "clyde" },
+        { name: "Cunty", line: "First sensible thing I've seen all day." },
+        { name: "Tiddies", line: "It's Thor, riding on Crosby's float!", at: "thor" },
+        { name: "Cunty", line: "Crosby doesn't have a float. That's just Crosby.", at: "crosby" },
+        { name: "Tiddies", line: "Ellie brought her own music!", at: "ellie" },
+        { name: "Cunty", line: "Ellie IS the music. There's no off switch. I checked." },
+        { name: "Tiddies", line: "And there goes Petey. And there he goes again.", at: "petey" },
+        { name: "Cunty", line: "Wrong direction. Nobody chase him. It's what he wants." },
+        { name: "Tiddies", line: "Oh, the puppies! All eight!", at: "puppies" },
+        { name: "Cunty", line: "I felt something. It's passing. It passed." },
+        { name: "Gene", line: "IS THIS MY PARADE?! THIS IS MY PARADE!", at: "gene" },
+        { name: "Cunty", line: "And that's our budget." },
+        { name: "Tiddies", line: "You found every single one of us, Mom." },
+        { name: "Cunty", line: "Fifty-six. And you'd take fifty-seven. We know you." },
+        { name: "Tiddies", line: "From all of us: we love you." },
+        { name: "Cunty", line: "She said it. I was merely present." }
+      ]
+    }
   },
   /* now and then, after a win in Ohio, Petey gets out */
   chase: {

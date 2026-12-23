@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v36** (shown on the front screen), built on doku-engine **1.20.0** (recorded in `engine/VERSION`).
+**Version: v37** (shown on the front screen), built on doku-engine **1.21.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -22,7 +22,7 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - `#parade`: ten rounds in a row with three stars. `#takeover`: Gene, in a level.
 - Poke the face on the front screen 13 times to see Cunty give up.
 
-The Album button on the front screen fills in as critters are found. Finding everybody (the puppies come at level 250) brings a note, 3 hints and 1 rescue.
+The Album button on the front screen fills in as critters are found. Finding everybody (the puppies come at level 250) brings the Everybody Parade, called by Cunty and Tiddies, then 3 hints and 1 rescue. `#everybody` shows the parade early; its script is `album.parade` in `config.js`.
 
 Backgrounds (`scenes.js`): a sunny day in light mode, night in dark mode. The bright stars are real, placed by right ascension and declination for the time and direction each scene names (`lst`, `az`).
 
