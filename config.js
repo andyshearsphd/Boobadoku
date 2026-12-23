@@ -7,7 +7,7 @@
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v32",
+  build: "v33",
   showVersion: true,
 
   title: "Boobadoku",
@@ -156,7 +156,12 @@ window.CONFIG = {
       "Bravest bird in the yard. Ask me. I'll tell you."
     ] },
     { name: "Duke", art: "duke", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Ready when you are, Foster Mom.", "Shop dog on duty. This square checks out.", "Good spot. I'd have picked it too.", "I can sit. I can stay. I can cheer."], winLines: ["Nicely done, Foster Mom. Very smart work."] },
-    { name: "Ellie", art: "ellie", color: "#c9a6f2", tier: "rare", places: ["in", "wi"], lines: [
+    { name: "Ellie", art: "ellie", color: "#c9a6f2", tier: "good", places: ["in", "wi"], lines: [
+      "Hey Ellie!",
+      "Poor Ellie.",
+      "Hey Ellie! Hey Ellie! HEY ELLIE!",
+      "Poor Ellie. Nobody is dancing with her.",
+      "Poor, poor Ellie.",
       "Hey Ellie! That's me! Hey Ellie!",
       "KAAAAY! KAY! Look what Mom did!",
       "This calls for a dance. Everything calls for a dance.",
@@ -203,6 +208,17 @@ window.CONFIG = {
       "I'm collecting for charity. Get those bills out, people!",
       "Barack Obama wrote two books. I ate both."
     ] },
+    { name: "Mabel", art: "mabel", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "Hi, Foster Mom! I saw you first!",
+      "Sign it again. The one that means cookie.",
+      "BWOOOAARRK! Was that loud? No idea!",
+      "I didn't hear a thing. I'm having a great time anyway.",
+      "Watch my eyes, not my ears. Ears are decoration.",
+      "Thumbs up! I know that one. It's me! Good girl!",
+      "HOOOONNNK! That means I love you.",
+      "Tap my shoulder. Then we play.",
+      "Play with me! Wave if you mean yes."
+    ] },
     { name: "Meathead", art: "meathead", color: "#c9a6f2", tier: "good", places: ["oh"], winLines: ["One more level! You've got another rep in you!"], lines: [
       "YEAH, Foster Mom! Crushing it!",
       "Do you even solve? You do! I'm so proud!",
@@ -225,6 +241,14 @@ window.CONFIG = {
       "Shotgun! I ride in the front.",
       "Kiss? Kiss. Might be a bite. Kiss!",
       "I'm a charmer. Check your fingers anyway."
+    ] },
+    { name: "Patrick", art: "patrick", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Good evening, Foster Mom. Lovely board.",
+      "A hike sounds splendid. At a reasonable pace.",
+      "After you, Foster Mom. I insist.",
+      "I've been sitting like a gentleman this whole time.",
+      "You may scratch behind the left ear.",
+      "Very well done. I'd clap, if I could."
     ] },
     { name: "Peggy", art: "peggy", color: "#c9a6f2", tier: "fave", places: ["in", "oh", "wi", "pa"], lines: [
       "Hi! I don't know you, and I love you!",
@@ -330,11 +354,19 @@ window.CONFIG = {
 
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
-    { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot", "in_jars"] },
+    { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot"] },
     { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_cleveland"] },
     { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"] },
     { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge"] }
   ],
+
+  /* A few faint words over each background. */
+  sceneLabels: {
+    in_muncie: "Muncie", in_depot: "Muncie",
+    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_valley: "Cuyahoga Valley National Park",
+    wi_market: "Appleton", wi_beach: "Lake Michigan", wi_lake: "Lake Winnebago",
+    pa_gaslamps: "Wellsboro", pa_fountain: "Wellsboro", pa_gorge: "Pennsylvania"
+  },
 
   /* Petey: pops up after some wrong guesses, gloats and bolts. */
   gag: { enabled: true, name: "Petey", art: "petey", places: ["oh"], chance: 0.35, lines: ["WRONG! Catch me if you can!", "Ha! Nope. Bye!", "Come get me. Closer. Closer. NOPE!", "I saw that. I'm telling everyone. Zoom!", "Wrong square, slowpoke. See ya!"] },
@@ -349,6 +381,15 @@ window.CONFIG = {
     photoChance: 0,
     hostChance: 0.35,
     duo: { enabled: true, partner: "Tiddies", chance: 0.35, gap: 2600 },
+    /* keep poking the face on the front screen and Cunty loses it, then sends for Gene */
+    poke: {
+      steps: [
+        { taps: 5, name: "Cunty", art: "cunty", line: "Stop that." },
+        { taps: 9, name: "Cunty", art: "cunty", line: "It's a face, Mom. Not a doorbell." },
+        { taps: 13, name: "Cunty", art: "cunty", line: "That's it. I'm getting Gene.", out: true }
+      ],
+      after: { name: "Gene", art: "geneyell", line: "WHO'S GIVING OUT POKES?! ME NEXT! LEFT EAR!" }
+    },
     lines: {
       welcome: ["Oh look, Mom's back. Hide the good furniture.", "Well, well. Look what finally picked up the phone.", "Mom. We were just not missing you.", "Back for more? Some people never learn."],
       start: ["Try not to embarrass us, Mom.", "Go ahead. Impress me. I have all day."],
@@ -468,6 +509,8 @@ window.CONFIG = {
       kelsey: {f: 1000, d: 0.4, g: 0.9, style: "squawk"},
       otis: {f: 1500, d: 0.4, g: 1, style: "chirp"},
       zack: {f: 600, d: 0.55, g: 1, style: "squawk"},
+      patrick: {f: 230, d: 0.42, g: 0.9, style: "bark"},
+      mabel: {f: 250, d: 0.95, g: 1.2, style: "squawk"},
       clyde: {f: 430, d: 0.45, g: 1, bend: 1.2},
       ted: {f: 400, d: 0.45, g: 1, bend: 1.2},
       simon: {f: 1600, d: 0.35, g: 0.9, style: "chirp"}
@@ -529,15 +572,37 @@ window.CONFIG = {
 
   daily: { enabled: true, size: 7, messages: [] },
 
+  /* A celebration every 50 levels: Gene has 50, 150, 250, the cats have the hundreds. */
   finale: {
-    every: 100,
+    every: 50,
     hash: "finale",
     buttonLabel: "A little something",
     title: "You Won!",
     sub: "(or at least you beat {n} levels)",
-    quote: "A hundred levels, Mom. Even we are a little impressed.",
+    quote: "{n} levels, Mom. Even we are a little impressed.",
     more: "We know you'll want to play more.",
     playOn: "Play on"
   },
-  milestones: []
+  milestones: [
+    { every: 50, hash: "fifty", art: "geneyell", name: "Gene", quote: "{n} LEVELS! I COUNTED THEM MYSELF! I CAN'T COUNT!" },
+    { every: 100, hash: "hundred", art: "cunty", name: "Cunty", quote: "{n} levels, Mom. Even we are a little impressed." }
+  ],
+
+  /* ---------- Special events. Put #hash after the web address to look at one early. ---------- */
+  notes: [
+    { id: "xmas2026", hash: "xmas", art: "xmastrio", until: "2027-01-31", title: "To: Mom", text: "Merry Christmas, Mom! We love you so much that we helped Dad make this game for you.", button: "Open it" },
+    { id: "birthday", hash: "birthday", on: "11-11", art: "partytrio", title: "Happy birthday!", text: "We got you us, Mom. Again. No returns.", button: "Best gift ever" },
+    { id: "anniversary", hash: "anniversary", on: "07-09", art: "trio", title: "Happy anniversary!", text: "Dad still loooooooves you, Mom. We talked it over and we've decided to allow it.", button: "Aww" },
+    { id: "mothersday", hash: "mothersday", on: "mothersday", art: "trio", title: "Happy Mother's Day!", text: "From all of us, Mom. Even the ones who only stayed a little while.", button: "Aww" }
+  ],
+  streak: {
+    every: 7, art: "trio", title: "{n} days in a row!", button: "Obviously", hash: "streak",
+    text: ["A whole week, Mom. It's almost like you enjoy our company.", "Another week. We've started expecting you. Don't let it go to your head.", "You keep coming back. We keep judging. It's beautiful, really."]
+  },
+  parade: { every: 10, title: "{n} in a row!", hash: "parade" },
+  takeover: {
+    enabled: true, name: "Gene", art: "geneyell", chance: 0.04, hash: "takeover",
+    lines: ["COMING THROUGH! NO REASON! BYE!", "MOM! DID YOU MISS ME? I WAS RIGHT THERE!", "IS THERE FOOD IN THIS PUZZLE?!", "NOBODY MOVE! I FORGOT WHY I CAME IN HERE!"]
+  },
+  turn: { art: "geneyell", title: "Turn me back!", text: "MOM! I'M FALLING OVER! HOLD ME UP!" }
 };

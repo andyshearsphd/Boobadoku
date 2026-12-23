@@ -1,5 +1,5 @@
 /*
- * BOOBADOKU: round backgrounds. Three per state, drawn behind the top of the game screen.
+ * BOOBADOKU: round backgrounds. Drawn behind the top of the game screen.
  * The landmarks sit low and to the sides, where the host and the speech bubble leave room.
  * config.js "places" lists which scenes belong to which state.
  */
@@ -42,19 +42,6 @@ S.in_depot = function () {
     ground('#2c4a38', 336) + P('M0 350 L150 336 H190 L90 350 Z', '#b7a58c') +
     L('M108 340 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M146 340 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M108 340 L120 322 H140 L146 340 M120 322 L128 340 L140 322 M128 340 H108 M117 318 h9 M140 322 l-3 -7 h8', '#f0e6da', 2.4));
 };
-/* a shelf of blue canning jars */
-S.in_jars = function () {
-  function jar(x, w, h, fill) {
-    var y = 332 - h;
-    return R(x + 4, y - 9, w - 8, 9, '#b9bfc9', ' rx="2"') + L('M' + (x + 6) + ' ' + (y - 5) + ' H' + (x + w - 6), '#7d848f', 1.4) +
-      R(x, y, w, h, '#7fd0e6', ' rx="9" fill-opacity=".55" stroke="#bfeaf5" stroke-width="2"') + R(x + 3, y + h * .38, w - 6, h * .62 - 3, fill, ' rx="7" opacity=".9"') +
-      L('M' + (x + 7) + ' ' + (y + 8) + ' V' + (y + h - 10), '#fff', 3, ' opacity=".55"');
-  }
-  return wrap(['#41305e', '#8a5a6e'],
-    jar(12, 42, 58, '#d9556b') + jar(62, 36, 46, '#e8a63a') + jar(216, 40, 52, '#7a3f78') + jar(264, 48, 74, '#e8a63a') + jar(320, 36, 48, '#6fa85a') + jar(362, 34, 62, '#d9556b') +
-    R(0, 332, 400, 10, '#8a5a38') + R(0, 342, 400, 8, '#5f3c26'));
-};
-
 /* OHIO */
 /* the Goodyear Airdock with a blimp over it */
 S.oh_airdock = function () {

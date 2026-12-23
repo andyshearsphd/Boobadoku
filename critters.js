@@ -220,9 +220,20 @@ A.howard = bird({ id: 'howard', head: '#757b88', chest: '#f6b830', marks: '<elli
 A.kelsey = bird({ id: 'kelsey', head: '#8a909c', chest: '#f08a2c', marks: '<ellipse cx="50" cy="12" rx="38" ry="22" fill="#767c89"/>' + cheeks('#9aa0ac'), eyeCol: '#f1d44a', beak: '#2f2c34' });
 A.otis = bird({ id: 'otis', head: '#f5a623', chest: '#fffdfa', marks: '<ellipse cx="50" cy="14" rx="42" ry="28" fill="#26222b"/>' + cheeks('#f08a2c'), beak: '#e9ddc2', eyeCol: '#2a1d17' });
 A.simon = bird({ id: 'simon', head: '#f6c030', chest: '#ffe36a', marks: '<ellipse cx="50" cy="14" rx="40" ry="24" fill="#f08a2c"/>', beak: '#e9ddc2', eyeCol: '#2a1d17' });
-A.ellie = bird({ id: 'ellie', head: '#fffdfa', wing: '#f3efe6', chest: '#fffdfa', crest: '<path d="M30 28 L26 4 L40 20 L40 -4 L50 18 L60 -4 L60 20 L74 4 L70 28 Z" fill="#fff3c9" ' + ST + '/>', marks: '<ellipse cx="22" cy="62" rx="12" ry="14" fill="#fbe0e4" opacity=".8"/><ellipse cx="78" cy="62" rx="12" ry="14" fill="#fbe0e4" opacity=".8"/>', ring: '#dfeaf6', beak: '#d9cfc0' });
+A.ellie = bird({ id: 'ellie', head: '#fffdfa', wing: '#f3efe6', chest: '#fffdfa', crest: '<path d="M39 27 Q34 2 55 -4 Q65 -6 68 1 Q56 2 57 10 Q62 15 61 27 Z" fill="#fff3c9" ' + ST + '/>', marks: '<ellipse cx="22" cy="62" rx="12" ry="14" fill="#fbe0e4" opacity=".8"/><ellipse cx="78" cy="62" rx="12" ry="14" fill="#fbe0e4" opacity=".8"/>', ring: '#dfeaf6', beak: '#d9cfc0' });
 A.zack = bird({ id: 'zack', head: '#fffdfa', wing: '#2f6fd8', chest: '#f6b830', marks: '<ellipse cx="50" cy="8" rx="42" ry="22" fill="#2f6fd8"/><rect x="38" y="24" width="24" height="6" fill="#6fc25a"/>', bigBeak: true, beak: '#2f2c34', eyeR: 5.2, face: MACAW_FACE });
 A.toby = bird({ id: 'toby', head: '#fffdfa', wing: '#2f8fb8', chest: '#e8602a', marks: '<ellipse cx="50" cy="8" rx="42" ry="22" fill="#2f6fd8"/><rect x="34" y="24" width="32" height="6" fill="#6fc25a"/><path d="M10 24 Q50 34 90 24 L90 30 Q50 40 10 30Z" fill="#e8602a"/>', bigBeak: true, beak: '#4a4650', eyeR: 5.2, face: MACAW_FACE });
+
+/* two more fosters */
+A.patrick = dog({ id: 'patrick', fur: '#c9774a', ear: 'semi', earFill: '#ac5c36', muzzle: '#a85f40', mrx: 18, mry: 13, marks: '<path d="M44 20 L44 44 L56 44 L56 20Z" fill="#e0a174"/>', whisk: '',
+  beard: '<path d="M34 72 L36 70 Q50 63 64 70 L66 72 L63 76 L65 80 L59 80 L58 85 L53 82 L50 86 L47 82 L42 85 L41 80 L35 80 L37 76 Z" fill="#96502f"/>',
+  earExtra: '<path d="M9 52 Q7 58 6 64 L11 60 L12 67 L17 58 L21 61 L20 54 Q14 57 9 52 Z" fill="#e0a174" stroke="#3b2f4a" stroke-width="1.6" stroke-linejoin="round"/>', brows: browDots('#a3552f') });
+A.mabel = dog({ id: 'mabel', fur: '#fffdfb', ear: 'fold', earFill: '#fbeeee', muzzle: '#fffdfb', mrx: 20, mry: 15, nose: '#e8899a', nrx: 9.5, er: 5.6, ey: 46, eyeCol: '#6d7f9e', mouth: 'none',
+  earInner: 'M11 17 Q6 27 7 40 Q11 31 19 28 Z', earInnerFill: '#f6b9c2',
+  head: 'M17 46 Q17 18 50 18 Q83 18 83 46 Q83 60 78 69 Q84 80 76 87 Q68 93 59 88 Q55 92 50 92 Q45 92 41 88 Q32 93 24 87 Q16 80 22 69 Q17 60 17 46 Z',
+  marks: '<ellipse cx="34" cy="46" rx="9" ry="8.5" fill="#f8c9d0"/><ellipse cx="66" cy="46" rx="9" ry="8.5" fill="#f8c9d0"/>',
+  brows: '<path d="M27 34 Q34 30 41 34 M73 34 Q66 30 59 34" stroke="#d9c7c9" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  jowl: '<path d="M43 82 C46 80.5 49 78 50 74 C51 78 54 80.5 57 82 Q58 93 50 93 Q42 93 43 82 Z" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M50 67 L50 74 C48 81 40 85 33 82 C28 80 26 75 27 71 M50 74 C52 81 60 85 67 82 C72 80 74 75 73 71" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/>' });
 
 /* CAMEO DOGS */
 var TAN = '<path d="M30 70 L12 67 M30 75 L13 79 M70 70 L88 67 M70 75 L87 79" stroke="#8d88a0" stroke-width="2" stroke-linecap="round"/>';
@@ -350,6 +361,26 @@ function tiddiesSvg(anim) {
     '<path d="M28 68 L9 64 M29 73 L10 77 M72 68 L91 64 M71 73 L90 77" stroke="#8a84a0" stroke-width="2" stroke-linecap="round"/>' +
     '</g></g></svg>';
 }
+/* the three hosts together, for notes and special days */
+function group(hat) {
+  var who = [['tiddies', 0, 34, 88], ['geneyell', 74, 22, 112], ['cunty', 172, 34, 88]];
+  return function (anim) {
+    return '<svg viewBox="0 0 260 136" style="overflow:visible" aria-hidden="true">' + who.map(function (w, i) {
+      return window.CRITTERS.art[w[0]](anim).replace('<svg', '<svg x="' + w[1] + '" y="' + w[2] + '" width="' + w[3] + '" height="' + w[3] + '"').replace(/<\/g><\/svg>$/, (hat ? hat(i) : '') + '</g></svg>');
+    }).join('') + '</svg>';
+  };
+}
+var HATS = ['translate(50 21) rotate(-6)', 'translate(50 17) rotate(4) scale(1.08)', 'translate(50 21) rotate(7)'];
+function santa(i) {
+  return '<g transform="' + HATS[i] + '"><path d="M-21 2 Q-17 -24 6 -27 Q26 -28 31 -8 Q22 -17 14 -14 Q20 -6 21 2 Z" fill="#d6304a" ' + ST + '/><circle cx="31" cy="-5" r="6.4" fill="#fffdfa" ' + SW + '/>' +
+    '<rect x="-26" y="-2" width="52" height="11" rx="5.5" fill="#fffdfa" ' + ST + '/></g>';
+}
+function cone(i) {
+  var c = ['#58c9ff', '#ffd84d', '#ff7eb6'][i], d = ['#ffd84d', '#ff5fa2', '#3ddbc0'][i];
+  return '<g transform="' + HATS[i] + '"><path d="M-16 5 L0 -31 L16 5 Q0 11 -16 5 Z" fill="' + c + '" ' + ST + '/><circle cx="-4" cy="-2" r="3" fill="' + d + '"/><circle cx="5" cy="1" r="3" fill="' + d + '"/><circle cx="1" cy="-12" r="2.6" fill="' + d + '"/><circle cx="0" cy="-32" r="5" fill="' + d + '" ' + SW + '/></g>';
+}
+A.trio = group(null); A.xmastrio = group(santa); A.partytrio = group(cone);
+
 window.CRITTERS = {
   art: Object.assign({}, A, { cunty: cuntySvg, tiddies: tiddiesSvg }),
   /* the faces that drift around in the background, in order */

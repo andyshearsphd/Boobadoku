@@ -2,11 +2,15 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v32** (shown on the front screen), built on doku-engine **1.17.0** (recorded in `engine/VERSION`).
+**Version: v33** (shown on the front screen), built on doku-engine **1.18.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
-Cunty, Tiddies and Gene talk smack when you find them. A guest critter speaks up half the time when found; otherwise one of the trio does, and the guest gets its turn on a later miss or mark, or (one of the rarest still waiting) on the win screen. Their lines are in `config.js` (`cats`).
+Cunty, Tiddies and Gene talk smack when you find them. A guest critter speaks up half the time when found; otherwise one of the trio does, and the guest gets its turn on a later miss or mark. The win screen has one line: a Rarity who never spoke that round, else a Good one who never spoke, else the trio. Their lines are in `config.js` (`cats`).
+
+## Special events
+
+All in `config.js`. Put the word after `#` in the web address to see one early: `#xmas`, `#birthday`, `#anniversary`, `#mothersday`, `#streak` (every 7 dailies in a row), `#fifty` and `#hundred` (every 50 levels), `#parade` (10 rounds in a row with three stars, shows after a win), `#takeover` (Gene, in a level). Poke the face on the front screen 13 times to see Cunty give up. The Christmas note shows until its button is tapped, once per phone; Reset progress brings it back.
 
 ## The cast
 
