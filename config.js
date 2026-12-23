@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v43",
+  build: "v44",
   showVersion: true,
 
   title: "Boobadoku",
@@ -757,6 +757,7 @@ window.CONFIG = {
   album: {
     enabled: true, button: "Album", title: "Family album", text: "{n} of {all} found", unknown: "???",
     groups: [{ title: "Babies" }, { id: "foster", title: "Foster babies" }],
+    foot: "This isn't everyone, obviously, but it's a good number.",
     done: { art: "trio", title: "You found everybody!", text: "The whole crew, Mom. Every last one. We'd clap, but somebody has to look unimpressed.", button: "My babies", gift: { hints: 3, rescues: 1 } },
     /* the Everybody Parade: Cunty and Tiddies call it from the desk. at: said as that one goes by */
     parade: {
