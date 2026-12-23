@@ -241,14 +241,14 @@ A.mabel = dog({ id: 'mabel', fur: '#fffdfb', ear: 'fold', earFill: '#fbeeee', mu
   brows: '<path d="M27 34 Q34 30 41 34 M73 34 Q66 30 59 34" stroke="#d9c7c9" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
   jowl: '<path d="M43 82 C46 80.5 49 78 50 74 C51 78 54 80.5 57 82 Q58 93 50 93 Q42 93 43 82 Z" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M50 67 L50 74 C48 81 40 85 33 82 C28 80 26 75 27 71 M50 74 C52 81 60 85 67 82 C72 80 74 75 73 71" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/>' });
 
-/* Mitzi: a scruffy little black and white shih tzu mix. Perfectly trained. Do not be fooled. */
-A.mitzi = dog({ id: 'mitzi', fit: 0.94, fur: '#fbf7ef', ear: 'hang', earFill: '#2a2630', muzzle: '#fffdf8', mrx: 21, mry: 13, ny: 61, nrx: 6.6, nose: '#17141c', ex: 17, ey: 50, er: 4, eyeCol: '#17141c', mouth: 'none', whisk: '',
+/* Mitzi: a scruffy little all black shih tzu mix. Perfectly trained. Do not be fooled. */
+A.mitzi = dog({ id: 'mitzi', fit: 0.94, fur: '#2f2b36', ear: 'hang', earFill: '#25212b', muzzle: '#3f3a48', mrx: 21, mry: 13, ny: 61, nrx: 6.6, nose: '#17141c', ex: 17, ey: 50, er: 4, eyeCol: '#17141c', mouth: 'none', whisk: '',
   head: 'M20 30 L25 20 L31 24 L36 13 L42 20 L48 9 L54 19 L61 11 L65 21 L73 17 L76 28 L84 31 L81 40 L90 48 L82 54 L90 65 L80 68 L84 80 L73 79 L70 91 L62 85 L56 97 L50 88 L43 97 L38 86 L29 91 L27 79 L16 80 L20 68 L10 65 L18 54 L10 48 L19 40 L16 31 Z',
-  marks: '<path d="M10 10 H45 Q44 30 46 42 Q45 58 31 63 Q18 64 8 56 Z M90 10 H57 Q56 30 54 42 Q55 58 69 63 Q82 64 92 56 Z" fill="#2a2630"/><path d="M24 70 l6 8 M76 70 l-6 8 M38 80 l3 8 M62 80 l-3 8 M50 78 v8" stroke="#d5cbbd" stroke-width="2.4" stroke-linecap="round"/>',
-  earExtra: '<path d="M1 60 l-2 14 l6 -5 l1 11 l5 -8 l5 8 l2 -12" fill="#2a2630" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>',
+  marks: '<path d="M36 20 l3 10 M48 17 l1 11 M62 20 l-3 9" stroke="#5b5567" stroke-width="2.4" stroke-linecap="round"/><path d="M24 70 l6 8 M76 70 l-6 8 M38 80 l3 8 M62 80 l-3 8 M50 78 v8" stroke="#6a6378" stroke-width="2.4" stroke-linecap="round"/>',
+  earExtra: '<path d="M1 60 l-2 14 l6 -5 l1 11 l5 -8 l5 8 l2 -12" fill="#25212b" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>',
   wrinkles: '<circle cx="33" cy="50" r="10.5" fill="#fffef8" stroke="#17141c" stroke-width="1.6"/><circle cx="67" cy="50" r="10.5" fill="#fffef8" stroke="#17141c" stroke-width="1.6"/><path d="M24 53 l5 -1.500 M27 57.500 l4 -3 M76 53 l-5 -1.500 M73 57.500 l-4 -3" stroke="#e8707a" stroke-width="1.1" stroke-linecap="round"/>',
-  brows: '<path d="M21 37 L41 42 M79 37 L59 42" stroke="#fbf7ef" stroke-width="4" stroke-linecap="round"/>',
-  extra: '<path d="M50 65 V70 M33 72 Q41 76 50 70 Q59 76 67 72" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 74.500 l2.400 -7 l3.400 7.400 Z M62 74.500 l-2.400 -7 l-3.400 7.400 Z" fill="#fff" stroke="#3b2f4a" stroke-width="1.500" stroke-linejoin="round"/>' });
+  brows: '<path d="M21 37 L41 42 M79 37 L59 42" stroke="#7a738a" stroke-width="4" stroke-linecap="round"/>',
+  extra: '<path d="M50 65 V70 M33 72 Q41 76 50 70 Q59 76 67 72" fill="none" stroke="#a49dba" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 74.500 l2.400 -7 l3.400 7.400 Z M62 74.500 l-2.400 -7 l-3.400 7.400 Z" fill="#fff" stroke="#3b2f4a" stroke-width="1.500" stroke-linejoin="round"/>' });
 /* Maggie: white with grey patches and floppy grey ears, part hound, part pit bull, maybe part Weimaraner */
 A.maggie = dog({ id: 'maggie', fur: '#fdfcf9', ear: 'flop', earFill: '#8d94a1', muzzle: '#fffefb', mrx: 19, mry: 13, ny: 63, nrx: 8.6, nose: '#5b5762', ex: 16.500, ey: 47, er: 5.8, eyeCol: '#8a6a2c', whisk: '', mouth: 'none',
   head: 'M17 44 Q18 18 50 18 Q82 18 83 44 Q84 58 77 67 Q73 82 63 88 Q57 92 50 92 Q43 92 37 88 Q27 82 23 67 Q16 58 17 44 Z',
@@ -447,6 +447,123 @@ A.reunion = function (anim) {
   return '<svg viewBox="0 0 420 326" style="overflow:visible" aria-hidden="true">' + h + '</svg>';
 };
 A.trio = group(null); A.xmastrio = group(santa); A.partytrio = group(cone);
+
+/* ---------- Petamours: drawn for Ruedoku, visiting here ---------- */
+function rueSvg(anim) {
+  var ink = '#3b2f4a', fur = '#fffdfa', st = 'stroke="' + ink + '" stroke-width="3.2" stroke-linejoin="round"', sw = 'stroke="' + ink + '" stroke-width="1.8"';
+  var star = function (x, y, s) { return '<path class="r-star" d="M' + x + ' ' + (y - 6 * s) + ' l' + 1.8 * s + ' ' + 4.2 * s + ' ' + 4.2 * s + ' ' + 1.8 * s + ' -' + 4.2 * s + ' ' + 1.8 * s + ' -' + 1.8 * s + ' ' + 4.2 * s + ' -' + 1.8 * s + ' -' + 4.2 * s + ' -' + 4.2 * s + ' -' + 1.8 * s + ' ' + 4.2 * s + ' -' + 1.8 * s + 'z" fill="#ffd84d" stroke="' + ink + '" stroke-width="1.2" stroke-linejoin="round"/>'; };
+  return '<svg' + (anim ? ' class="rue-anim"' : '') + ' viewBox="0 0 100 100" aria-hidden="true">' +
+    '<g class="r-head">' +
+    '<g class="r-earL"><polygon points="22,40 18,5 47,26" fill="' + fur + '" ' + st + '/><polygon points="27,33 24,16 38,26" fill="#ffbfd0"/></g>' +
+    '<g class="r-earR"><polygon points="78,40 82,5 53,26" fill="' + fur + '" ' + st + '/><polygon points="73,33 76,16 62,26" fill="#ffbfd0"/></g>' +
+    '<path d="M14 52 Q14 24 50 22 Q86 24 86 52 Q86 65 70 77 Q60 88 50 88 Q40 88 30 77 Q14 65 14 52 Z" fill="' + fur + '" ' + st + '/>' +
+    '<ellipse cx="24" cy="64" rx="6" ry="4" fill="#ff8fb0" opacity=".55"/><ellipse cx="76" cy="64" rx="6" ry="4" fill="#ff8fb0" opacity=".55"/>' +
+    '<g class="r-eye"><ellipse cx="35" cy="52" rx="8.8" ry="9.8" fill="#cfd8e6" ' + sw + '/><g class="r-pupil"><ellipse cx="38" cy="53" rx="4.4" ry="5.2" fill="#6e7488"/></g><ellipse cx="32.5" cy="48.5" rx="3.4" ry="2.1" fill="#fff" opacity=".8"/></g>' +
+    '<g class="r-eye"><ellipse cx="65" cy="52" rx="8.8" ry="9.8" fill="#e3e88e" ' + sw + '/><g class="r-pupil"><ellipse cx="59.6" cy="54" rx="3.2" ry="6.4" fill="#1d1d22"/></g><circle cx="59.2" cy="50.6" r="1.7" fill="#fff"/></g>' +
+    '<polygon points="45.5,65 54.5,65 50,70.5" fill="#ff9db3" stroke="' + ink + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M50 70.5 Q45 77 38 73 M50 70.5 Q55 77 62 73" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M24 65 L6 61 M24 70 L7 73 M76 65 L94 61 M76 70 L93 73" stroke="' + ink + '" stroke-width="2" stroke-linecap="round"/>' +
+    '<rect x="40" y="87" width="20" height="8" rx="3" fill="#f6b8cc" ' + sw + '/>' +
+    '<circle cx="40" cy="88" r="3.4" fill="#f6b8cc" ' + sw + '/><circle cx="40" cy="94" r="3.4" fill="#f6b8cc" ' + sw + '/>' +
+    '<circle cx="60" cy="88" r="3.4" fill="#f6b8cc" ' + sw + '/><circle cx="60" cy="94" r="3.4" fill="#f6b8cc" ' + sw + '/>' +
+    '</g>' + (anim ? star(90, 14, 1.2) + star(8, 24, .9) : '') + '</svg>';
+}
+function pipSvg(anim) {
+  var ink = '#3b2f4a', fur = '#a39a85', dark = '#52493c', st = 'stroke="' + ink + '" stroke-width="3.2" stroke-linejoin="round"', sw = 'stroke="' + ink + '" stroke-width="1.8"';
+  var eye = function (cx) {
+    return '<g class="r-eye"><ellipse cx="' + cx + '" cy="54" rx="8.6" ry="8.6" fill="#e8d36a" ' + sw + '/><ellipse cx="' + cx + '" cy="55" rx="3" ry="6.2" fill="#1d1d22"/>' +
+      '<circle cx="' + (cx - 2) + '" cy="52" r="1.6" fill="#fff"/>' +
+      '<path d="M' + (cx - 9.6) + ' 54 A9.6 9.6 0 0 1 ' + (cx + 9.6) + ' 54 Z" fill="' + fur + '" ' + sw + '/></g>';
+  };
+  return '<svg' + (anim ? ' class="rue-anim"' : '') + ' viewBox="0 0 100 100" aria-hidden="true"><g class="r-head">' +
+    '<g class="r-earL"><polygon points="23,42 19,7 46,27" fill="' + fur + '" ' + st + '/><polygon points="28,35 25,18 38,27" fill="#e9a3b1"/></g>' +
+    '<g class="r-earR"><polygon points="77,42 81,7 54,27" fill="' + fur + '" ' + st + '/><polygon points="72,35 75,18 62,27" fill="#e9a3b1"/></g>' +
+    '<path d="M17 54 Q17 23 50 22 Q83 23 83 54 Q82 68 67 80 Q58 91 50 91 Q42 91 33 80 Q18 68 17 54 Z" fill="' + fur + '" ' + st + '/>' +
+    '<path d="M50 24 L50 40 M41 26 L43 40 M59 26 L57 40" stroke="' + dark + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+    '<path d="M18 57 L27 59 M19 66 L28 65 M82 57 L73 59 M81 66 L72 65" stroke="' + dark + '" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<ellipse cx="50" cy="70" rx="16" ry="11" fill="#e3c99b"/>' +
+    eye(35) + eye(65) +
+    '<path d="M27 45 L44 48 M73 45 L56 48" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/>' +
+    '<polygon points="45.5,64 54.5,64 50,69" fill="#d98a8a" stroke="' + ink + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M50 69 Q47 75 41 72 M50 69 Q55 74 62 70" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M24 66 L6 62 M24 71 L7 74 M76 66 L94 62 M76 71 L93 74" stroke="' + ink + '" stroke-width="2" stroke-linecap="round"/>' +
+    '</g></svg>';
+}
+function basilSvg(anim) {
+  var ink = '#241f2e', fur = '#3a3547', st = 'stroke="' + ink + '" stroke-width="3.2" stroke-linejoin="round"', sw = 'stroke="' + ink + '" stroke-width="1.8"';
+  var eye = function (cx) {
+    return '<g class="r-eye"><ellipse cx="' + cx + '" cy="52" rx="9.4" ry="10.4" fill="#d9e36a" ' + sw + '/><ellipse cx="' + cx + '" cy="53" rx="4.2" ry="7.4" fill="#14121a"/>' +
+      '<circle cx="' + (cx - 2.6) + '" cy="48.6" r="2.4" fill="#fff"/><circle cx="' + (cx + 2.6) + '" cy="57" r="1.2" fill="#fff"/></g>';
+  };
+  return '<svg' + (anim ? ' class="rue-anim"' : '') + ' viewBox="0 0 100 100" aria-hidden="true"><g class="r-head">' +
+    '<g class="r-earL"><polygon points="12,48 16,6 44,28" fill="' + fur + '" ' + st + '/><polygon points="20,38 22,18 35,29" fill="#c77a93"/></g>' +
+    '<g class="r-earR"><polygon points="88,48 84,6 56,28" fill="' + fur + '" ' + st + '/><polygon points="80,38 78,18 65,29" fill="#c77a93"/></g>' +
+    '<ellipse cx="50" cy="55" rx="39" ry="33" fill="' + fur + '" ' + st + '/>' +
+    '<path d="M30 32 Q50 24 70 32" fill="none" stroke="#5a5470" stroke-width="3" stroke-linecap="round" opacity=".7"/>' +
+    '<ellipse cx="21" cy="66" rx="6.5" ry="4.2" fill="#ff8fb0" opacity=".45"/><ellipse cx="79" cy="66" rx="6.5" ry="4.2" fill="#ff8fb0" opacity=".45"/>' +
+    eye(34) + eye(66) +
+    '<polygon points="45.5,65 54.5,65 50,70" fill="#e08aa5" stroke="' + ink + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M50 70 Q46 76 40 72 M50 70 Q54 76 60 72" fill="none" stroke="#8a84a0" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M24 66 L6 62 M24 71 L7 74 M76 66 L94 62 M76 71 L93 74" stroke="#8a84a0" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M20 83 Q50 98 80 83 L78 91 Q50 105 22 91 Z" fill="#ffd84d" ' + sw + '/>' +
+    '<path d="M50 95 l-6 -6 a4 4 0 0 1 6 -4 a4 4 0 0 1 6 4 z" fill="#ff7eb6" ' + sw + ' transform="translate(0,3)"/>' +
+    '</g></svg>';
+}
+function neilSvg(anim) {
+  var ink = '#3b2f4a', fur = '#f2a14e', dark = '#c9702a', st = 'stroke="' + ink + '" stroke-width="3.2" stroke-linejoin="round"', sw = 'stroke="' + ink + '" stroke-width="1.8"';
+  var eye = function (cx) {
+    return '<g class="r-eye"><ellipse cx="' + cx + '" cy="52" rx="8.6" ry="8.8" fill="#e3e58a" ' + sw + '/><ellipse cx="' + cx + '" cy="54" rx="3.4" ry="6" fill="#1d1d22"/>' +
+      '<circle cx="' + (cx - 2) + '" cy="50.6" r="1.9" fill="#fff"/>' +
+      '<path d="M' + (cx - 9.4) + ' 52 A9.4 9.4 0 0 1 ' + (cx + 9.4) + ' 52 Z" fill="' + fur + '" ' + sw + ' transform="translate(0,-3.5)"/></g>';
+  };
+  return '<svg' + (anim ? ' class="rue-anim"' : '') + ' viewBox="0 0 100 100" aria-hidden="true"><g class="r-head">' +
+    '<g class="r-earL"><polygon points="10,50 14,10 42,29" fill="' + fur + '" ' + st + '/><polygon points="18,40 20,21 33,30" fill="#f4a9a0"/></g>' +
+    '<g class="r-earR"><polygon points="90,50 86,10 58,29" fill="' + fur + '" ' + st + '/><polygon points="82,40 80,21 67,30" fill="#f4a9a0"/></g>' +
+    '<ellipse cx="50" cy="57" rx="45" ry="34" fill="' + fur + '" ' + st + '/>' +
+    '<path d="M50 24 L50 38 M40 26 L42 38 M60 26 L58 38" stroke="' + dark + '" stroke-width="3.6" stroke-linecap="round" fill="none"/>' +
+    '<path d="M7 56 L19 58 M8 65 L20 64 M93 56 L81 58 M92 65 L80 64" stroke="' + dark + '" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<ellipse cx="50" cy="71" rx="17" ry="11" fill="#fbd9a6"/>' +
+    '<ellipse cx="19" cy="68" rx="6.5" ry="4.2" fill="#ff8fb0" opacity=".5"/><ellipse cx="81" cy="68" rx="6.5" ry="4.2" fill="#ff8fb0" opacity=".5"/>' +
+    eye(34) + eye(66) +
+    '<polygon points="45.5,65 54.5,65 50,70" fill="#f08e8e" stroke="' + ink + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M50 70 Q46 76 40 73 M50 70 Q54 76 60 73" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M22 68 L5 64 M22 73 L6 76 M78 68 L95 64 M78 73 L94 76" stroke="' + ink + '" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M16 86 Q50 99 84 86 L82 93 Q50 106 18 93 Z" fill="#35b864" ' + sw + '/>' +
+    '<path d="M42 96 L42 90 L50 85 L58 90 L58 96 Z" fill="#ffd84d" ' + sw + ' transform="translate(0,3)"/>' +
+    '</g></svg>';
+}
+function ollieSvg(anim) {
+  var ink = '#2a2030', st = 'stroke="' + ink + '" stroke-width="3.2" stroke-linejoin="round"', sw = 'stroke="' + ink + '" stroke-width="1.8"';
+  return '<svg' + (anim ? ' class="rue-anim"' : '') + ' viewBox="0 0 100 100" style="overflow:visible" aria-hidden="true"><g transform="translate(0 -2)">' +
+    '<path transform="rotate(-55 32 38)" d="M36 30 Q26 8 18 8 Q12 10 8 22 Q16 20 20 30 Q22 38 28 44 Z" fill="#a8693a" ' + st + '/>' +
+    '<path transform="rotate(55 68 38)" d="M64 30 Q74 8 82 8 Q88 10 92 22 Q84 20 80 30 Q78 38 72 44 Z" fill="#a8693a" ' + st + '/>' +
+    '<path d="M50 20 Q80 20 81 50 Q81 79 50 85 Q19 79 19 50 Q20 20 50 20 Z" fill="#d9a066" ' + st + '/>' +
+    '<path d="M50 22 Q57 32 56 52 L44 52 Q43 32 50 22 Z" fill="#e8bd8a"/>' +
+    '<ellipse cx="50" cy="68" rx="19" ry="14.5" fill="#f4e4cc" ' + sw + '/>' +
+    '<ellipse cx="50" cy="73" rx="10" ry="6.5" fill="#fffaf2"/>' +
+    '<g class="r-eye"><circle cx="37" cy="48" r="5.6" fill="#14121a"/><circle cx="35.2" cy="46" r="1.9" fill="#fff"/></g>' +
+    '<g class="r-eye"><circle cx="63" cy="48" r="5.6" fill="#14121a"/><circle cx="61.2" cy="46" r="1.9" fill="#fff"/></g>' +
+    '<ellipse cx="50" cy="60" rx="7" ry="5" fill="#1c1822"/><ellipse cx="48" cy="58.4" rx="2" ry="1.2" fill="#fff" opacity=".6"/>' +
+    '<path d="M50 65 Q50 72 43 73 M50 65 Q50 72 57 73" fill="none" stroke="' + ink + '" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M27 84 Q50 96 73 84 L74 91 Q50 104 26 91 Z" fill="#ff7eb6" ' + st + '/>' +
+    '<circle cx="50" cy="99" r="6" fill="#ffd84d" ' + sw + '/></g></svg>';
+}
+/* Polly: a big, round, boisterous black cat */
+function pollySvg(anim) {
+  var ink = '#241f2e', fur = '#2f2b3a', st = 'stroke="' + ink + '" stroke-width="3.2" stroke-linejoin="round"', sw = 'stroke="' + ink + '" stroke-width="1.8"';
+  var eye = function (cx) { return '<g class="r-eye"><circle cx="' + cx + '" cy="47" r="9.6" fill="#7fd06a" ' + sw + '/><circle cx="' + cx + '" cy="47.6" r="6" fill="#14121a"/><circle cx="' + (cx - 2.6) + '" cy="44.4" r="2.6" fill="#fff"/><circle cx="' + (cx + 2.4) + '" cy="50.6" r="1.2" fill="#fff"/></g>'; };
+  return '<svg' + (anim ? ' class="rue-anim"' : '') + ' viewBox="0 0 100 100" aria-hidden="true"><g class="r-head">' +
+    '<g class="r-earL"><polygon points="13,42 17,8 43,25" fill="' + fur + '" ' + st + '/><polygon points="21,33 23,17 34,26" fill="#c77a93"/></g><g class="r-earR"><polygon points="87,42 83,8 57,25" fill="' + fur + '" ' + st + '/><polygon points="79,33 77,17 66,26" fill="#c77a93"/></g>' +
+    '<path d="M50 20 Q82 20 88 44 Q100 58 96 74 Q91 94 66 96 Q50 98 34 96 Q9 94 4 74 Q0 58 12 44 Q18 20 50 20 Z" fill="' + fur + '" ' + st + '/>' +
+    '<path d="M32 27 Q50 21 68 27" fill="none" stroke="#575069" stroke-width="3" stroke-linecap="round" opacity=".8"/>' +
+    '<ellipse cx="33" cy="70" rx="19" ry="13.500" fill="#3d384a"/><ellipse cx="67" cy="70" rx="19" ry="13.500" fill="#3d384a"/>' +
+    '<path d="M22 89 Q50 98 78 89" fill="none" stroke="#575069" stroke-width="2.600" stroke-linecap="round"/>' +
+    '<ellipse cx="15" cy="65" rx="6.500" ry="4.200" fill="#ff8fb0" opacity=".45"/><ellipse cx="85" cy="65" rx="6.500" ry="4.200" fill="#ff8fb0" opacity=".45"/>' + eye(32) + eye(68) +
+    '<path d="M36 68 Q50 73 64 68 Q63 87 50 87 Q37 87 36 68 Z" fill="#7a2230" ' + sw + '/><path d="M41.500 82 Q50 74.500 58.500 82 Q55 86.200 50 86.200 Q45 86.200 41.500 82 Z" fill="#ff8fa3"/><path d="M40 69.300 l2.200 5 l2.400 -4 M60 69.300 l-2.200 5 l-2.400 -4" fill="#fff" stroke="#fff" stroke-width=".6" stroke-linejoin="round"/>' +
+    '<path d="M35 67.500 Q43 71 50 69.500 Q57 71 65 67.500" fill="none" stroke="#a49dba" stroke-width="2.400" stroke-linecap="round"/><polygon points="44.500,60 55.500,60 50,66" fill="#e08aa5" stroke="' + ink + '" stroke-width="1.400" stroke-linejoin="round"/><path d="M50 66 V69.500" stroke="#a49dba" stroke-width="2.200" stroke-linecap="round"/>' +
+    '<path d="M18 68 L1 63 M18 74 L2 77 M82 68 L99 63 M82 74 L98 77" stroke="#a49dba" stroke-width="2" stroke-linecap="round"/></g></svg>';
+}
+A.rue = rueSvg; A.pip = pipSvg; A.basil = basilSvg; A.neil = neilSvg; A.ollie = ollieSvg; A.polly = pollySvg;
 
 window.CRITTERS = {
   art: Object.assign({}, A, { cunty: cuntySvg, tiddies: tiddiesSvg }),

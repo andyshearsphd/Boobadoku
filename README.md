@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v47** (shown on the front screen), built on doku-engine **1.25.0** (recorded in `engine/VERSION`).
+**Version: v48** (shown on the front screen), built on doku-engine **1.27.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -16,7 +16,7 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - `#christmas`: every December 25, with snow. 3 hints and 1 rescue.
 - `#birthday`, `#anniversary`, `#mothersday`: 3 hints and 1 rescue each.
 - `#streak`: every 7 dailies in a row, 3 hints, then 6, then 10, then over again. Gift hints are kept until used.
-- `#fifty`, `#hundred`: every 50 levels. A rescue follows each one, which gives one bone back after losing (it has no preview).
+- `#fifty`, `#hundred`: every 50 levels. A rescue follows each one, which gives one life back after losing (it has no preview).
 - `#puppies`: the puppy party, level 250, 500 and so on. `#puppypicture`: the screen after it.
 - `#reunion`: level 200, 400 and so on, every foster on one screen.
 - `#petey`: Petey gets out. About 1 win in 8 on Ohio rounds; catching him 6 times in 11 is worth 2 hints (the test link gives none).
@@ -27,7 +27,7 @@ Level 1000 brings the Roast of Mom, then Dad's letter and photo, then the credit
 
 The link preview is `assets/share.jpg` (1200x630) with the `og:` tags in `index.html`; the Home Screen icon is `assets/icon.png`. When either picture changes, raise its `?i=` number so apps fetch it again.
 
-The Album button on the front screen fills in as critters are found. Finding everybody (the puppies come at level 250) brings the Everybody Parade, called by Cunty and Tiddies, then 3 hints and 1 rescue. `#everybody` shows the parade early; its script is `album.parade` in `config.js`.
+The Album button on the front screen fills in as critters are found. It has three sections: Babies, Foster babies and Petamours (`group` on a critter). The lives are fish, bones, strawberries or stars depending on who leads the board (`kind`, `icons.lives`). Finding everybody (the puppies come at level 250) brings the Everybody Parade, called by Cunty and Tiddies, then 3 hints and 1 rescue. `#everybody` shows the parade early; its script is `album.parade` in `config.js`.
 
 Backgrounds (`scenes.js`): a sunny day in light mode, night in dark mode. The bright stars are real, placed by right ascension and declination for the time and direction each scene names (`lst`, `az`).
 
