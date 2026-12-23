@@ -278,6 +278,67 @@ S.oh_kent = function () {
   var squirrel = '<g transform="translate(108 340)">' + P('M-9 0 Q-20 -6 -17 -18 Q-14 -27 -6 -23 Q-1 -19 -6 -14 Q-10 -9 -4 -4 Z', '#1c1a20') + '<ellipse cx="2" cy="-6" rx="7" ry="7.4" fill="#1c1a20"/>' + C(8, -14, 4.6, '#1c1a20') + P('M5.5 -17 l.6 -5 l3 3.6 Z', '#1c1a20') + C(9.6, -14.8, 1, '#ffffff') + P('M7 -8 l6 -1 v2 l-5 1.6 Z', '#1c1a20') + C(13.4, -8.6, 2, '#a8702c') + '</g>';
   return wrap({ seed: 121, lst: 22, az: 80 }, h + hall + hill + big(28, 330, 24, '#d8702c', '#eda04a') + big(82, 322, 15, '#e0b03c', '#f2d070') + big(150, 316, 11, '#c4552c', '#e07a48') + big(382, 330, 22, '#c4452c', '#e87a4a') + lamp + leaves + squirrel);
 };
+/* Westfield, Indiana, in the 1990s: a few two story brick buildings, Pop's with its parking lot and a kid's bike out front,
+   and a tractor going down the street */
+S.in_westfield = function () {
+  var h = '', k;
+  function shop(x, w, top, col, trim, awn) {
+    var o = R(x, top, w, 316 - top, col) + R(x - 2, top - 5, w + 4, 7, trim);
+    for (k = 0; k < 2; k++) { var wx = x + w * (k ? .62 : .16); o += R(wx - 1.5, top + 14, 14, 25, trim) + R(wx, top + 15.5, 11, 22, k ? '#3a4458' : '#ffd98a') + R(wx, top + 26, 11, 1.4, trim); }
+    return o + P('M' + (x + 1) + ' 278 H' + (x + w - 1) + ' l3 9 H' + (x - 2) + ' Z', awn) + R(x + 5, 289, w * .52, 22, '#ffd98a') + R(x + w * .72, 289, 9, 27, '#5a3426');
+  }
+  h += tree(150, 316, 15, '#3f7a44') + tree(396, 314, 18, '#3f7a44');
+  h += shop(-10, 48, 230, '#a5523f', '#d8c8a8', '#3f7a4c') + shop(38, 46, 222, '#c4a06a', '#f0e6d0', '#b8433a') + shop(84, 46, 232, '#8a4636', '#d8c8a8', '#3a5a9a');
+  h += R(0, 314, 400, 12, '#c9c2b4') + R(0, 326, 400, 24, '#5a5862') + L('M8 339 h28 M66 339 h28 M124 339 h0 M240 339 h28 M298 339 h28 M356 339 h28', '#e8c84a', 2.6);
+  /* Pop's */
+  h += P('M196 311 H400 V326 H178 Z', '#6a6872') + L('M226 312 L218 325 M262 312 L257 325 M298 312 L296 325 M334 312 L335 325 M370 312 L374 325', '#f0ece0', 1.8);
+  h += R(222, 266, 156, 46, '#d8c4a0') + R(222, 304, 156, 8, '#a5523f') + R(214, 246, 172, 22, '#b8332e') + R(214, 264, 172, 4, '#f4efe2') + R(214, 243, 172, 4, '#f4efe2');
+  h += R(230, 273, 46, 30, '#f4efe2') + R(232, 275, 42, 26, '#ffd98a') + R(324, 273, 46, 30, '#f4efe2') + R(326, 275, 42, 26, '#ffd98a') + R(287, 272, 28, 40, '#f4efe2') + R(289, 274, 11.500, 38, '#ffd98a') + R(302, 274, 11.500, 38, '#ffd98a');
+  h += R(236, 279, 15, 10, '#f4efe2') + L('M238.500 282.500 h10 M238.500 285.500 h7', '#b8332e', 1.3) + R(348, 280, 15, 9, '#3a6ab0');
+  h += '<text x="300" y="262.500" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="900" font-size="19" letter-spacing="2" fill="' + (DAY ? '#fffaf0' : '#ffe9a8') + '">POP\'S</text>';
+  /* the bike, parked in front */
+  h += '<g transform="translate(246 318)">' + L('M-11 0 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M11 0 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0', '#26242c', 2.300) + L('M-11 0 L-6 -12 H7 L11 0 M-6 -12 L1 0 H-11 M1 0 L7 -12 M-6 -12 L-7.500 -16 M7 -12 L6 -18 h6', '#8a3ab8', 2.400) + L('M-11 -17 h8', '#26242c', 3) + '</g>';
+  /* the tractor */
+  var t = L('M196 318 V304 M196 304 q0 -4 4 -4', '#3a3a40', 3) + C(202, 296, 4, '#9a9aa4', ' opacity=".5"') + C(211, 288, 5.5, '#9a9aa4', ' opacity=".35"') +
+    P('M180 330 V316 q0 -4 4 -4 h34 v18 Z', '#c8362c') + R(178, 314, 4, 13, '#e8e0d0') + L('M186 318 h26 M186 323 h26', '#8a2018', 1.6) + P('M216 330 v-22 h8 l4 10 h20 v14 Z', '#c8362c') + L('M222 308 l-7 -7', '#2a2830', 2.6) + L('M210 303 l8 -5', '#2a2830', 2.6) +
+    /* the farmer: ball cap, plaid shirt, overalls */
+    P('M228 318 q-1 -20 9 -20 q9 0 9 20 z', '#3a5a9a') + P('M229 306 q1 -10 8 -10 q7 0 8 9 l-2 3 h-12 z', '#b8433a') + L('M231 303 L217 302', '#b8433a', 4.4) + C(215.5, 301.6, 2.6, '#e0a880') + C(236, 289, 6.6, '#e0a880') + P('M229 288 q0 -8 7.4 -8 q7 0 7 7 l-13 .4 l-8 1.4 q0 -1.4 6.600 -.8 z', '#3f7a4c') + C(233, 289.600, .9, '#2a2020') + L('M231 292.600 q2 1.600 4 .4', '#8a4a3a', 1.2) + P('M244 318 h9 v-16 h-4 v11 h-5 z', '#2a2830');
+  function wheel(x, y, r) { var o = C(x, y, r, '#232129'), k; for (k = 0; k < 12; k++) o += '<rect x="' + (x - 1.6) + '" y="' + (y - r - 1.4) + '" width="3.2" height="4" fill="#232129" transform="rotate(' + k * 30 + ' ' + x + ' ' + y + ')"/>'; return o + C(x, y, r * .56, '#e8c84a') + C(x, y, r * .2, '#8a6a1a'); }
+  t += wheel(242, 325, 17) + wheel(188, 333, 9);
+  return wrap({ seed: 131, lst: 17, az: 60 }, h + '<g transform="translate(-44 4)">' + t + '</g>');
+};
+/* Ravenna, Ohio: the house across the street. He has a lawn chair, a Speedo, a beer and a fire, and he is having a great night */
+S.oh_ravenna = function () {
+  var h = '', i;
+  function bare(x, y, k) { return L('M' + x + ' ' + y + ' V' + (y - 34 * k) + ' M' + x + ' ' + (y - 22 * k) + ' l' + -13 * k + ' ' + -17 * k + ' M' + x + ' ' + (y - 28 * k) + ' l' + 13 * k + ' ' + -19 * k + ' M' + x + ' ' + (y - 34 * k) + ' l' + -6 * k + ' ' + -16 * k + ' M' + (x - 8 * k) + ' ' + (y - 32 * k) + ' l' + -9 * k + ' ' + -3 * k + ' M' + (x + 7 * k) + ' ' + (y - 38 * k) + ' l' + 10 * k + ' ' + -2 * k, '#4a3a30', 3.2 * k); }
+  h += bare(22, 312, 1.5) + bare(118, 308, 1.1) + bare(388, 312, 1.6);
+  /* the house: one story, a roof that gave up, a tarp, a boarded window */
+  h += P('M206 262 Q250 240 292 241 Q340 242 384 262 L380 266 Q296 252 210 267 Z', '#4a4450') + P('M214 262 Q262 246 292 247 Q336 248 376 262 V312 H214 Z', '#a8a890');
+  for (i = 0; i < 6; i++) h += L('M214 ' + (268 + i * 7.6) + ' H376', '#8a8a74', 1.2);
+  h += P('M206 262 Q250 240 292 241 Q340 242 384 262 L379 267 Q340 250 292 251 Q250 251 211 267 Z', '#5a5058') + P('M300 241.500 Q326 243 350 249 L347 262 Q322 254 298 253 Z', '#3a7ac8') + R(228, 238, 11, 18, '#8a4636') + R(226, 236, 15, 4, '#6a3428');
+  h += R(226, 274, 24, 20, '#e0dcc8') + R(228, 276, 20, 16, '#ffd98a') + L('M238 276 V292 M228 284 H248', '#e0dcc8', 1.6) + R(332, 274, 26, 21, '#b08a58') + L('M332 279 h26 M332 285 h26 M332 290 h26 M334 275 l22 19', '#7a5a34', 1.6);
+  h += R(280, 272, 20, 40, '#7a3a2e') + R(283, 276, 14, 14, '#ffd98a') + C(296.500, 294, 1.3, '#e8c84a') + P('M268 312 h46 v5 h-46 z', '#8a7a64') + P('M264 316 h54 v4 h-54 z', '#7a6a56') + L('M270 312 V270 M312 312 L309 270', '#c8c0a8', 2.6) + P('M262 271 L290 262 L318 269 L316 273 L290 267 L264 275 Z', '#5a5058');
+  /* a dish, and the Christmas lights that never came down */
+  h += L('M366 262 v-10', '#6a6a74', 2) + '<ellipse cx="368" cy="249" rx="8" ry="5" transform="rotate(-28 368 249)" fill="#c8ccd4"/>';
+  /* grass, junk, a car on blocks */
+  h += P('M0 312 Q110 304 214 311 T400 311 V334 H0 Z', '#6a7a44') + P('M328 326 V315 q1 -3 6 -3 l8 -1 q6 -9 11 -9 h14 q6 0 10 9 l12 2 q5 1 5 4 V326 Z', '#a8683c') + P('M345 311 q4 -6 8 -6 h5 v6 z M361 305 h6 q4 0 7 6 h-13 z', '#3a4458') + R(337, 325, 9, 6, '#9a9a94') + R(377, 325, 9, 6, '#9a9a94') + P('M362 316 h10 v7 h-10 z', '#7a8a9c');
+  h += R(196, 316, 17, 12, '#3a7ac8') + R(195, 313, 19, 5, '#f0ece0');   /* the cooler */
+  h += R(0, 333, 400, 17, '#565460') + L('M10 343 h30 M80 343 h30 M150 343 h30 M220 343 h30 M290 343 h30 M360 343 h30', '#b8a84a', 2);
+  var k = DAY ? 1 : .86, skin = DAY ? '#efb48e' : '#dd9468', shade = DAY ? '#d8946e' : '#b86a48', cool = DAY ? '#6a7480' : '#4a5160';
+  /* him, in front of his chair. Raw colors: the fire lights him */
+  var man = L('M146 331 L166 309 M174 331 L150 309', cool, 2.6) + P('M143 288 L164 290 L169 311 L146 311 Z', DAY ? '#3aa06a' : '#2a7a54') + L('M147 294 L166 295 M148 300 L167 301 M149 306 L168 306', DAY ? '#f4f0e0' : '#c8b8a0', 2) + L('M142 288 L146 312 M141 303 H156', cool, 2.6) +
+    L('M160 312 L180 309 L183 328', skin, 7.5) + L('M156 314 L172 316 L174 330', shade, 7.5) + P('M179 326 h11 q2 4 -1 5 h-10 z M170 328 h11 q2 4 -1 5 h-10 z', DAY ? '#4a4038' : '#3a2e28') +
+    '<ellipse cx="156" cy="301" rx="11" ry="13.500" fill="' + skin + '"/><ellipse cx="160" cy="304" rx="9.500" ry="8.500" fill="' + skin + '"/>' + L('M152 294 q4 3 8 1', shade, 1.4) + C(162, 304, 1, shade) + P('M147 309 Q157 315 169 309 L167 316 Q157 319 149 315 Z', '#e02a5a') + L('M149 311 q9 4 18 0', '#ffd84d', 1.4) +
+    C(155, 280, 8.200, skin) + P('M146.500 279 Q146 270 155 270 Q163 270 163.500 277 L171 278 Q170 280.500 163 280 Z', '#d8402c') + P('M148 282 Q149 292 157 291.500 Q163 290 163 283 Q159 286 155 284 Q151 285 148 282 Z', '#6a4028') + C(158.600, 280, 1, '#2a1a14') + L('M156 286.500 q3 1.500 5 -.4', '#f4e8dc', 1.6) +
+    L('M150 293 L144 304 L153 306', shade, 5.500) + L('M161 293 L174 297 L179 286', skin, 5.500) + R(175.500, 275, 7, 12, '#e8c84a', ' rx="1.500"') + R(175.500, 279, 7, 4, '#ffffff') + R(176.200, 273.600, 5.600, 2, '#d8dce4');
+  /* the bonfire */
+  var fx = 92, fire = (DAY ? '' : C(fx, 308, 74, '#ff8a2a', ' opacity=".10"') + C(fx, 308, 50, '#ff9a3a', ' opacity=".14"') + C(fx, 308, 30, '#ffb04a', ' opacity=".2"')) + L('M72 330 L112 322 M72 322 L112 330 M78 332 H108', DAY ? '#6a4630' : '#5a3420', 6) +
+    P('M72 326 Q66 306 80 296 Q80 304 85 304 Q80 284 95 268 Q95 284 103 290 Q106 284 104 278 Q120 296 113 326 Q92 334 72 326 Z', '#f2601c') + P('M79 326 Q74 312 84 304 Q86 310 90 308 Q87 294 96 284 Q98 298 105 304 Q111 314 106 326 Q92 331 79 326 Z', '#ffa52c') + P('M86 326 Q83 316 91 308 Q94 300 96 298 Q97 308 101 314 Q104 320 99 326 Q92 329 86 326 Z', '#ffe27a') + C(80, 280, 1.600, '#ffb04a') + C(108, 266, 1.500, '#ffb04a') + C(98, 254, 1.200, '#ff8a2a') + C(116, 284, 1.200, '#ffb04a');
+  /* the lights on the porch */
+  var bulbs = '', cb = ['#ff4a4a', '#4ad86a', '#4a9aff', '#ffd84a', '#ff6ad8'];
+  for (i = 0; i < 13; i++) { var bx = 214 + i * 13.500, by = 266 - Math.sin(i / 12 * Math.PI) * 14 + (i % 2) * 2.500; if (bx > 294 && bx < 352) by += 3; bulbs += (DAY ? '' : C(bx, by, 5, cb[i % 5], ' opacity=".3"')) + C(bx, by, DAY ? 1.500 : 2, cb[i % 5]); }
+  return wrap({ seed: 141, lst: 22, az: 65 }, h, bulbs + fire + man);
+};
 /* every scene is drawn for a sunny day or for the night */
 Object.keys(S).forEach(function (k) { var f = S[k]; S[k] = function (dark) { DAY = !dark; return f(); }; });
 window.CRITTERS.scenes = S;

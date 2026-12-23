@@ -241,6 +241,22 @@ A.mabel = dog({ id: 'mabel', fur: '#fffdfb', ear: 'fold', earFill: '#fbeeee', mu
   brows: '<path d="M27 34 Q34 30 41 34 M73 34 Q66 30 59 34" stroke="#d9c7c9" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
   jowl: '<path d="M43 82 C46 80.5 49 78 50 74 C51 78 54 80.5 57 82 Q58 93 50 93 Q42 93 43 82 Z" fill="#ff8fa3" stroke="#3b2f4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M50 67 L50 74 C48 81 40 85 33 82 C28 80 26 75 27 71 M50 74 C52 81 60 85 67 82 C72 80 74 75 73 71" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/>' });
 
+/* Mitzi: a scruffy little black and white shih tzu mix. Perfectly trained. Do not be fooled. */
+A.mitzi = dog({ id: 'mitzi', fit: 0.94, fur: '#fbf7ef', ear: 'hang', earFill: '#2a2630', muzzle: '#fffdf8', mrx: 21, mry: 13, ny: 61, nrx: 6.6, nose: '#17141c', ex: 17, ey: 50, er: 4, eyeCol: '#17141c', mouth: 'none', whisk: '',
+  head: 'M20 30 L25 20 L31 24 L36 13 L42 20 L48 9 L54 19 L61 11 L65 21 L73 17 L76 28 L84 31 L81 40 L90 48 L82 54 L90 65 L80 68 L84 80 L73 79 L70 91 L62 85 L56 97 L50 88 L43 97 L38 86 L29 91 L27 79 L16 80 L20 68 L10 65 L18 54 L10 48 L19 40 L16 31 Z',
+  marks: '<path d="M10 10 H45 Q44 30 46 42 Q45 58 31 63 Q18 64 8 56 Z M90 10 H57 Q56 30 54 42 Q55 58 69 63 Q82 64 92 56 Z" fill="#2a2630"/><path d="M24 70 l6 8 M76 70 l-6 8 M38 80 l3 8 M62 80 l-3 8 M50 78 v8" stroke="#d5cbbd" stroke-width="2.4" stroke-linecap="round"/>',
+  earExtra: '<path d="M1 60 l-2 14 l6 -5 l1 11 l5 -8 l5 8 l2 -12" fill="#2a2630" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/>',
+  wrinkles: '<circle cx="33" cy="50" r="10.5" fill="#fffef8" stroke="#17141c" stroke-width="1.6"/><circle cx="67" cy="50" r="10.5" fill="#fffef8" stroke="#17141c" stroke-width="1.6"/><path d="M24 53 l5 -1.500 M27 57.500 l4 -3 M76 53 l-5 -1.500 M73 57.500 l-4 -3" stroke="#e8707a" stroke-width="1.1" stroke-linecap="round"/>',
+  brows: '<path d="M21 37 L41 42 M79 37 L59 42" stroke="#fbf7ef" stroke-width="4" stroke-linecap="round"/>',
+  extra: '<path d="M50 65 V70 M33 72 Q41 76 50 70 Q59 76 67 72" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 74.500 l2.400 -7 l3.400 7.400 Z M62 74.500 l-2.400 -7 l-3.400 7.400 Z" fill="#fff" stroke="#3b2f4a" stroke-width="1.500" stroke-linejoin="round"/>' });
+/* Maggie: white with grey patches and floppy grey ears, part hound, part pit bull, maybe part Weimaraner */
+A.maggie = dog({ id: 'maggie', fur: '#fdfcf9', ear: 'flop', earFill: '#8d94a1', muzzle: '#fffefb', mrx: 19, mry: 13, ny: 63, nrx: 8.6, nose: '#5b5762', ex: 16.500, ey: 47, er: 5.8, eyeCol: '#8a6a2c', whisk: '', mouth: 'none',
+  head: 'M17 44 Q18 18 50 18 Q82 18 83 44 Q84 58 77 67 Q73 82 63 88 Q57 92 50 92 Q43 92 37 88 Q27 82 23 67 Q16 58 17 44 Z',
+  earExtra: '<path d="M12 36 Q8 50 11 64" stroke="#757c8a" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  marks: '<path d="M12 14 H42 Q48 26 45 42 Q42 60 30 62 Q18 62 12 50 Z" fill="#9aa1ad"/><path d="M66 18 Q78 16 88 30 V48 Q78 44 72 34 Q66 28 66 18 Z" fill="#9aa1ad"/><circle cx="73" cy="70" r="4" fill="#b4bac4"/><circle cx="66" cy="80" r="2.400" fill="#b4bac4"/>',
+  brows: '<path d="M27 35 Q33 31 40 35" stroke="#767d8b" stroke-width="2.800" fill="none" stroke-linecap="round"/><path d="M60 35 Q67 31 73 35" stroke="#a9afba" stroke-width="2.800" fill="none" stroke-linecap="round"/>',
+  jowl: '<path d="M35 73 Q50 80 65 73 Q64 88 50 88 Q36 88 35 73 Z" fill="#7a2230" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/><path d="M41 84 Q50 76 59 84 Q55 88 50 88 Q45 88 41 84 Z" fill="#ff8fa3"/><path d="M50 67 V74 M31 70 Q35 75 41 75 Q47 75.500 50 73.500 Q53 75.500 59 75 Q65 75 69 70" fill="none" stroke="#3b2f4a" stroke-width="2.400" stroke-linecap="round"/>' });
+
 /* CAMEO DOGS */
 var TAN = '<path d="M30 70 L12 67 M30 75 L13 79 M70 70 L88 67 M70 75 L87 79" stroke="#8d88a0" stroke-width="2" stroke-linecap="round"/>';
 A.crosby = dog({ id: 'crosby', fur: '#2d2a33', ear: 'semi', earFill: '#26222b', muzzle: '#4a4552', mrx: 15, mry: 12, nose: '#0f0e12',
@@ -257,8 +273,6 @@ A.stanley = dog({ id: 'stanley', fur: '#c89a58', ear: 'rose', earFill: '#a8772f'
   head: 'M13 44 Q13 20 34 20 L66 20 Q87 20 87 44 Q91 68 78 82 Q66 92 50 92 Q34 92 22 82 Q9 68 13 44 Z',
   marks: '<path d="M45 20 L47 44 L53 44 L55 20Z" fill="#fffaf0"/>',
   wrinkles: '<path d="M31 29 Q37 32 42 30 M69 29 Q63 32 58 30 M20 66 Q23 74 30 77 M80 66 Q77 74 70 77" stroke="#8a5a28" stroke-width="2.4" stroke-linecap="round" fill="none"/>', whisk: W_WHITE, brows: browDots('#a06a30') });
-A.maggie = dog({ id: 'maggie', fur: '#f4f1ea', ear: 'rose', earFill: '#9097a3', muzzle: '#fffdfa', mrx: 17, mry: 13,
-  marks: '<ellipse cx="30" cy="30" rx="12" ry="9" fill="#9097a3"/><ellipse cx="72" cy="42" rx="8" ry="7" fill="#b3b8c1"/><ellipse cx="66" cy="26" rx="6" ry="5" fill="#9097a3"/>', whisk: TAN });
 A.waylon = dog({ id: 'waylon', fur: '#2b2830', ear: 'drop', earFill: '#222028', muzzle: '#3a3640', mrx: 18, mry: 14, nose: '#0f0e12', eyeCol: '#5a3a1e',
   head: 'M10 50 Q10 19 50 19 Q90 19 90 50 Q90 75 70 86 Q60 92 50 92 Q40 92 30 86 Q10 75 10 50 Z',
   brows: '<ellipse cx="34" cy="38" rx="4.4" ry="3.2" fill="#b9753b"/><ellipse cx="66" cy="38" rx="4.4" ry="3.2" fill="#b9753b"/>', marks: '<ellipse cx="50" cy="76" rx="14" ry="10" fill="#8a5230" opacity=".6"/>', whisk: TAN });
@@ -423,7 +437,7 @@ function cone(i) {
 }
 /* every foster on one picture, for level 200 */
 A.reunion = function (anim) {
-  var who = 'Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 5, 6, 5], k = 0, h = '';
+  var who = 'Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Maggie Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 6, 6, 5], k = 0, h = '';
   rows.forEach(function (n, r) { for (var i = 0; i < n; i++, k++) {
     var x = 210 - n * 34 + i * 68 + 5, y = r * 82;
     h += A[who[k].toLowerCase()](anim && k % 5 === 0).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="58" height="58"') + '<text x="' + (x + 29) + '" y="' + (y + 74) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="currentColor">' + who[k] + '</text>';

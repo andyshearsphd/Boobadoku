@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v39",
+  build: "v40",
   showVersion: true,
 
   title: "Boobadoku",
@@ -230,12 +230,32 @@ window.CONFIG = {
       "Tap my shoulder. Then we play.",
       "Play with me! Wave if you mean yes."
     ] },
+    { name: "Maggie", art: "maggie", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "HI, FOSTER MOM! Hi hi hi! Oh no. I puddled.",
+      "You're here! You're really here! Somebody get a towel!",
+      "I love you! I love this square! I love everybody!",
+      "I'm fine! I'm calm! I'm... nope, there it goes.",
+      "Can I sit with you? On you? Near you? All of it?",
+      "My whole back half is wagging.",
+      "Best day ever! Again!",
+      "Don't look at the floor. Look at my face!"
+    ] },
     { name: "Meathead", art: "meathead", color: "#c9a6f2", tier: "good", places: ["oh"], winLines: ["One more level! You've got another rep in you!"], lines: [
       "YEAH, Foster Mom! Crushing it!",
       "Do you even solve? You do! I'm so proud!",
       "I've been lifting. Mostly sticks. BIG sticks.",
       "Any chicks around? Asking for my whole self.",
       "Great form on that square, seriously."
+    ] },
+    { name: "Mitzi", art: "mitzi", color: "#c9a6f2", tier: "good", places: ["in"], lines: [
+      "Sit. Stay. Roll over. I know them all. I also know where you sleep.",
+      "Hi, Mom! I love you! Who is THAT? I'll bite them.",
+      "I heel. I fetch. I hold grudges.",
+      "Mom may pet me. Mom only. This is your one warning.",
+      "I was told to wait. I'm waiting. I'm also vibrating.",
+      "Everyone in this puzzle has ankles. I counted.",
+      "Good girl? Yes. Safe? No.",
+      "Tell Dad I said grrrr."
     ] },
     { name: "Mollie", art: "mollie", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
       "Has anyone seen a rogue kitten? I'm on the case!",
@@ -384,16 +404,16 @@ window.CONFIG = {
 
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
-    { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot"] },
-    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_kent", "oh_cleveland"] },
+    { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot", "in_westfield"] },
+    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_kent", "oh_cleveland", "oh_ravenna"] },
     { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"] },
     { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge"] }
   ],
 
   /* A few faint words over each background. */
   sceneLabels: {
-    in_muncie: "Muncie", in_depot: "Muncie",
-    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_kent: "Kent State", oh_valley: "Cuyahoga Valley National Park",
+    in_muncie: "Muncie", in_depot: "Muncie", in_westfield: "Westfield",
+    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_kent: "Kent State", oh_ravenna: "Ravenna", oh_valley: "Cuyahoga Valley National Park",
     wi_market: "Appleton", wi_beach: "Lake Michigan", wi_lake: "Lake Winnebago",
     pa_gaslamps: "Wellsboro", pa_fountain: "Wellsboro", pa_gorge: "Pennsylvania"
   },
@@ -542,6 +562,8 @@ window.CONFIG = {
       kelsey: {f: 1000, d: 0.4, g: 0.9, style: "squawk"},
       otis: {f: 1500, d: 0.4, g: 1, style: "chirp"},
       zack: {f: 600, d: 0.55, g: 1, style: "squawk"},
+      mitzi: {f: 640, d: 0.2, g: 1.2, style: "bark"},
+      maggie: {f: 290, d: 0.36, g: 1.1, style: "bark"},
       thor: {f: 105, d: 0.6, g: 1.2, style: "bark"},
       pupadelaide: {f: 700, d: 0.18, g: 0.8, style: "bark"},
       pupboston: {f: 745, d: 0.18, g: 0.8, style: "bark"},
@@ -674,7 +696,7 @@ window.CONFIG = {
         { name: "Gene", line: "IS THIS MY PARADE?! THIS IS MY PARADE!", at: "gene" },
         { name: "Cunty", line: "And that's our budget." },
         { name: "Tiddies", line: "You found every single one of us, Mom." },
-        { name: "Cunty", line: "Fifty-six. And you'd take fifty-seven. We know you." },
+        { name: "Cunty", line: "Fifty-eight. And you'd take fifty-nine. We know you." },
         { name: "Tiddies", line: "From all of us: we love you." },
         { name: "Cunty", line: "She said it. I was merely present." }
       ]
