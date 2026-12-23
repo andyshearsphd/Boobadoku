@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v35** (shown on the front screen), built on doku-engine **1.19.1** (recorded in `engine/VERSION`).
+**Version: v36** (shown on the front screen), built on doku-engine **1.20.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -17,8 +17,14 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - `#streak`: every 7 dailies in a row, 3 hints, then 6, then 10, then over again. Gift hints are kept until used.
 - `#fifty`, `#hundred`: every 50 levels. `#rescue`: the rescue that follows, which gives one bone back after losing. This one is real: every tap of its button adds a rescue in that browser.
 - `#puppies`: the puppy party, level 250, 500 and so on. `#puppypicture`: the screen after it.
+- `#reunion`: level 200, 400 and so on, every foster on one screen.
+- `#petey`: Petey gets out. About 1 win in 8 on Ohio rounds; catching him five times is worth a hint (the test link gives none).
 - `#parade`: ten rounds in a row with three stars. `#takeover`: Gene, in a level.
 - Poke the face on the front screen 13 times to see Cunty give up.
+
+The Album button on the front screen fills in as critters are found. Finding everybody (the puppies come at level 250) brings a note, 3 hints and 1 rescue.
+
+Backgrounds (`scenes.js`): a sunny day in light mode, night in dark mode. The bright stars are real, placed by right ascension and declination for the time and direction each scene names (`lst`, `az`).
 
 Drawings: tongues are always tucked in, under the mouth line.
 

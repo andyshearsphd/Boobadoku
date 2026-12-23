@@ -399,7 +399,7 @@ PUPS.forEach(function (p) { A['pup' + p.n.toLowerCase()] = pup(p); });
 A.puppies = function (anim) {
   return '<svg viewBox="0 0 400 268" style="overflow:visible" aria-hidden="true">' + PUPS.map(function (p, i) {
     var x = (i % 4) * 100 + 5, y = i < 4 ? 0 : 134;
-    return A['pup' + p.n.toLowerCase()](anim).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="90" height="90"') + '<text x="' + (x + 45) + '" y="' + (y + 108) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="17" fill="#ffe9f4">' + p.n + '</text>';
+    return A['pup' + p.n.toLowerCase()](anim).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="90" height="90"') + '<text x="' + (x + 45) + '" y="' + (y + 108) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="17" fill="currentColor">' + p.n + '</text>';
   }).join('') + '</svg>';
 };
 
@@ -421,6 +421,15 @@ function cone(i) {
   var c = ['#58c9ff', '#ffd84d', '#ff7eb6'][i], d = ['#ffd84d', '#ff5fa2', '#3ddbc0'][i];
   return '<g transform="' + HATS[i] + '"><path d="M-16 5 L0 -31 L16 5 Q0 11 -16 5 Z" fill="' + c + '" ' + ST + '/><circle cx="-4" cy="-2" r="3" fill="' + d + '"/><circle cx="5" cy="1" r="3" fill="' + d + '"/><circle cx="1" cy="-12" r="2.6" fill="' + d + '"/><circle cx="0" cy="-32" r="5" fill="' + d + '" ' + SW + '/></g>';
 }
+/* every foster on one picture, for level 200 */
+A.reunion = function (anim) {
+  var who = 'Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 5, 6, 5], k = 0, h = '';
+  rows.forEach(function (n, r) { for (var i = 0; i < n; i++, k++) {
+    var x = 210 - n * 34 + i * 68 + 5, y = r * 82;
+    h += A[who[k].toLowerCase()](anim && k % 5 === 0).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="58" height="58"') + '<text x="' + (x + 29) + '" y="' + (y + 74) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="currentColor">' + who[k] + '</text>';
+  } });
+  return '<svg viewBox="0 0 420 326" style="overflow:visible" aria-hidden="true">' + h + '</svg>';
+};
 A.trio = group(null); A.xmastrio = group(santa); A.partytrio = group(cone);
 
 window.CRITTERS = {

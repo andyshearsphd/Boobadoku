@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v35",
+  build: "v36",
   showVersion: true,
 
   title: "Boobadoku",
@@ -385,7 +385,7 @@ window.CONFIG = {
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
     { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot"] },
-    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_cleveland"] },
+    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_kent", "oh_cleveland"] },
     { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"] },
     { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge"] }
   ],
@@ -393,7 +393,7 @@ window.CONFIG = {
   /* A few faint words over each background. */
   sceneLabels: {
     in_muncie: "Muncie", in_depot: "Muncie",
-    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_valley: "Cuyahoga Valley National Park",
+    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_kent: "Kent State", oh_valley: "Cuyahoga Valley National Park",
     wi_market: "Appleton", wi_beach: "Lake Michigan", wi_lake: "Lake Winnebago",
     pa_gaslamps: "Wellsboro", pa_fountain: "Wellsboro", pa_gorge: "Pennsylvania"
   },
@@ -628,7 +628,8 @@ window.CONFIG = {
   milestones: [
     { every: 50, hash: "fifty", art: "geneyell", name: "Gene", quote: "{n} LEVELS! I COUNTED THEM MYSELF! I CAN'T COUNT!" },
     { every: 100, hash: "hundred", art: "cunty", name: "Cunty", quote: "{n} levels, Mom. Even we are a little impressed." },
-    { every: 250, hash: "puppypicture", art: "puppies", name: "The puppies", quote: "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!" }
+    { every: 200, hash: "reunion", art: "reunion", wide: true, name: "The fosters", quote: "Hi, Foster Mom! Look! It's all of us! Thanks for the couch!" },
+    { every: 250, hash: "puppypicture", art: "puppies", wide: true, name: "The puppies", quote: "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!" }
   ],
 
   /* ---------- Special events. Put #hash after the web address to look at one early. ---------- */
@@ -643,6 +644,19 @@ window.CONFIG = {
     text: ["A whole week, Mom. It's almost like you enjoy our company.", "Another week. We've started expecting you. Don't let it go to your head.", "You keep coming back. We keep judging. It's beautiful, really."]
   },
   parade: { every: 10, title: "Ten in a row!", text: "We threw you a parade!", lead: "geneyell", button: "Take a bow", hash: "parade" },
+  /* fills in as she finds everyone; tap a picture to hear from them */
+  album: {
+    enabled: true, button: "Album", title: "Family album", text: "{n} of {all} found", unknown: "???",
+    done: { art: "trio", title: "You found everybody!", text: "The whole crew, Mom. Every last one. We'd clap, but somebody has to look unimpressed.", button: "My babies", gift: { hints: 3, rescues: 1 } }
+  },
+  /* now and then, after a win in Ohio, Petey gets out */
+  chase: {
+    enabled: true, name: "Petey", art: "petey", places: ["oh"], chance: 0.12, catches: 5, tries: 12, hash: "petey",
+    title: "Petey's out!", text: "Catch me five times. You won't. You never do!", button: "Get back here!", skip: "Let him run",
+    taunts: ["Closer. Closer. NOPE!", "Too slow!", "You gave up yet? I'll come back. Then I'll leave again!", "Ha! Nope. Bye!"],
+    caughtTitle: "Got him!", caught: "Fine. You win. I was tired anyway.", escapedTitle: "He got away!", escaped: "See ya, slowpoke! I'll be back when you stop looking.",
+    gift: { hints: 1 }
+  },
   /* one rescue every 50 levels: gives a bone back when they run out */
   rescue: {
     every: 50, title: "You got a rescue!", button: "Thanks, I think", hash: "rescue",

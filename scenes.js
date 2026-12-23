@@ -4,15 +4,80 @@
  * config.js "places" lists which scenes belong to which state.
  */
 (function () {
-function wrap(sky, body) {
-  return '<svg viewBox="0 0 400 350" preserveAspectRatio="xMidYMax slice">' +
-    '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '" stop-opacity="0"/><stop offset=".55" stop-color="' + sky[0] + '" stop-opacity=".55"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs>' +
-    '<rect width="400" height="350" fill="url(#sk)"/>' + stars() + body + '</svg>';
+/* DAY is set for each drawing: the light look is a sunny day, the dark look is the same place at night */
+var DAY = false;
+function rnd(seed) { var a = seed; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* ---------- the night sky ----------
+   The bright stars are real ones, put where they stand over each place at 41 degrees north: right ascension in hours, declination,
+   brightness (magnitude), and a letter for color (b blue white, y yellow, o orange). The faint ones are scattered by chance, many
+   more dim than bright, the way a real sky is. */
+var BRIGHT = '5.92,7.4,.5,o;5.24,-8.2,.1,b;5.42,6.3,1.6,b;5.8,-9.7,2.1,b;5.53,-.3,2.2,b;5.6,-1.2,1.7,b;5.68,-1.9,1.8,b;5.58,9.9,3.4,b;5.59,-5.9,2.8,b;6.75,-16.7,-1.5,b;6.38,-18,2,b;6.98,-29,1.5,b;7.14,-26.4,1.8,y;7.66,5.2,.4,y;7.58,31.9,1.6,w;7.76,28,1.1,o;6.63,16.4,1.9,w;6.38,22.5,2.9,o;6.73,25.1,3,y;4.6,16.5,.9,o;5.44,28.6,1.7,b;5.63,21.1,3,b;3.79,24.1,2.9,b;3.75,24.1,3.7,b;3.77,24.4,3.9,b;3.82,24.05,3.6,b;3.75,24.5,4.3,b;3.77,23.95,4.2,b;4.33,15.6,3.6,y;4.48,15.9,3.4,w;4.38,17.5,3.8,y;4.48,19.2,3.5,y;5.28,46,.1,y;5.99,44.9,1.9,w;5.99,37.2,2.6,b;4.95,33.2,2.7,o;3.41,49.9,1.8,y;3.14,41,2.1,b;3.9,31.9,2.8,b;3.96,40,2.9,b;3.08,53.5,2.9,y;3.72,47.8,3,b;.15,59.1,2.3,w;.68,56.5,2.2,o;.95,60.7,2.2,b;1.43,60.2,2.7,w;1.91,63.7,3.4,b;11.06,61.8,1.8,o;11.03,56.4,2.4,w;11.9,53.7,2.4,w;12.26,57,3.3,w;12.9,56,1.8,w;13.4,54.9,2.2,w;13.79,49.3,1.9,b;2.53,89.3,2,y;14.85,74.2,2.1,o;15.35,71.8,3,w;15.73,77.8,4.3,w;16.77,82,4.2,y;17.54,86.6,4.4,w;20.69,45.3,1.3,w;20.37,40.3,2.2,y;20.77,34,2.5,o;19.75,45.1,2.9,b;19.51,28,3.1,o;18.62,38.8,0,b;18.83,33.4,3.5,b;18.98,32.7,3.2,b;19.85,8.9,.8,w;19.77,10.6,2.7,o;19.92,6.4,3.7,y;23.08,15.2,2.5,b;23.06,28.1,2.4,o;.22,15.2,2.8,b;.14,29.1,2.1,b;21.74,9.9,2.4,o;1.16,35.6,2.1,o;2.06,42.3,2.2,o;2.12,23.5,2,o;1.91,20.8,2.6,w;14.26,19.2,0,o;14.75,27.1,2.4,o;14.53,38.3,3,w;15.03,40.4,3.5,y;10.14,12,1.4,b;11.82,14.6,2.1,w;10.33,19.8,2.1,y;11.24,20.5,2.6,w;16.49,-26.4,1,o;16,-22.6,2.3,b;15.98,-26.1,2.9,b;16.6,-28.2,2.8,b;16.84,-34.3,2.3,o;17.56,-37.1,1.6,b;17.62,-43,1.9,y;17.71,-39,2.4,b;13.42,-11.2,1,b;15.58,26.7,2.2,w;17.58,12.6,2.1,w;18.4,-34.4,1.8,b;18.92,-26.3,2,b;18.35,-29.8,2.7,o;18.47,-25.4,2.8,o;19.04,-29.9,2.6,w;18.1,-30.4,3,o;22.96,-29.6,1.2,w;17.94,51.5,2.2,o;16.5,21.5,2.8,y;16.69,31.6,2.8,y;17.25,36.8,3.2,o;17,30.9,3.9,w';
+var TINT = { b: '#cfe0ff', w: '#ffffff', y: '#fff3d6', o: '#ffd9b0' };
+/* from the sky's grid to a spot on the picture, for a time (lst, sidereal hours) and a direction (az: 0 north, 90 east) */
+function spot(ra, dec, lst, az) {
+  var D = Math.PI / 180, la = 41 * D, h = (lst - ra) * 15 * D, d = dec * D;
+  var alt = Math.asin(Math.sin(d) * Math.sin(la) + Math.cos(d) * Math.cos(la) * Math.cos(h));
+  var a = Math.atan2(-Math.cos(d) * Math.sin(h), Math.sin(d) * Math.cos(la) - Math.cos(d) * Math.cos(h) * Math.sin(la));
+  var c = 26 * D, u = a - az * D, z = Math.sin(c) * Math.sin(alt) + Math.cos(c) * Math.cos(alt) * Math.cos(u);
+  if (alt < 0 || z < .3) return null;
+  var k = 290 * 2 / (1 + z);
+  return [200 + k * Math.cos(alt) * Math.sin(u), 122 - k * (Math.cos(c) * Math.sin(alt) - Math.sin(c) * Math.cos(alt) * Math.cos(u))];
 }
-function stars() {
-  var h = '';
-  for (var i = 0; i < 34; i++) h += '<circle cx="' + (i * 97 + 13) % 400 + '" cy="' + (i * 53 + 9) % 210 + '" r="' + (i % 4 ? 1 : 1.8) + '" fill="#fff" opacity=".55"/>';
+function nightSky(o) {
+  var r = rnd(o.seed || 7), bins = {}, glow = '', i, p;
+  /* one path for each size, strength and color, so the whole sky is a few dozen shapes */
+  function put(x, y, size, op, col) {
+    if (x < 0 || x > 400 || y < 0 || y > 268) return;
+    op *= Math.min(1, (282 - y) / 90);   /* the air near the ground swallows them */
+    var k = size.toFixed(1) + '|' + (Math.round(op * 8) / 8) + '|' + col; if (op < .07) return;
+    bins[k] = (bins[k] || '') + 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h0';
+  }
+  if (o.dark) for (i = 0; i < 900; i++) {   /* the Milky Way, only far from city lights */
+    var l = r() * 2 * Math.PI, b = (r() + r() + r() - 1.5) * .2, D = Math.PI / 180, dg = 27.13 * D, x0 = Math.cos(b) * Math.sin(122.93 * D - l), sd = Math.sin(dg) * Math.sin(b) + Math.cos(dg) * Math.cos(b) * Math.cos(122.93 * D - l);
+    p = spot((192.86 + Math.atan2(x0, Math.cos(dg) * Math.sin(b) - Math.sin(dg) * Math.cos(b) * Math.cos(122.93 * D - l)) / D) / 15, Math.asin(sd) / D, o.lst, o.az);
+    if (p) put(p[0], p[1], .7, .22 + r() * .3, '#dfe6ff');
+  }
+  for (i = 0; i < (o.dark ? 260 : 130); i++) { var m = Math.pow(r(), 4), t = r(); put(r() * 400, r() * 268, .7 + m * .9, .36 + r() * .36 + m * .2, TINT[t < .3 ? 'b' : t < .75 ? 'w' : t < .9 ? 'y' : 'o']); }
+  BRIGHT.split(';').forEach(function (q) {
+    q = q.split(','); p = spot(+q[0], +q[1], o.lst, o.az); if (!p) return;
+    var mag = +q[2]; put(p[0], p[1], Math.max(1, 3.5 - mag * .62), Math.min(1, 1.12 - mag * .12), TINT[q[3]]);
+    if (mag < 1 && p[1] < 230 && p[0] > 0 && p[0] < 400) glow += C(p[0].toFixed(1), p[1].toFixed(1), 5, TINT[q[3]], ' opacity=".13"');
+  });
+  var h = glow;
+  for (var k in bins) { p = k.split('|'); h += '<path d="' + bins[k] + '" fill="none" stroke="' + p[2] + '" stroke-width="' + p[0] + '" stroke-opacity="' + p[1] + '" stroke-linecap="round"/>'; }
   return h;
+}
+function moon(x, y, r) { return C(x, y, r * 2.1, '#dfe8ff', ' opacity=".08"') + C(x, y, r * 1.45, '#dfe8ff', ' opacity=".12"') + C(x, y, r, '#f4f0dc') + C(x - r * .3, y - r * .2, r * .22, '#dcd6bf') + C(x + r * .3, y + r * .28, r * .3, '#dcd6bf') + C(x + r * .12, y - r * .5, r * .14, '#dcd6bf'); }
+/* ---------- the day sky ---------- */
+function cloud(x, y, k) {
+  var puff = [[-34, 2, 13], [-19, -8, 18], [2, -15, 23], [23, -7, 18], [39, 2, 12]], a = '', b = '';
+  puff.forEach(function (q) { a += C(x + q[0] * k, y + q[1] * k, q[2] * k, '#d3e4f3'); b += C(x + (q[0] - 1.5) * k, y + (q[1] - 3.5) * k, q[2] * k * .93, '#ffffff'); });
+  return '<g opacity=".96">' + R(x - 40 * k, y - 2 * k, 82 * k, 16 * k, '#d3e4f3', ' rx="' + 8 * k + '"') + a + R(x - 38 * k, y - 4 * k, 77 * k, 13 * k, '#ffffff', ' rx="' + 6 * k + '"') + b + '</g>';
+}
+function daySky(o) {
+  var r = rnd(o.seed || 7), h = '', at = [[70 + r() * 40, 34 + r() * 14, .62], [318 + r() * 40, 70 + r() * 22, .8], [14 + r() * 26, 172 + r() * 26, .74], [214 + r() * 40, 196 + r() * 16, .56], [372 + r() * 14, 208 + r() * 14, .5]];
+  at.forEach(function (q) { h += cloud(q[0], q[1], q[2]); });
+  return h;
+}
+/* the same drawing in sunlight or by night. LIT colors are lamps and lit windows: glass by day, glowing at night. */
+var LIT = { '#ffd98a': 1, '#ffe9a8': 1, '#ffc060': 1, '#ffd070': 1, '#ffe2a0': 1, '#ffd27a': 1 }, GLOW = '#ffc65a';
+function tone(svg) {
+  return svg.replace(/#[0-9a-f]{6}\b/g, function (c) {
+    if (c === GLOW) return DAY ? 'none' : c;
+    if (LIT[c]) return DAY ? '#7fa3bd' : c;
+    var v = [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); });
+    if (DAY && v[1] > v[0] && v[1] >= v[2]) { var q = Math.max(0, Math.min(1, (150 - v[1]) / 60)); v = [v[0] * (1.06 + .2 * q) + 8 + 24 * q, v[1] * (1.06 + .22 * q) + 8 + 32 * q, v[2] * .95 + 10]; }   /* grass and leaves in the sun */
+    else if (DAY) { var g = (v[0] + v[1] + v[2]) / 3; v = v.map(function (x) { x = g + (x - g) * 1.22; return x + (255 - x) * .17 + 10; }); v[2] -= 6; }
+    else v = [v[0] * .5 + 4, v[1] * .53 + 6, v[2] * .64 + 18];
+    return '#' + v.map(function (x) { return ('0' + Math.round(Math.max(0, Math.min(255, x))).toString(16)).slice(-2); }).join('');
+  });
+}
+/* o: seed, lst and az (which stars), dark (Milky Way), moon [x, y, size]. raw: parts that already have their own day or night colors */
+function wrap(o, body, raw) {
+  var sky = DAY ? ['#3f97e6', '#8cc8f6', '#e2f3fc'] : ['#070b1e', '#111a3a', o.dark ? '#22305a' : '#34406e'];
+  return '<svg viewBox="0 0 400 350" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset=".5" stop-color="' + sky[1] + '"/><stop offset=".86" stop-color="' + sky[2] + '"/></linearGradient></defs>' +
+    '<rect width="400" height="350" fill="url(#sk)"/>' + (DAY ? daySky(o) : nightSky(o) + (o.moon ? moon(o.moon[0], o.moon[1], o.moon[2]) : '')) + tone(body) + (raw || '') + '</svg>';
 }
 function R(x, y, w, h, f, extra) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (extra || '') + '/>'; }
 function P(d, f, extra) { return '<path d="' + d + '" fill="' + f + '"' + (extra || '') + '/>'; }
@@ -25,8 +90,8 @@ var S = {};
 
 /* Pennsylvania's mountains: two wooded ridges behind the scene */
 function mountains() {
-  return P('M0 190 L46 156 L92 188 L150 164 L212 208 L262 176 L320 150 L364 180 L400 164 V350 H0 Z', '#4e4a7c') +
-    P('M0 232 L58 198 L118 234 L176 214 L232 246 L296 204 L352 230 L400 208 V350 H0 Z', '#3e5468');
+  return P('M0 190 L46 156 L92 188 L150 164 L212 208 L262 176 L320 150 L364 180 L400 164 V350 H0 Z', DAY ? '#3f7070' : '#4e4a7c') +
+    P('M0 232 L58 198 L118 234 L176 214 L232 246 L296 204 L352 230 L400 208 V350 H0 Z', DAY ? '#3a6e44' : '#3e5468');
 }
 
 
@@ -35,7 +100,7 @@ function mountains() {
 S.in_depot = function () {
   var win = '';
   for (var i = 0; i < 5; i++) win += P('M' + (232 + i * 30) + ' 322 v-18 q7 -9 14 0 v18 z', '#ffd98a');
-  return wrap(['#2d3563', '#d98d8a'],
+  return wrap({ seed: 11, lst: 3, az: 75 },
     tree(30, 330, 24, '#355f46') + tree(70, 332, 16, '#41704f') + tree(186, 328, 14, '#355f46') +
     R(220, 288, 166, 46, '#a5523f') + P('M206 292 L232 262 H374 L400 292 Z', '#4d3b52') + R(280, 244, 44, 24, '#a5523f') + P('M272 246 L302 226 L332 246 Z', '#4d3b52') + R(294, 250, 16, 12, '#ffd98a') +
     R(214, 292, 178, 5, '#e7d6c2') + win +
@@ -47,7 +112,7 @@ S.in_depot = function () {
 S.oh_airdock = function () {
   var ribs = '';
   for (var i = 1; i < 7; i++) ribs += L('M' + (196 + i * 28) + ' 336 Q' + (210 + i * 22) + ' ' + (262 + Math.abs(i - 3.5) * 5) + ' ' + (290) + ' 270', '#8f97ad', 1.6, ' opacity=".7"');
-  return wrap(['#22335f', '#7a86b8'],
+  return wrap({ seed: 21, lst: 17, az: 95 },
     '<g><ellipse cx="62" cy="246" rx="52" ry="21" fill="#d9dde6"/><ellipse cx="62" cy="252" rx="46" ry="11" fill="#aab1c2"/>' + P('M14 246 L-2 228 L22 238 Z M14 248 L-2 264 L24 256 Z', '#e8b94a') + R(48, 267, 30, 9, '#6a7187', ' rx="4"') + L('M30 242 H96', '#3f6fc4', 7) + '</g>' +
     P('M184 338 Q190 262 290 258 Q390 262 396 338 Z', '#b9c0d2') + ribs + P('M262 338 V298 Q290 278 318 298 V338 Z', '#454d68') +
     ground('#2f4438', 336) + tree(24, 344, 12, '#3b6b4a') + tree(150, 342, 10, '#3b6b4a'));
@@ -58,8 +123,8 @@ S.oh_airdock = function () {
 S.wi_lake = function () {
   var rip = '';
   for (var i = 0; i < 14; i++) rip += L('M' + (i * 61 % 370 + 6) + ' ' + (308 + (i * 17) % 36) + ' h' + (14 + i % 3 * 9), '#cfe0ff', 2, ' opacity=".6"');
-  return wrap(['#3a2d66', '#f09a6e'],
-    C(318, 300, 30, '#ffd27a') + P('M0 300 Q60 286 120 296 T240 294 T400 290 V350 H0 Z', '#3b3f6e') + R(0, 300, 400, 50, '#4a6fae') + rip +
+  return wrap({ seed: 81, lst: 17, az: 290, moon: [318, 214, 15] },
+    P('M0 300 Q60 286 120 296 T240 294 T400 290 V350 H0 Z', '#3b3f6e') + R(0, 300, 400, 50, '#4a6fae') + rip +
     P('M52 316 h62 l-12 14 h-40 z', '#f0e6da') + P('M82 252 L82 312 L48 310 Z', '#fffaf0') + P('M86 262 L86 312 L112 310 Z', '#e8b94a') + L('M84 248 V316', '#5a3a2c', 2.5) +
     pine(372, 302, 40, '#24483f') + pine(392, 304, 54, '#1f3f38') + pine(352, 300, 28, '#2f5a4c'));
 };
@@ -77,16 +142,16 @@ S.pa_gaslamps = function () {
     var x = i * 46 - 4, h = 34 + (i * 7) % 26, y = 326 - h;
     town += R(x, y, 44, h, cols[i % 6]) + R(x - 1, y - 4, 46, 5, '#d8c8b8') + R(x + 8, y + 9, 9, 12, '#ffd98a') + R(x + 27, y + 9, 9, 12, i % 2 ? '#ffd98a' : '#2c2438');
   }
-  return wrap(['#1f2352', '#6e5a8e'],  mountains() + town + ground('#2b2c3c', 326) + P('M130 350 L188 326 H212 L270 350 Z', '#3f5a3a') +
+  return wrap({ seed: 91, lst: 3, az: 105 },  mountains() + town + ground('#2b2c3c', 326) + P('M130 350 L188 326 H212 L270 350 Z', '#3f5a3a') +
     lamp(40, 346, 1.15) + lamp(120, 336, .8) + lamp(280, 336, .8) + lamp(360, 346, 1.15) + lamp(200, 330, .55));
 };
 /* the Wynken, Blynken and Nod fountain on The Green: three children sailing a wooden shoe */
 S.pa_fountain = function () {
-  var b = '#6f9c88';
+  var b = DAY ? '#6f9c88' : '#a8d8c0';
   function kid(x, y) { return P('M' + (x - 8) + ' ' + (y + 22) + ' Q' + x + ' ' + y + ' ' + (x + 8) + ' ' + (y + 22) + ' Z', b) + C(x, y + 3, 7, b); }
-  return wrap(['#232b5a', '#8a78ab'], mountains() + 
-    C(62, 232, 20, '#f6e6b0') + C(71, 226, 18, '#38386a') + tree(30, 326, 24, '#2f5a48') + tree(384, 322, 24, '#2f5a48') + tree(152, 330, 14, '#3b6b55') +
-    kid(272, 252) + kid(298, 244) + kid(324, 254) + L('M306 250 V216', b, 3) + P('M309 218 Q334 232 309 246 Z', '#a9cbbb') +
+  return wrap({ seed: 101, lst: 5, az: 160 }, mountains() + 
+    tree(30, 326, 24, '#2f5a48') + tree(384, 322, 24, '#2f5a48') + tree(152, 330, 14, '#3b6b55') +
+    C(298, 290, 66, '#ffc65a', ' opacity=".05"') + C(298, 292, 52, '#ffc65a', ' opacity=".05"') + C(298, 294, 38, '#ffc65a', ' opacity=".06"') + kid(272, 252) + kid(298, 244) + kid(324, 254) + L('M306 250 V216', b, 3) + P('M309 218 Q334 232 309 246 Z', '#a9cbbb') +
     P('M246 272 Q250 298 296 298 Q346 298 358 262 Q340 276 320 272 Z', b) + R(292, 296, 12, 22, '#8d857b') +
     '<ellipse cx="298" cy="326" rx="74" ry="14" fill="#a89f94"/><ellipse cx="298" cy="323" rx="64" ry="9" fill="#5f9fd0"/>' +
     L('M248 320 Q252 288 268 302 M350 320 Q346 288 330 302 M262 322 Q270 300 282 310 M334 322 Q326 300 314 310', '#cfeaff', 2.4) +
@@ -94,9 +159,9 @@ S.pa_fountain = function () {
 };
 /* Pine Creek Gorge: ridge after ridge, steep wooded walls and the creek far below */
 S.pa_gorge = function () {
-  var far = P('M0 164 L52 132 L104 160 L156 140 L204 172 L258 138 L310 126 L362 154 L400 136 V350 H0 Z', '#5a5288') +
-    P('M0 196 L44 176 L100 200 L150 190 L200 214 L252 186 L300 176 L352 196 L400 180 V350 H0 Z', '#48608a');
-  var spur = P('M70 224 L138 214 L196 312 L120 330 Z', '#3a5a64') + P('M330 218 L262 210 L206 300 L290 322 Z', '#365660');
+  var far = P('M0 164 L52 132 L104 160 L156 140 L204 172 L258 138 L310 126 L362 154 L400 136 V350 H0 Z', DAY ? '#5a8a98' : '#5a5288') +
+    P('M0 196 L44 176 L100 200 L150 190 L200 214 L252 186 L300 176 L352 196 L400 180 V350 H0 Z', DAY ? '#42786e' : '#48608a');
+  var spur = P('M70 224 L138 214 L196 312 L120 330 Z', DAY ? '#35694a' : '#3a5a64') + P('M330 218 L262 210 L206 300 L290 322 Z', DAY ? '#2f6044' : '#365660');
   var walls = P('M0 178 Q34 170 62 188 L96 236 L128 262 L152 306 L184 350 H0 Z', '#3f6650') +
     P('M400 170 Q362 164 334 186 L306 232 L268 262 L250 304 L218 350 H400 Z', '#34584a');
   var cliffs = P('M62 190 L76 208 L72 236 L58 212 Z', '#9a8478') + P('M128 264 L140 286 L130 300 L120 276 Z', '#9a8478') + P('M334 188 L322 210 L330 236 L342 208 Z', '#8a746c') + P('M268 264 L256 290 L266 300 L278 276 Z', '#8a746c');
@@ -105,13 +170,22 @@ S.pa_gorge = function () {
   [[4, 188, 60, 232], [2, 222, 98, 262], [4, 262, 126, 298], [6, 304, 150, 338], [396, 182, 338, 222], [398, 218, 300, 256], [396, 258, 262, 294], [394, 300, 240, 340]].forEach(function (r) {
     for (var i = 0; i < 7; i++, k++) woods += pine(r[0] + (r[2] - r[0]) * i / 6, r[1] + (r[3] - r[1]) * i / 6 + (k % 3) * 4, 20 + (k % 4) * 3, cols[k % cols.length]);
   });
-  return wrap(['#2e2650', '#c9806a'], far + spur + creek + walls + cliffs + woods +
+  return wrap({ seed: 111, lst: 17, az: 165, dark: true }, far + spur + creek + walls + cliffs + woods +
     L('M150 188 q7 -7 14 0 q7 -7 14 0 M232 206 q5 -5 10 0 q5 -5 10 0', '#20202c', 2.4));
 };
 
-/* Muncie: Minnetrista at dusk, the stage from Muncie Kombat as it is there (a picture of it, assets/minnetrista.jpg) */
+/* Muncie: Minnetrista, the stage from Muncie Kombat (pictures of it by day and by night), with the AT&T building and Ball State's Teachers College in the distance */
 S.in_muncie = function () {
-  return wrap(['#2a0e2a', '#6a2a2a'], '<defs><linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".4" stop-color="#fff"/></linearGradient><mask id="mm"><rect x="0" y="183.5" width="400" height="166.5" fill="url(#mf)"/></mask></defs><image href="assets/minnetrista.jpg" x="0" y="183.5" width="400" height="166.5" mask="url(#mm)" preserveAspectRatio="none"/>');
+  var y0 = 350 - 153 * .82, x, y, i;
+  /* the AT&T building: tall, beige, no windows, the blue globe near the top */
+  var att = R(5, 150, 25, 170, '#b8a888') + R(24, 150, 6, 170, '#978868') + L('M10 158 V320 M15 158 V320 M20 158 V320', '#a39474', 1.4) + R(3, 146, 29, 6, '#4a4450') + L('M17 146 V136', '#4a4450', 1.6);
+  var globe = C(17.5, 170, 7, DAY ? '#1f86d6' : '#38a0f0') + L('M11.5 166.5 h12 M10.6 170 h13.8 M11.5 173.5 h12', DAY ? '#bfe0f8' : '#cfeaff', 1.3) + (DAY ? '' : C(17.5, 170, 16, '#38a0f0', ' opacity=".22"') + C(17, 135, 2, '#ff5a5a'));
+  /* Teachers College: ten floors, a brick pier at each end and a limestone and glass face between them */
+  var tc = R(318, 226, 60, 96, '#c8bca2') + R(318, 229, 9, 93, '#8a4030') + R(369, 229, 9, 93, '#8a4030') + R(328, 230, 40, 92, '#4a6078');
+  for (x = 330; x < 368; x += 4) tc += R(x, 230, 1.3, 92, '#d8ceb8');
+  for (y = 238; y < 322; y += 8.6) tc += R(328, y, 40, 1.4, '#d8ceb8');
+  for (i = 0; i < 26; i++) tc += (i * 7) % 5 < 2 ? R(331.6 + (i * 5) % 9 * 4, 232 + (i * 3) % 10 * 8.6, 2.2, 5, '#ffd98a') : '';
+  return wrap({ seed: 5, lst: 3, az: 118 }, att + tc + ground('#4f7a4a', 318), '').replace('</svg>', globe + '<image href="assets/minnetrista-' + (DAY ? 'day' : 'night') + '.webp" x="0" y="' + y0 + '" width="400" height="' + (153 * .82) + '" preserveAspectRatio="none"/></svg>');
 };
 
 /* Akron: the All-America (Y) Bridge arches, the Huntington Tower and the Quaker Square silos */
@@ -121,14 +195,14 @@ S.oh_akron = function () {
   for (var x = 6; x < 120; x += 19) silos += R(x, 178, 19, 80, '#dccfb4') + '<ellipse cx="' + (x + 9.5) + '" cy="178" rx="9.5" ry="5" fill="#f0e8d0"/>' + R(x + 14, 178, 5, 80, '#000', ' opacity=".2"') + R(x + 7, 196, 5, 7, '#ffd98a') + R(x + 7, 216, 5, 7, '#ffd98a') + R(x + 7, 236, 5, 7, '#ffd98a');
   silos += R(20, 162, 86, 16, '#a4553f') + win(26, 166, 74, 8);
   var tower = R(264, 160, 56, 100, '#c8a480') + R(272, 130, 40, 32, '#c8a480') + R(279, 110, 26, 22, '#d8b890') + R(285, 98, 14, 14, '#d8b890') + P('M285 98 L292 86 L299 98 Z', '#8a5a52') +
-    L('M292 88 V48 M286 62 H298 M288 74 H296', '#e8dcc0', 2.2) + C(292, 48, 3.5, '#ff6a6a') + win(270, 168, 48, 84) + win(277, 136, 34, 22) + win(284, 114, 20, 14);
+    L('M292 88 V50', '#e8dcc0', 2.4) + L('M289.5 88 L292 70 L294.5 88', '#e8dcc0', 1.4) + C(292, 48, 3.5, '#ff6a6a') + win(270, 168, 48, 84) + win(277, 136, 34, 22) + win(284, 114, 20, 14);
   var rest = R(214, 196, 44, 64, '#6a5a80') + win(220, 202, 36, 54) + R(326, 178, 34, 82, '#4a6080') + win(332, 184, 26, 72) + R(362, 204, 36, 56, '#8a5248') + win(368, 210, 28, 46) + R(128, 222, 34, 38, '#6a4a5a') + win(134, 228, 26, 28);
   var bridge = R(-4, 258, 408, 12, '#b8b0a0') + R(-4, 252, 408, 3, '#e0d8c4');
   for (var a = -10; a < 400; a += 82) bridge += P('M' + a + ' 350 V270 H' + (a + 82) + ' V350 H' + (a + 74) + ' C' + (a + 74) + ' 268 ' + (a + 8) + ' 268 ' + (a + 8) + ' 350 Z', '#948c80');
   for (var l = 20; l < 400; l += 60) bridge += L('M' + l + ' 252 v-14', '#3a3448', 2) + C(l, 236, 3.5, '#ffe9a8');
   var valley = R(0, 270, 400, 80, '#2a4a3c');
   for (var t = 0; t < 26; t++) valley += C(t * 16, 326 + (t % 3) * 6, 12 + t % 4, t % 2 ? '#2f5a48' : '#3f6e50');
-  return wrap(['#2e2650', '#c9736a'], silos + rest + tower + valley + bridge);
+  return wrap({ seed: 41, lst: 17, az: 315 }, silos + rest + tower + valley + bridge);
 };
 
 /* Cleveland: Terminal Tower, Key Tower, the Rock Hall pyramid and a freighter on Lake Erie */
@@ -142,13 +216,13 @@ S.oh_cleveland = function () {
   var rock = R(378, 204, 20, 60, '#e8e4ee') + win(381, 210, 16, 50) + P('M280 264 L352 176 L390 264 Z', '#7fc8d8') + P('M352 176 L390 264 L356 264 Z', '#5aa0bc') +
     L('M352 176 L304 264 M352 176 L328 264 M352 176 L356 264 M306 232 H376 M329 204 H364', '#e8f8ff', 1.6) + R(268, 244, 50, 20, '#d8d4e0') + win(272, 248, 44, 12);
   var boat = P('M128 296 H262 L250 316 H140 Z', '#a03a34') + R(140, 290, 96, 7, '#3a3448') + R(232, 272, 22, 24, '#f4f0e8') + R(236, 277, 14, 6, '#3a5a7a') + R(244, 262, 6, 11, '#3a3448');
-  return wrap(['#2e2650', '#d0906a'], term + rest + key + rock + R(0, 264, 400, 86, '#3f6aa8') + R(0, 262, 400, 6, '#8a8090') + boat + L('M20 290 h44 M60 322 h38 M300 292 h48 M330 320 h34 M170 332 h30', '#a8c4ec', 2.4));
+  return wrap({ seed: 51, lst: 22, az: 5 }, term + rest + key + rock + R(0, 264, 400, 86, '#3f6aa8') + R(0, 262, 400, 6, '#8a8090') + boat + L('M20 290 h44 M60 322 h38 M300 292 h48 M330 320 h34 M170 332 h30', '#a8c4ec', 2.4));
 };
 
 /* Appleton: the downtown farmers market on College Avenue */
 S.wi_market = function () {
   var shops = '';
-  [[0, 204, 52, '#9a5240'], [52, 188, 46, '#6a5a7a'], [98, 216, 44, '#b08a5a'], [258, 212, 44, '#4f6a5c'], [302, 186, 50, '#9a5240'], [352, 206, 48, '#7a4a52']].forEach(function (b) {
+  [[0, 204, 52, '#9a5240'], [52, 188, 46, '#6a5a7a'], [98, 216, 44, '#b08a5a'], [142, 200, 60, '#6f7a5a'], [202, 192, 56, '#8a5f48'], [258, 212, 44, '#4f6a5c'], [302, 186, 50, '#9a5240'], [352, 206, 48, '#7a4a52']].forEach(function (b) {
     shops += R(b[0], b[1], b[2], 284 - b[1], b[3]) + R(b[0], b[1], b[2], 6, '#e8dcc0');
     for (var x = b[0] + 8; x < b[0] + b[2] - 8; x += 14) shops += R(x, b[1] + 14, 7, 11, '#ffd98a');
   });
@@ -159,7 +233,7 @@ S.wi_market = function () {
     ['#e0484a', '#f0a030', '#6aaa48', '#8a4a9a', '#e0484a', '#f0d040'].forEach(function (c, i) { o += C(x + 13 + i * 10, 284, 5.5, c); });
     return o;
   };
-  return wrap(['#2e2650', '#d08a68'], shops + ground('#3a3648', 286) + tent(10, '#d0504a') + tent(104, '#3f8a6a') + tent(312, '#3a6ab0'));
+  return wrap({ seed: 61, lst: 17, az: 175 }, shops + ground('#3a3648', 286) + (DAY ? '' : [0, 1, 2, 3].map(function (k) { var x = k * 100, o = L('M' + x + ' 236 q50 26 100 0', '#3a3448', 1.4); for (var i = 1; i < 8; i++) o += C(x + i * 12.5, 236 + 13 * (1 - Math.pow(i / 4 - 1, 2)), 5, '#ffc65a', ' opacity=".25"') + C(x + i * 12.5, 236 + 13 * (1 - Math.pow(i / 4 - 1, 2)), 2, '#ffe9a8'); return o; }).join('')) + tent(10, '#d0504a') + tent(104, '#3f8a6a') + tent(312, '#3a6ab0'));
 };
 
 /* a Lake Michigan beach with dunes and a red lighthouse */
@@ -167,7 +241,7 @@ S.wi_beach = function () {
   var grass = '';
   [14, 30, 52, 76, 340, 362, 384].forEach(function (x) { grass += L('M' + x + ' 300 q-4 -16 -10 -22 M' + x + ' 300 q0 -18 2 -28 M' + x + ' 300 q4 -14 12 -20', '#8a9a48', 2.4); });
   var light = R(300, 248, 92, 12, '#8a8088') + P('M326 248 L332 176 H350 L356 248 Z', '#c8463c') + R(329, 212, 24, 14, '#fffaf0') + R(330, 164, 22, 12, '#2a2a34') + R(335, 166, 12, 8, '#ffe9a8') + P('M328 164 L341 150 L354 164 Z', '#c8463c') + C(341, 170, 16, '#ffe9a8', ' opacity=".25"');
-  return wrap(['#2e2650', '#e0906a'], C(84, 244, 26, '#ffd27a') + R(0, 244, 400, 106, '#3f6aa8') + L('M20 258 h44 M110 266 h34 M190 256 h40 M250 272 h30 M60 278 h28', '#a8c4ec', 2.2) +
+  return wrap({ seed: 71, lst: 17, az: 85, dark: true }, R(0, 244, 400, 106, '#3f6aa8') + L('M20 258 h44 M110 266 h34 M190 256 h40 M250 272 h30 M60 278 h28', '#a8c4ec', 2.2) +
     P('M0 286 Q60 272 130 296 Q210 320 290 292 Q350 272 400 282 V350 H0 Z', '#d8b888') + L('M0 284 Q60 270 130 294 Q210 318 290 290 Q350 270 400 280', '#f4f0e8', 3) + grass + '<g transform="translate(358 340) scale(.82) translate(-341 -260)">' + light + '</g>' +
     L('M188 318 q8 -3 14 0 M206 330 q8 -3 14 0', '#b89868', 4));
 };
@@ -185,7 +259,26 @@ S.oh_valley = function () {
   var pool = P('M150 330 Q200 314 282 316 Q366 314 400 328 V350 H60 Q90 338 150 330 Z', '#4a9acb') + L('M176 340 h40 M250 344 h54 M330 338 h36', '#cfeaff', 2.4);
   var mist = ''; for (i = 0; i < 11; i++) mist += C(204 + i * 15.6, 321 + (i % 3) * 2, 8 + (i % 2) * 3, '#ffffff', ' opacity=".9"');
   var bank = P('M0 326 Q60 318 108 332 Q90 342 62 350 H0 Z', '#3b5a3e') + tree(26, 330, 17, '#c4552c') + tree(66, 334, 12, '#e0b03c');
-  return wrap(['#2e2650', '#d0906a'], rim + rock + water + pool + mist + bank);
+  return wrap({ seed: 31, lst: 22, az: 45, dark: true }, rim + rock + water + pool + mist + bank);
 };
+/* Kent State in the fall: a columned hall at the top of Front Campus, the walk up the hill, and one of the black squirrels */
+S.oh_kent = function () {
+  var fall = ['#d8902c', '#c4552c', '#e0b03c', '#a8402a', '#d8702c'], i, h = '';
+  function big(x, y, r, c, c2) { return P('M' + (x - 3) + ' ' + y + ' L' + (x - 1.5) + ' ' + (y - r * 1.5) + ' h3 L' + (x + 3) + ' ' + y + ' Z', '#4a3428') + C(x - r * .62, y - r * 1.25, r * .66, c) + C(x + r * .62, y - r * 1.2, r * .68, c) + C(x, y - r * 1.75, r * .86, c) + C(x - r * .28, y - r * 1.95, r * .42, c2) + C(x + r * .45, y - r * 1.42, r * .34, c2); }
+  for (i = 0; i < 17; i++) h += C(-4 + i * 26, 270 + (i * 7) % 8, 15 + (i * 5) % 6, ['#8a5238', '#a8642e', '#6a5a3a'][i % 3]);
+  /* the hall: buff brick wings, white portico with a pediment */
+  var hall = R(190, 262, 196, 50, '#d2b483') + R(186, 257, 204, 7, '#f0e6d0') + R(190, 306, 196, 6, '#b89a6c');
+  for (i = 0; i < 11; i++) { var x = 197 + i * 17.4; if (x > 254 && x < 318) continue; hall += R(x, 269, 8, 12, '#ffd98a') + R(x, 288, 8, 13, '#ffd98a') + R(x - 1, 281, 10, 1.6, '#f0e6d0'); }
+  hall += R(252, 250, 72, 62, '#c4a676') + P('M246 252 L288 230 L330 252 Z', '#fffaf0') + P('M258 249 L288 234 L318 249 Z', '#d8ccb4') + R(248, 251, 80, 6, '#fffaf0') + R(280, 280, 16, 32, '#5a3a2a') + R(283, 283, 10, 12, '#ffd98a');
+  for (i = 0; i < 6; i++) hall += R(252 + i * 13.4, 257, 5.4, 53, '#fffaf0') + R(255.8 + i * 13.4, 257, 1.6, 53, '#cfc4b0') + R(250.6 + i * 13.4, 256, 8.2, 2.6, '#fffaf0');
+  hall += R(246, 309, 84, 4, '#e8dcc8') + R(242, 313, 92, 4, '#d8ccb8');
+  var hill = P('M0 318 Q90 300 190 310 T400 312 V350 H0 Z', '#6f9a48') + P('M0 334 Q120 318 260 328 T400 330 V350 H0 Z', '#5f8a40') + P('M276 316 H302 Q296 328 246 336 Q206 342 196 350 H150 Q160 336 214 330 Q268 324 276 316 Z', '#d8cbb0');
+  var leaves = ''; for (i = 0; i < 46; i++) leaves += '<ellipse cx="' + (i * 61 + 7) % 400 + '" cy="' + (326 + (i * 17) % 22) + '" rx="2.6" ry="1.5" transform="rotate(' + (i * 47) % 180 + ' ' + (i * 61 + 7) % 400 + ' ' + (326 + (i * 17) % 22) + ')" fill="' + fall[i % 5] + '"/>';
+  var lamp = L('M174 330 V286', '#2a2a30', 2.6) + C(174, 282, 11, '#ffc65a', ' opacity=".28"') + C(174, 282, 5, '#ffe9a8');
+  var squirrel = '<g transform="translate(108 340)">' + P('M-9 0 Q-20 -6 -17 -18 Q-14 -27 -6 -23 Q-1 -19 -6 -14 Q-10 -9 -4 -4 Z', '#1c1a20') + '<ellipse cx="2" cy="-6" rx="7" ry="7.4" fill="#1c1a20"/>' + C(8, -14, 4.6, '#1c1a20') + P('M5.5 -17 l.6 -5 l3 3.6 Z', '#1c1a20') + C(9.6, -14.8, 1, '#ffffff') + P('M7 -8 l6 -1 v2 l-5 1.6 Z', '#1c1a20') + C(13.4, -8.6, 2, '#a8702c') + '</g>';
+  return wrap({ seed: 121, lst: 22, az: 80 }, h + hall + hill + big(28, 330, 24, '#d8702c', '#eda04a') + big(82, 322, 15, '#e0b03c', '#f2d070') + big(150, 316, 11, '#c4552c', '#e07a48') + big(382, 330, 22, '#c4452c', '#e87a4a') + lamp + leaves + squirrel);
+};
+/* every scene is drawn for a sunny day or for the night */
+Object.keys(S).forEach(function (k) { var f = S[k]; S[k] = function (dark) { DAY = !dark; return f(); }; });
 window.CRITTERS.scenes = S;
 })();
