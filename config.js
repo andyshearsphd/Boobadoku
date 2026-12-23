@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v37",
+  build: "v38",
   showVersion: true,
 
   title: "Boobadoku",
@@ -682,11 +682,11 @@ window.CONFIG = {
   },
   /* now and then, after a win in Ohio, Petey gets out */
   chase: {
-    enabled: true, name: "Petey", art: "petey", places: ["oh"], chance: 0.12, catches: 5, tries: 12, hash: "petey",
-    title: "Petey's out!", text: "Catch me five times. You won't. You never do!", button: "Get back here!", skip: "Let him run",
+    enabled: true, name: "Petey", art: "petey", places: ["oh"], chance: 0.12, catches: 6, tries: 11, up: [740, 400], fake: 0.4, size: 88, hash: "petey",
+    title: "Petey's out!", text: "Catch me six times. You won't. You never do!", button: "Get back here!", skip: "Let him run",
     taunts: ["Closer. Closer. NOPE!", "Too slow!", "You gave up yet? I'll come back. Then I'll leave again!", "Ha! Nope. Bye!"],
     caughtTitle: "Got him!", caught: "Fine. You win. I was tired anyway.", escapedTitle: "He got away!", escaped: "See ya, slowpoke! I'll be back when you stop looking.",
-    gift: { hints: 1 }
+    gift: { hints: 2 }
   },
   /* one rescue every 50 levels: gives a bone back when they run out */
   rescue: {
