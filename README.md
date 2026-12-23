@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v42** (shown on the front screen), built on doku-engine **1.23.0** (recorded in `engine/VERSION`).
+**Version: v43** (shown on the front screen), built on doku-engine **1.24.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -13,9 +13,10 @@ Cunty, Tiddies and Gene talk smack when you find them. A guest critter speaks up
 All in `config.js`. Put the word after `#` in the web address (in a new tab) to see one early:
 
 - `#xmas`: the Christmas note, until its button is tapped, once per phone. Reset progress brings it back.
+- `#christmas`: every December 25, with snow. 3 hints and 1 rescue.
 - `#birthday`, `#anniversary`, `#mothersday`: 3 hints and 1 rescue each.
 - `#streak`: every 7 dailies in a row, 3 hints, then 6, then 10, then over again. Gift hints are kept until used.
-- `#fifty`, `#hundred`: every 50 levels. `#rescue`: the rescue that follows, which gives one bone back after losing. This one is real: every tap of its button adds a rescue in that browser.
+- `#fifty`, `#hundred`: every 50 levels. A rescue follows each one, which gives one bone back after losing (it has no preview).
 - `#puppies`: the puppy party, level 250, 500 and so on. `#puppypicture`: the screen after it.
 - `#reunion`: level 200, 400 and so on, every foster on one screen.
 - `#petey`: Petey gets out. About 1 win in 8 on Ohio rounds; catching him 6 times in 11 is worth 2 hints (the test link gives none).

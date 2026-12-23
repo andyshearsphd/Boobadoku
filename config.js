@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v42",
+  build: "v43",
   showVersion: true,
 
   title: "Boobadoku",
@@ -621,12 +621,13 @@ window.CONFIG = {
     allDone: "You finished every level!",
     celebrate: "{name} approves. Barely.",
     howTo: [
+      "Double tap to add a critter.",
+      "Tap to put an X where a critter can't go.",
       "Every row gets exactly one critter.",
       "Every column gets one too.",
-      "So does every colored region.",
-      "Tap a square to put an X where a critter can't go.",
-      "Double tap to add a pet."
+      "So does every colored region."
     ],
+    noTouchAt: 5,
     noTouch: "No two critters can sit next to each other, not even diagonally.",
     tipDouble: "Tap to mark {mark}, double tap for a critter",
     smartWrap: true,
@@ -742,6 +743,7 @@ window.CONFIG = {
   /* ---------- Special events. Put #hash after the web address to look at one early. ---------- */
   notes: [
     { id: "xmas2026", hash: "xmas", art: "xmastrio", until: "2027-01-31", title: "To: Mom", text: "Merry Christmas, Mom! We love you so much that we helped Dad make this game for you.", button: "Open it" },
+    { id: "christmas", hash: "christmas", on: "12-25", gift: { hints: 3, rescues: 1 }, art: "xmastrio", title: "Merry Christmas!", text: "It's Christmas, Mom! We got you hints and a rescue. Gene already opened them.", button: "Best Christmas ever", pieces: ["\u2744\uFE0F", "\u2744\uFE0F", "\uD83C\uDF84", "\u2744\uFE0F", "\uD83C\uDF81", "\u2744\uFE0F", "\uD83E\uDDB4"] },
     { id: "birthday", hash: "birthday", on: "11-11", gift: { hints: 3, rescues: 1 }, art: "partytrio", title: "Happy birthday!", text: "We got you us, Mom. Again. No returns.", button: "Best gift ever" },
     { id: "anniversary", hash: "anniversary", on: "07-09", gift: { hints: 3, rescues: 1 }, art: "trio", title: "Happy anniversary!", text: "Dad still loooooooves you, Mom. We talked it over and we've decided to allow it.", button: "Aww" },
     { id: "mothersday", hash: "mothersday", on: "mothersday", gift: { hints: 3, rescues: 1 }, art: "trio", title: "Happy Mother's Day!", text: "From all of us, Mom. Even the ones who only stayed a little while.", button: "Aww" }
@@ -798,7 +800,7 @@ window.CONFIG = {
   },
   /* one rescue every 50 levels: gives a bone back when they run out */
   rescue: {
-    every: 50, title: "You got a rescue!", button: "Thanks, I think", hash: "rescue",
+    every: 50, title: "You got a rescue!", button: "Thanks, I think", hash: "",
     from: [
       { name: "Cunty", art: "cunty", line: "Here. It's a rescue. We both know you'll need it." },
       { name: "Tiddies", art: "tiddies", line: "I found you a rescue, Mom. It was under the couch. Don't ask." },
