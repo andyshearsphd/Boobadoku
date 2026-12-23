@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v45",
+  build: "v46",
   showVersion: true,
 
   title: "Boobadoku",
@@ -441,7 +441,7 @@ window.CONFIG = {
       after: { name: "Gene", art: "geneyell", line: "WHO'S GIVING OUT POKES?! ME NEXT! LEFT EAR!" }
     },
     lines: {
-      welcome: ["Oh look, Mom's back. Hide the good furniture.", "Well, well. Look what finally picked up the phone.", "Mom. We were just not missing you.", "Back for more? Some people never learn."],
+      welcome: ["Oh good, you're back. Not that anyone was waiting by the door.", "Well, well. Look what finally picked up the phone.", "Mom. We were just pretending not to miss you.", "Back for more? Some people never learn."],
       start: ["Try not to embarrass us, Mom.", "Go ahead. Impress me. I have all day."],
       daily: ["A new one every day. Nobody asked me.", "Daily puzzle, Mom. Lower your expectations accordingly.", "Oh, we're doing this daily now? Gross."],
       back: ["Back to the scene of the crime.", "Oh. It's you again.", "I kept your seat warm. With my butt."],
