@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v44** (shown on the front screen), built on doku-engine **1.25.0** (recorded in `engine/VERSION`).
+**Version: v45** (shown on the front screen), built on doku-engine **1.25.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -24,6 +24,8 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - Poke the face on the front screen 13 times to see Cunty give up.
 
 Level 1000 brings the Roast of Mom, then Dad's letter and photo, then the credits (`#thousand` shows it early). The words are in the `every: 1000` milestone in `config.js`. After that, the album page can play it again.
+
+The link preview is `assets/share.jpg` (1200x630) with the `og:` tags in `index.html`; the Home Screen icon is `assets/icon.png`. When either picture changes, raise its `?i=` number so apps fetch it again.
 
 The Album button on the front screen fills in as critters are found. Finding everybody (the puppies come at level 250) brings the Everybody Parade, called by Cunty and Tiddies, then 3 hints and 1 rescue. `#everybody` shows the parade early; its script is `album.parade` in `config.js`.
 

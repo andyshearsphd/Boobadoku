@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v44",
+  build: "v45",
   showVersion: true,
 
   title: "Boobadoku",
@@ -51,7 +51,7 @@ window.CONFIG = {
     },
     font: 'ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Helvetica Neue", sans-serif',
     fontFile: "",
-    icon: "assets/icon.png"
+    icon: "assets/icon.png?i=2"
   },
 
   icons: {
