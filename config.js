@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v46",
+  build: "v47",
   showVersion: true,
 
   title: "Boobadoku",
@@ -35,7 +35,7 @@ window.CONFIG = {
     gradient: ["#fff0f4", "#fbe6f0", "#e6f4f3"],
     candy: ["#d81b60", "#f4511e", "#f9a825", "#00a896", "#3949ab", "#8e24aa"],
     /* bold jewel region colors, at least 10 */
-    palette: ["#ff7a90", "#ffb347", "#ffd93d", "#57cc99", "#2ec4b6", "#4d8bf0", "#9b5de5", "#f15bb5", "#ff9770", "#80ed99"],
+    palette: ["#ff6c82", "#ffaf27", "#ffde00", "#39ce9c", "#00c9cd", "#4781f8", "#9b4bea", "#f949b4", "#ff8f5f", "#6bf49c"],
     /* Dark mode: the starting choice, with a switch in Settings. Only what differs from the colors above. */
     mode: "dark",
     dark: {
@@ -46,7 +46,7 @@ window.CONFIG = {
       card: "#352546",
       gradient: ["#21162e", "#2b1b3b", "#182636"],
       candy: ["#f0629a", "#f28a55", "#f2bd4e", "#3fc0a6", "#6f8df2", "#ab7cec"],
-      palette: ["#d4607c", "#d98645", "#dcbc55", "#4c9a68", "#46b3b3", "#4a74c4", "#8259c2", "#c26bb8", "#94654e", "#a3bd62"],
+      palette: ["#d95978", "#dd863a", "#ecc04c", "#3a9a64", "#2cb6b7", "#4170c9", "#8152c7", "#c668bf", "#926148", "#9fc25a"],
       floaters: ["\u2B50", "\uD83D\uDC3E", "\uD83C\uDF19", "\u2728", "\uD83E\uDDB4"]
     },
     font: 'ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Helvetica Neue", sans-serif',
