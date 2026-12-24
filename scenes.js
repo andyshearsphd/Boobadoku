@@ -278,7 +278,7 @@ S.oh_kent = function () {
   var squirrel = '<g transform="translate(108 340)">' + P('M-9 0 Q-20 -6 -17 -18 Q-14 -27 -6 -23 Q-1 -19 -6 -14 Q-10 -9 -4 -4 Z', '#1c1a20') + '<ellipse cx="2" cy="-6" rx="7" ry="7.4" fill="#1c1a20"/>' + C(8, -14, 4.6, '#1c1a20') + P('M5.5 -17 l.6 -5 l3 3.6 Z', '#1c1a20') + C(9.6, -14.8, 1, '#ffffff') + P('M7 -8 l6 -1 v2 l-5 1.6 Z', '#1c1a20') + C(13.4, -8.6, 2, '#a8702c') + '</g>';
   return wrap({ seed: 121, lst: 22, az: 80 }, h + hall + hill + big(28, 330, 24, '#d8702c', '#eda04a') + big(82, 322, 15, '#e0b03c', '#f2d070') + big(150, 316, 11, '#c4552c', '#e07a48') + big(382, 330, 22, '#c4452c', '#e87a4a') + lamp + leaves + squirrel);
 };
-/* Westfield, Indiana, in the 1990s: a few two story brick buildings, Pop's with its parking lot and a kid's bike out front,
+/* Westfield, Indiana, in the 1990s: a few two story brick buildings, The Pop-In with its parking lot and a kid's bike out front,
    and a tractor going down the street */
 S.in_westfield = function () {
   var h = '', k;
@@ -290,12 +290,12 @@ S.in_westfield = function () {
   h += tree(150, 316, 15, '#3f7a44') + tree(396, 314, 18, '#3f7a44');
   h += shop(-10, 48, 230, '#a5523f', '#d8c8a8', '#3f7a4c') + shop(38, 46, 222, '#c4a06a', '#f0e6d0', '#b8433a') + shop(84, 46, 232, '#8a4636', '#d8c8a8', '#3a5a9a');
   h += R(0, 314, 400, 12, '#c9c2b4') + R(0, 326, 400, 24, '#5a5862') + L('M8 339 h28 M66 339 h28 M124 339 h0 M240 339 h28 M298 339 h28 M356 339 h28', '#e8c84a', 2.6);
-  /* Pop's */
+  /* The Pop-In, a convenience store */
   h += P('M196 311 H400 V326 H178 Z', '#6a6872') + L('M226 312 L218 325 M262 312 L257 325 M298 312 L296 325 M334 312 L335 325 M370 312 L374 325', '#f0ece0', 1.8);
   h += R(222, 266, 156, 46, '#d8c4a0') + R(222, 304, 156, 8, '#a5523f') + R(214, 246, 172, 22, '#b8332e') + R(214, 264, 172, 4, '#f4efe2') + R(214, 243, 172, 4, '#f4efe2');
   h += R(230, 273, 46, 30, '#f4efe2') + R(232, 275, 42, 26, '#ffd98a') + R(324, 273, 46, 30, '#f4efe2') + R(326, 275, 42, 26, '#ffd98a') + R(287, 272, 28, 40, '#f4efe2') + R(289, 274, 11.500, 38, '#ffd98a') + R(302, 274, 11.500, 38, '#ffd98a');
   h += R(236, 279, 15, 10, '#f4efe2') + L('M238.500 282.500 h10 M238.500 285.500 h7', '#b8332e', 1.3) + R(348, 280, 15, 9, '#3a6ab0');
-  h += '<text x="300" y="262.500" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="900" font-size="19" letter-spacing="2" fill="' + (DAY ? '#fffaf0' : '#ffe9a8') + '">POP\'S</text>';
+  h += '<text x="300" y="262.500" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="900" font-size="17.5" letter-spacing="1.2" fill="' + (DAY ? '#fffaf0' : '#ffe9a8') + '">THE POP-IN</text>';
   /* the bike, parked in front */
   h += '<g transform="translate(246 318)">' + L('M-11 0 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M11 0 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0', '#26242c', 2.300) + L('M-11 0 L-6 -12 H7 L11 0 M-6 -12 L1 0 H-11 M1 0 L7 -12 M-6 -12 L-7.500 -16 M7 -12 L6 -18 h6', '#8a3ab8', 2.400) + L('M-11 -17 h8', '#26242c', 3) + '</g>';
   /* the tractor */
@@ -386,6 +386,44 @@ S.pa_gillett = function () {
   h += L('M4 316 L120 324 M4 323 L120 331', '#a08a68', 3);
   [[284, 336], [292, 330], [304, 337], [318, 330], [332, 335], [346, 326], [360, 333], [376, 326], [388, 334], [300, 344], [326, 343]].forEach(function (q) { h += L('M' + q[0] + ' ' + (q[1] + 8) + ' V' + q[1], '#3f6e30', 1.5) + C(q[0], q[1], 3.8, '#f0b82a') + C(q[0], q[1], 1.6, '#4a2a1a'); });
   return wrap({ seed: 131, lst: 21, az: 20, dark: true }, h);
+};
+
+/* Petrified Forest, Arizona: a desert road out to the painted hills, with big stone logs beside it */
+S.az_petrified = function () {
+  var h = '', i, k, r = rnd(66);
+  /* the painted hills, in bands */
+  h += P('M0 214 L38 206 L60 192 H128 L150 206 L196 210 L228 198 H262 L284 210 L330 204 L352 188 H400 V262 H0 Z', '#a86a78');
+  [['M0 226 Q26 212 50 216 Q74 200 98 210 Q124 206 150 224 Q176 214 204 226 Q232 210 262 216 Q292 206 318 222 Q346 206 372 212 Q388 210 400 218 V264 H0 Z', '#c4685a'],
+   ['M0 232 Q26 219 50 223 Q74 208 98 217 Q124 213 150 231 Q176 221 204 233 Q232 217 262 223 Q292 213 318 229 Q346 213 372 219 Q388 217 400 225 V264 H0 Z', '#ecc8a8'],
+   ['M0 236 Q26 224 50 228 Q74 213 98 222 Q124 218 150 236 Q176 226 204 238 Q232 222 262 228 Q292 218 318 234 Q346 218 372 224 Q388 222 400 230 V264 H0 Z', '#b0566a'],
+   ['M0 243 Q26 233 50 236 Q74 224 98 231 Q124 228 150 243 Q176 235 204 245 Q232 232 262 237 Q292 229 318 242 Q346 229 372 234 Q388 232 400 239 V264 H0 Z', '#e09a6e'],
+   ['M0 249 Q50 241 98 240 Q150 250 204 250 Q262 243 318 249 Q372 241 400 246 V264 H0 Z', '#a45a68']].forEach(function (q) { h += P(q[0], q[1]); });
+  h += P('M0 254 Q120 249 220 253 T400 251 V350 H0 Z', '#dcab74') + P('M0 288 Q90 280 160 292 T400 284 V350 H0 Z', '#d29c64');
+  /* the road, off to the horizon */
+  h += P('M196 253.500 L201 253.500 L172 350 H22 Z', '#c08a58') + P('M197 253.500 L200 253.500 L158 350 H36 Z', '#5a5662');
+  for (i = 0; i < 6; i++) { var a = [257, 263, 272, 285, 303, 328][i], b = a + [2.500, 4, 6, 9, 13, 20][i], X = function (y) { return 198.500 - (y - 253.500) * 1.052; }, w = function (y) { return .25 + (y - 253.500) * .022; }; h += P('M' + (X(a) - w(a)) + ' ' + a + ' H' + (X(a) + w(a)) + ' L' + (X(b) + w(b)) + ' ' + b + ' H' + (X(b) - w(b)) + ' Z', '#f2c84a'); }
+  /* old telephone poles beside it */
+  [[190, 256, 13], [178, 262, 24], [150, 274, 46]].forEach(function (q) { h += L('M' + q[0] + ' ' + q[1] + ' v-' + q[2] + ' M' + (q[0] - q[2] * .17) + ' ' + (q[1] - q[2] * .84) + ' h' + q[2] * .34, '#5a4238', Math.max(1, q[2] * .055)); });
+  /* a stone log lying on its side, broken clean across, its rings gone to red, gold, violet and white */
+  function log(x, y, len, rad, turn, seed) {
+    var q = rnd(seed), g = '', e = rad * .52, at = 0, cuts = [0], j;
+    while (at < len - rad * 1.2) { at += rad * (1 + q() * .9); cuts.push(Math.min(len, at)); } if (cuts[cuts.length - 1] < len) cuts.push(len);
+    for (j = cuts.length - 2; j >= 0; j--) {
+      var x0 = cuts[j] + (j ? 2.500 : 0), x1 = cuts[j + 1], dy = j % 2 ? 1.200 : 0;
+      g += P('M' + x0 + ' ' + (dy - rad) + ' H' + x1 + ' A' + e + ' ' + rad + ' 0 0 1 ' + x1 + ' ' + (rad + dy) + ' H' + x0 + ' Z', '#8a4a3a') + P('M' + x0 + ' ' + (dy - rad) + ' H' + x1 + ' A' + e + ' ' + rad + ' 0 0 1 ' + (x1 + e * .86) + ' ' + (dy - rad * .5) + ' H' + x0 + ' Z', '#b87050') + P('M' + x0 + ' ' + (dy + rad * .45) + ' H' + (x1 + e * .88) + ' A' + e + ' ' + rad + ' 0 0 1 ' + x1 + ' ' + (dy + rad) + ' H' + x0 + ' Z', '#64343a');
+      for (var c = 0; c < 4; c++) { var yy = dy - rad * .7 + c * rad * .42, xs = x0 + q() * 4; g += L('M' + xs + ' ' + yy + ' H' + Math.max(xs + 3, x1 - q() * 5), c % 2 ? '#d89a6a' : '#5a2c34', 1.100); }
+      if (j) g += L('M' + (x0 - 1.200) + ' ' + (dy - rad) + ' V' + (dy + rad), '#40222c', 1.600);
+    }
+    [['#6a3438', 1], ['#e2b25a', .88], ['#c2483c', .74], ['#f0dcc4', .56], ['#8a5a9a', .44], ['#e0803c', .3], ['#fff2dc', .14]].forEach(function (t) { g += '<ellipse cx="0" cy="0" rx="' + e * t[1] + '" ry="' + rad * t[1] + '" fill="' + t[0] + '"/>'; });
+    g += L('M' + -e * .5 + ' ' + -rad * .55 + ' L' + e * .1 + ' ' + -rad * .1 + ' L' + -e * .2 + ' ' + rad * .6, '#6a3438', 1);
+    return '<ellipse cx="' + (x + len / 2) + '" cy="' + (y + rad * .96) + '" rx="' + (len / 2 + rad) + '" ry="' + rad * .3 + '" fill="#a87448"/><g transform="translate(' + x + ' ' + y + ') rotate(' + turn + ')">' + g + '</g>';
+  }
+  /* chips of it on the ground, and desert scrub */
+  for (i = 0; i < 26; i++) { var u = 176 + r() * 220, v = 296 + r() * 50; h += P('M' + u + ' ' + v + ' l3 -3.500 l4 1 l1 3 Z', ['#c2483c', '#e2b25a', '#8a5a9a', '#f0dcc4', '#8a4a3a'][i % 5]); }
+  h += log(280, 271, 104, 13, -3, 5) + log(212, 314, 150, 23, 2, 9);
+  function scrub(x, y, s) { var g = ''; for (var j = -4; j <= 4; j++) g += L('M' + x + ' ' + y + ' q' + j * s * .9 + ' ' + -s * 1.400 + ' ' + j * s * 1.500 + ' ' + -s * (3.400 - Math.abs(j) * .45), j % 2 ? '#7f9468' : '#93a878', s * .5); return g; }
+  h += scrub(14, 300, 4) + scrub(52, 276, 2.400) + scrub(186, 346, 4.200) + scrub(392, 344, 5) + scrub(262, 276, 2) + scrub(100, 268, 1.800) + scrub(6, 344, 5);
+  return wrap({ seed: 123, lst: 18, az: 170, dark: true }, h);
 };
 
 /* every scene is drawn for a sunny day or for the night */

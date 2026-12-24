@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v50",
+  build: "v51",
   showVersion: true,
 
   title: "Boobadoku",
@@ -452,14 +452,14 @@ window.CONFIG = {
       "Do you have fish, Lady? You look like a fish person!",
       "The grumpy one hissed at me! We're best friends now!"
     ] },
-    { name: "Adelaide", art: "pupadelaide", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Boston", art: "pupboston", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Cheyenne", art: "pupcheyenne", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Dakota", art: "pupdakota", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Easton", art: "pupeaston", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Fargo", art: "pupfargo", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Georgia", art: "pupgeorgia", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Houston", art: "puphouston", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES }
+    { name: "Adelaide", art: "pupadelaide", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Boston", art: "pupboston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Cheyenne", art: "pupcheyenne", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Dakota", art: "pupdakota", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Easton", art: "pupeaston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Fargo", art: "pupfargo", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Georgia", art: "pupgeorgia", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Houston", art: "puphouston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES }
   ],
 
   /* Who is on an n by n board, besides the three "always": [faves, goods, rares]. Rares start at 8 by 8. */
@@ -470,13 +470,15 @@ window.CONFIG = {
     { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot", "in_westfield"] },
     { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_kent", "oh_cleveland", "oh_ravenna", "oh_swensons"] },
     { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"] },
-    { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge", "pa_gillett"] }
+    { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge", "pa_gillett"] },
+    /* only on these levels, and everyone she has found so far can come along */
+    { id: "az", name: "Arizona", scenes: ["az_petrified"], levels: [123, 234, 345, 456, 567, 678, 789, 891], crew: "found", hash: "petrified" }
   ],
 
   /* A few faint words over each background. */
   sceneLabels: {
     in_muncie: "Muncie", in_depot: "Muncie", in_westfield: "Westfield",
-    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_kent: "Kent State", oh_ravenna: "Ravenna", oh_swensons: "Akron", pa_gillett: "Gillett", oh_valley: "Cuyahoga Valley National Park",
+    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_kent: "Kent State", oh_ravenna: "Ravenna", az_petrified: "Petrified Forest", oh_swensons: "Akron", pa_gillett: "Gillett", oh_valley: "Cuyahoga Valley National Park",
     wi_market: "Appleton", wi_beach: "Lake Michigan", wi_lake: "Lake Winnebago",
     pa_gaslamps: "Wellsboro", pa_fountain: "Wellsboro", pa_gorge: "Pennsylvania"
   },
