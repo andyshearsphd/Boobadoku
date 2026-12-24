@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v54** (shown on the front screen), built on doku-engine **1.31.0** (recorded in `engine/VERSION`).
+**Version: v55** (shown on the front screen), built on doku-engine **1.32.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -38,7 +38,7 @@ Drawings: tongues are always tucked in, under the mouth line.
 
 - **Hosts:** Cunty and Tiddies, a pair of hecklers who answer each other. Gene barges in often and loudly.
 - **Board critters (45):** each puzzle gets its own cast. Cunty, Tiddies and Gene are always there; the rest are dealt by tier (`tier` in `config.js`, counts per board size in `casting.mix`). Rare ones only show on 8x8 and up.
-- **Places:** puzzles take turns through Indiana, Ohio, Wisconsin and Pennsylvania, each with three or four background scenes and its own critters.
+- **Places:** puzzles take turns through Indiana, Ohio, Wisconsin and Pennsylvania, each with its own background scenes and critters. Every Ohio board keeps one spot for a random foster of any rarity (`wild: "foster"`), Victor included.
 - **Petey:** in Ohio rounds, a wrong guess can bring him in (`gag`).
 - **Cameo dogs (11):** a small chance after each round that a visiting dog takes the speech bubble.
 - **Sounds:** cats meow, dogs bark. They are synthesized in the browser and were not heard while building, so they need tuning by ear (`audio.voices` in `config.js`).

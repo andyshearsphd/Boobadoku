@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v54",
+  build: "v55",
   showVersion: true,
 
   title: "Boobadoku",
@@ -469,8 +469,8 @@ window.CONFIG = {
 
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
-    { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot", "in_westfield"] },
-    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_kent", "oh_cleveland", "oh_ravenna", "oh_swensons"] },
+    { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot", "in_westfield", "in_whitewater"] },
+    { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_kent", "oh_cleveland", "oh_ravenna", "oh_swensons", "oh_kelleys"], wild: "foster" },   /* one spot on every board is for a random foster, any rarity */
     { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"], rareEvery: 4 },   /* Rufus is its only rarity: one board in four */
     { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge", "pa_gillett"] },
     /* only on these levels, and everyone she has found so far can come along */
@@ -479,8 +479,8 @@ window.CONFIG = {
 
   /* A few faint words over each background. */
   sceneLabels: {
-    in_muncie: "Muncie", in_depot: "Muncie", in_westfield: "Westfield",
-    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_kent: "Kent State", oh_ravenna: "Ravenna", az_petrified: "Petrified Forest", oh_swensons: "Akron", pa_gillett: "Gillett", oh_valley: "Cuyahoga Valley National Park",
+    in_muncie: "Muncie", in_depot: "Muncie", in_westfield: "Westfield", in_whitewater: "Whitewater Park",
+    oh_airdock: "Akron", oh_akron: "Akron", oh_cleveland: "Cleveland", oh_kent: "Kent State", oh_ravenna: "Ravenna", oh_kelleys: "Kelleys Island", az_petrified: "Petrified Forest", oh_swensons: "Akron", pa_gillett: "Gillett", oh_valley: "Cuyahoga Valley National Park",
     wi_market: "Appleton", wi_beach: "Lake Michigan", wi_lake: "Lake Winnebago",
     pa_gaslamps: "Wellsboro", pa_fountain: "Wellsboro", pa_gorge: "Pennsylvania"
   },
