@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v49",
+  build: "v50",
   showVersion: true,
 
   title: "Boobadoku",
@@ -220,7 +220,18 @@ window.CONFIG = {
       "I'm collecting for charity. Get those bills out, people!",
       "Barack Obama wrote two books. I ate both."
     ] },
-    { name: "Mabel", art: "mabel", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+    { name: "Mabel", art: "mabelbeagle", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "AROOOOOO! That means hi, Foster Mom!",
+      "Sniff. Sniff sniff. You had a sandwich.",
+      "I smelled something! Gotta run! Be right back!",
+      "I can't talk, Foster Mom. I'm following a smell.",
+      "AROOOO! Nothing's wrong. I just like how it sounds.",
+      "I've sniffed every square. This one's the best.",
+      "Ready, set, zoom! Did you see me? I'll go again!",
+      "The nose goes first. I just follow it."
+    ] },
+    /* Mavis was called Mabel until v50: her drawing keeps the id "mabel", so albums that have her still do */
+    { name: "Mavis", art: "mabel", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
       "Hi, Foster Mom! I saw you first!",
       "Sign it again. The one that means cookie.",
       "BWOOOAARRK! Was that loud? No idea!",
@@ -632,6 +643,7 @@ window.CONFIG = {
       pupgeorgia: {f: 970, d: 0.18, g: 0.8, style: "bark"},
       puphouston: {f: 1015, d: 0.18, g: 0.8, style: "bark"},
       patrick: {f: 230, d: 0.42, g: 0.9, style: "bark"},
+      mabelbeagle: {f: 330, d: 1.05, g: 1.4, bend: 1.55},
       mabel: {f: 250, d: 0.95, g: 1.2, style: "squawk"},
       clyde: {f: 430, d: 0.45, g: 1, bend: 1.2},
       ted: {f: 400, d: 0.45, g: 1, bend: 1.2},
@@ -762,6 +774,7 @@ window.CONFIG = {
             { role: "Wrinkles", who: "rufus" },
             { role: "Wardrobe", who: "stanley" },
             { role: "Sign language", who: "mabel" },
+            { role: "Howling and sniffing", who: "mabelbeagle" },
             { role: "Script supervisor", who: "annie" },
             { role: "Philosophy", who: "victor" },
             { role: "Naming consultant", who: "flippy" },
@@ -849,7 +862,7 @@ window.CONFIG = {
         { name: "Gene", line: "IS THIS MY PARADE?! THIS IS MY PARADE!", at: "gene" },
         { name: "Cunty", line: "And that's our budget." },
         { name: "Tiddies", line: "You found every single one of us, Mom." },
-        { name: "Cunty", line: "Sixty-four. And you'd take sixty-five. We know you." },
+        { name: "Cunty", line: "Sixty-five. And you'd take sixty-six. We know you." },
         { name: "Tiddies", line: "From all of us: we love you." },
         { name: "Cunty", line: "She said it. I was merely present." }
       ]

@@ -234,6 +234,15 @@ A.toby = bird({ id: 'toby', head: '#fffdfa', wing: '#2f8fb8', chest: '#e8602a', 
 A.patrick = dog({ id: 'patrick', fur: '#c9774a', ear: 'semi', earFill: '#ac5c36', muzzle: '#a85f40', mrx: 18, mry: 13, marks: '<path d="M44 20 L44 44 L56 44 L56 20Z" fill="#e0a174"/>', whisk: '',
   beard: '<path d="M34 72 L36 70 Q50 63 64 70 L66 72 L63 76 L65 80 L59 80 L58 85 L53 82 L50 86 L47 82 L42 85 L41 80 L35 80 L37 76 Z" fill="#96502f"/>',
   earExtra: '<path d="M9 52 Q7 58 6 64 L11 60 L12 67 L17 58 L21 61 L20 54 Q14 57 9 52 Z" fill="#e0a174" stroke="#3b2f4a" stroke-width="1.6" stroke-linejoin="round"/>', brows: browDots('#a3552f') });
+/* Mabel the beagle: tan face, white blaze, long low ears, mid howl */
+EARS.beagle = 'M27 27 Q12 26 7 44 Q1 68 7 82 Q12 91 21 85 Q30 74 29 52 Z';
+A.mabelbeagle = dog({ id: 'mabelbeagle', fur: '#cf8a48', ear: 'beagle', earFill: '#a55e2a', muzzle: '#fffdf8', mrx: 18, mry: 15, nose: '#1c1518', nrx: 9, ny: 61, ex: 16.5, ey: 46, er: 6.4, eyeCol: '#5a2f16', mouth: 'none',
+  head: 'M18 46 Q18 19 50 19 Q82 19 82 46 Q82 62 71 70 Q69 90 50 90 Q31 90 29 70 Q18 62 18 46 Z',
+  marks: '<path d="M44 14 Q47 34 42 50 Q34 58 27 70 L28 96 H72 L73 70 Q66 58 58 50 Q53 34 56 14 Z" fill="#fffdf8"/><path d="M18 36 Q24 22 40 20 Q38 28 28 31 Q21 34 18 42 Z M82 36 Q76 22 60 20 Q62 28 72 31 Q79 34 82 42 Z" fill="#8a4a20" opacity=".55"/>',
+  brows: '<path d="M27 36 Q33 31 40 35 M73 36 Q67 31 60 35" stroke="#7a3f1c" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  earExtra: '<path d="M14 48 Q9 64 13 78" stroke="#7a3f1c" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>',
+  extra: '<path d="M50 66 V70" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="50" cy="77.500" rx="7.600" ry="8.200" fill="#7a2230" stroke="#3b2f4a" stroke-width="2.200"/><path d="M44.500 81 Q50 76.500 55.500 81 Q53.500 85 50 85 Q46.500 85 44.500 81 Z" fill="#ff8fa3"/><g fill="#b9a596"><circle cx="37" cy="69" r="1.100"/><circle cx="35" cy="74" r="1.100"/><circle cx="63" cy="69" r="1.100"/><circle cx="65" cy="74" r="1.100"/></g>', whisk: '' });
+/* Mavis, the albino boxer (called Mabel until v50) */
 A.mabel = dog({ id: 'mabel', fur: '#fffdfb', ear: 'fold', earFill: '#fbeeee', muzzle: '#fffdfb', mrx: 20, mry: 15, nose: '#e8899a', nrx: 9.5, er: 5.6, ey: 46, eyeCol: '#6d7f9e', mouth: 'none',
   earInner: 'M11 17 Q6 27 7 40 Q11 31 19 28 Z', earInnerFill: '#f6b9c2',
   head: 'M17 46 Q17 18 50 18 Q83 18 83 46 Q83 60 78 69 Q84 80 76 87 Q68 93 59 88 Q55 92 50 92 Q45 92 41 88 Q32 93 24 87 Q16 80 22 69 Q17 60 17 46 Z',
@@ -439,10 +448,10 @@ function cone(i) {
 }
 /* every foster on one picture, for level 200 */
 A.reunion = function (anim) {
-  var who = 'Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Maggie Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 6, 6, 5], k = 0, h = '';
+  var who = 'Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Maggie Mavis Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 6, 6, 6], ids = { Mabel: 'mabelbeagle', Mavis: 'mabel' }, k = 0, h = '';
   rows.forEach(function (n, r) { for (var i = 0; i < n; i++, k++) {
     var x = 210 - n * 34 + i * 68 + 5, y = r * 82;
-    h += A[who[k].toLowerCase()](anim && k % 5 === 0).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="58" height="58"') + '<text x="' + (x + 29) + '" y="' + (y + 74) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="currentColor">' + who[k] + '</text>';
+    h += A[ids[who[k]] || who[k].toLowerCase()](anim && k % 5 === 0).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="58" height="58"') + '<text x="' + (x + 29) + '" y="' + (y + 74) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="currentColor">' + who[k] + '</text>';
   } });
   return '<svg viewBox="0 0 420 326" style="overflow:visible" aria-hidden="true">' + h + '</svg>';
 };
