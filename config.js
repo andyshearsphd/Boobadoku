@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v52",
+  build: "v53",
   showVersion: true,
 
   title: "Boobadoku",
@@ -377,7 +377,7 @@ window.CONFIG = {
       "Wanna wrestle after this?",
       "Solid work, Mom."
     ] },
-    { name: "Victor", art: "victor", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], winLines: ["...Huh? Oh. Congratulations."], lines: [
+    { name: "Victor", art: "victor", kind: "dog", group: "foster", color: "#c9a6f2", tier: "ultra", places: ["oh"], winLines: ["...Huh? Oh. Congratulations."], lines: [
       "I was out in space. It's nice. Big.",
       "Tall dog, floppy ears, coming through.",
       "Are we eating? I could eat. Again.",
@@ -400,7 +400,7 @@ window.CONFIG = {
     ] },
     /* the A to H litter: only at the puppy party, all sharing PUPPY_LINES */
     /* Petamours: the Ruedoku pets, and Polly, who lives with Patrick. They call Mom "Lady". Mama is the one Mom knows as Rosie. */
-    { name: "Basil", art: "basil", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [
+    { name: "Basil", art: "basil", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
       "Hello, Lady. I brought you a biscuit. It's invisible.",
       "Mama speaks very highly of you, Lady. You call her Rosie. It suits her.",
       "I'd solve this for you, Lady, but you're doing so well.",
@@ -408,7 +408,7 @@ window.CONFIG = {
       "I already saw the answer. I'll just purr.",
       "Thank you for having us, Lady. We wiped our paws."
     ] },
-    { name: "Neil", art: "neil", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [
+    { name: "Neil", art: "neil", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
       "Hi, Lady. Sorry. I'm taking up two squares.",
       "Mama told me to be polite. Hello, Lady. Is there salmon?",
       "You have a lot of dogs, Lady. Do they always finish their dinner?",
@@ -417,14 +417,14 @@ window.CONFIG = {
       "The big dog looked at me. I said sorry. I don't know why.",
       "Thank you for finding me, Lady. I'm not very good at hiding."
     ] },
-    { name: "Ollie", art: "ollie", kind: "dog", group: "petamour", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [
+    { name: "Ollie", art: "ollie", kind: "dog", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
       "BORK! Hi, Lady! Hi! Hi! Hi!",
       "LADY! You have SO many dogs! Is it a PARTY?!",
       "Mama has pizza crusts! Do YOU have pizza crusts?!",
       "I smelled everybody, Lady! Everybody's great!",
       "Wanna throw a rabbit, Lady?!"
     ] },
-    { name: "Pip", art: "pip", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [
+    { name: "Pip", art: "pip", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
       "Sup, Lady. Pet me.",
       "Mama pets me better. Prove me wrong, Lady.",
       "You know her as Rosie. I know her as the one with the lotion.",
@@ -443,7 +443,7 @@ window.CONFIG = {
       "Scoot over! Further! Perfect! Now don't move!",
       "I'm big, I'm loud, and I'm your favorite. Say it back!"
     ] },
-    { name: "Rue", art: "rue", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [
+    { name: "Rue", art: "rue", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
       "Hi, Lady! Is this your house? It's shiny! I'm shiny too!",
       "Mama says hi! You call her Rosie! I thought Rosie was a kind of snack!",
       "Lady! There's so many dogs in here! Are they actually giant cats?",
@@ -463,7 +463,9 @@ window.CONFIG = {
   ],
 
   /* Who is on an n by n board, besides the three "always": [faves, goods, rares]. Rares start at 8 by 8. */
-  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 0.5, everyoneSpeaks: true, winChance: 0.15 },
+  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 0.5, everyoneSpeaks: true, winChance: 0.15,
+    /* the extra rare ones (tier "ultra") join the rarities on every other 10 by 10 of a state. Ohio hardly has any, so its 9 by 9s count too */
+    ultra: { size: 10, every: 2, places: { oh: 9 } } },
 
   /* Levels take the states in turn. Each has its own backgrounds (scenes.js). */
   places: [
@@ -665,7 +667,6 @@ window.CONFIG = {
     { name: "Flippy", art: "flippy", places: ["oh"], chance: 0.03, hash: "flippy" },
     { name: "Mollie", art: "mollie", places: ["oh"], chance: 0.03, hash: "mollie" },
     { name: "Stanley", art: "stanley", places: ["oh"], chance: 0.03, hash: "stanley" },
-    { name: "Victor", art: "victor", places: ["oh"], chance: 0.03, hash: "victor" },
     { name: "Waylon", art: "waylon", places: ["oh"], chance: 0.03, hash: "waylon" }
   ],
 
