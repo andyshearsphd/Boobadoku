@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v53",
+  build: "v54",
   showVersion: true,
 
   title: "Boobadoku",
@@ -471,7 +471,7 @@ window.CONFIG = {
   places: [
     { id: "in", name: "Indiana", scenes: ["in_muncie", "in_depot", "in_westfield"] },
     { id: "oh", name: "Ohio", scenes: ["oh_airdock", "oh_valley", "oh_akron", "oh_kent", "oh_cleveland", "oh_ravenna", "oh_swensons"] },
-    { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"] },
+    { id: "wi", name: "Wisconsin", scenes: ["wi_market", "wi_beach", "wi_lake"], rareEvery: 4 },   /* Rufus is its only rarity: one board in four */
     { id: "pa", name: "Pennsylvania", scenes: ["pa_gaslamps", "pa_fountain", "pa_gorge", "pa_gillett"] },
     /* only on these levels, and everyone she has found so far can come along */
     { id: "az", name: "Arizona", scenes: ["az_petrified"], levels: [123, 234, 345, 456, 567, 678, 789, 891], crew: "found", hash: "petrified" }
