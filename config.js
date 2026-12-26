@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v56",
+  build: "v57",
   showVersion: true,
 
   title: "Boobadoku",
@@ -878,6 +878,15 @@ window.CONFIG = {
     taunts: ["Closer. Closer. NOPE!", "Too slow!", "You gave up yet? I'll come back. Then I'll leave again!", "Ha! Nope. Bye!"],
     caughtTitle: "Got him!", caught: "Fine. You win. I was tired anyway.", escapedTitle: "He got away!", escaped: "See ya, slowpoke! I'll be back when you stop looking.",
     gift: { hints: 2 }
+  },
+  /* the mini games (minis.js) take turns, one every 133 levels: Who Did It? on 133, 399, 665... and Dinner Rush on 266, 532, 798...
+     Two stars or better gives the hint, once per game. After that the album page has a button to play each one again. */
+  minis: {
+    every: 133, again: "Play again", done: "Done", short: "Two stars would earn a hint",
+    list: [
+      { id: "who", hash: "whodidit", title: "Who Did It?", art: "cunty", name: "Cunty", ask: "Something just broke, Mom. You get one quick look at who did it. Then you pick them out of a lineup.", button: "On the case", replay: "Who Did It?", gift: { hints: 1 } },
+      { id: "dinner", hash: "dinner", title: "Dinner Rush", art: "geneyell", name: "Gene", ask: "IT'S DINNER! EVERYBODY'S HUNGRY! TAP OR DRAG THE FOOD! START WITH ME!", button: "Order up", replay: "Dinner Rush", gift: { hints: 1 } }
+    ]
   },
   /* one rescue every 50 levels: gives a life back when they run out */
   rescue: {

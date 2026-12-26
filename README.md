@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v56** (shown on the front screen), built on doku-engine **1.32.1** (recorded in `engine/VERSION`).
+**Version: v57** (shown on the front screen), built on doku-engine **1.34.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -21,6 +21,7 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - `#puppies`: the puppy party, level 250, 500 and so on. `#puppypicture`: the screen after it.
 - `#reunion`: level 200, 400 and so on, every foster on one screen.
 - `#petey`: Petey gets out. About 1 win in 8 on Ohio rounds; catching him 6 times in 11 is worth 2 hints (the test link gives none).
+- `#whodidit`, `#dinner`: the two mini games. They take turns every 133 levels: Who Did It? on 133, 399, 665 and so on, Dinner Rush on 266, 532, 798 and so on. Two stars or better gives 1 hint, once per game (the test links give none). The album page plays them again.
 - `#parade`: ten rounds in a row with three stars. `#takeover`: Gene, in a level.
 - Poke the face on the front screen 13 times to see Cunty give up.
 
@@ -50,6 +51,7 @@ Drawings: tongues are always tucked in, under the mouth line.
 | `config.js` | Name, colors, critters, host and guest lines, cameos, voices, levels, words |
 | `critters.js` | One drawing per critter (dogs, cats, birds, a rat). Cunty and Tiddies match Ruedoku |
 | `scenes.js` | The background scenes for each place |
+| `minis.js` | The two mini games: foods, orders, excuses, crimes, clues and their style. `tools/make-clues.js` works out the clues again after a drawing changes |
 | `assets/` | Home Screen icon (`icon.png`, `icon-512.png`) and the About page photo (`about.jpg`) |
 | `engine/` | Pinned copy of doku-engine. Only changed on purpose with `sh tools/sync.sh` from a doku-engine checkout |
 
