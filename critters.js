@@ -217,7 +217,7 @@ function bird(o) {
   });
   var bk = o.beak || '#e8d9b8', big = o.bigBeak;
   s += '<path d="M' + (big ? 36 : 40) + ' 52 Q50 ' + (big ? 40 : 44) + ' ' + (big ? 64 : 60) + ' 52 Q' + (big ? 66 : 62) + ' ' + (big ? 74 : 68) + ' 50 ' + (big ? 88 : 80) + ' Q' + (big ? 34 : 38) + ' ' + (big ? 74 : 68) + ' ' + (big ? 36 : 40) + ' 52 Z" fill="' + bk + '" ' + ST + '/>';
-  s += '<path d="M44 56 Q50 60 56 56" stroke="' + ink + '" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="46" cy="54" r="1.3" fill="' + ink + '"/><circle cx="54" cy="54" r="1.3" fill="' + ink + '"/>';
+  s += '<circle cx="46" cy="54" r="1.3" fill="' + ink + '"/><circle cx="54" cy="54" r="1.3" fill="' + ink + '"/>';
   return function (anim) { return svg(anim, s); };
 }
 var cheeks = function (col) { return '<ellipse cx="14" cy="56" rx="16" ry="18" fill="' + col + '"/><ellipse cx="86" cy="56" rx="16" ry="18" fill="' + col + '"/>'; };
