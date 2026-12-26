@@ -116,7 +116,7 @@ var CLYDE = ['My bowl is empty.', 'I have never eaten.', 'Still empty. Look.', '
 
 function dinner(el, kit, done) {
   dress();
-  var T = clock(), LEN = 45000, left = LEN, tips = 0, served = 0, roll = 0, best = 0, hand = null, seats = [null, null, null], over = false, clydes = 0;
+  var T = clock(), LEN = 45000, left = LEN, points = 0, served = 0, roll = 0, best = 0, hand = null, seats = [null, null, null], over = false, clydes = 0;
   el.innerHTML = '<div class="mini dinner"><div class="mbar"><b class="mtime"><i></i></b><span class="mscore">0</span></div><div class="mhost"></div>' +
     '<div class="diner"><svg class="wall" viewBox="0 0 400 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + wall() + '</svg><div class="seats"></div><div class="counter"></div></div>' +
     '<div class="tray"></div><button class="mquit">Leave</button></div>';
@@ -157,7 +157,7 @@ function dinner(el, kit, done) {
     if (i < 0) { roll = 0; g.age += 1500; kit.sfx.bad(); wiggle(g.el, 'no'); grab(null); return; }
     g.need.splice(i, 1); grab(null); roll++; best = Math.max(best, roll); kit.sfx.good(roll - 1);
     var p = worth(g); if (g.id === 'cunty') p = p === 3 ? 6 : 1; if (roll % 5 === 0) p += 2;
-    tips += p; served++; $('.mscore').textContent = tips; pop(g, '+' + p + (roll % 5 === 0 ? ' On a roll!' : ''));
+    points += p; served++; $('.mscore').textContent = points; pop(g, '+' + p + (roll % 5 === 0 ? ' On a roll!' : ''));
     if (g.need.length) { want(g); return; }
     g.gone = true; kit.voice(g.id === 'gene' ? 'gene' : g.id);
     g.el.querySelector('.want').textContent = g.id === 'gene' ? 'BOTH WERE FOR ME!' : g.id === 'clyde' ? 'That wasn\'t food.' : THANKS[g.id] || 'Thanks!';
@@ -229,8 +229,8 @@ function dinner(el, kit, done) {
     fill(d);
   });
   function end() {
-    var st = tips >= 70 ? 3 : tips >= 40 ? 2 : 1; stop();
-    done({ head: tips + ' in tips', stars: st, facts: [served + ' plates served', 'Longest streak: ' + best, 'Clyde came back ' + Math.max(0, clydes - 1) + (clydes === 2 ? ' time' : ' times')],
+    var st = points >= 70 ? 3 : points >= 40 ? 2 : 1; stop();
+    done({ head: points + ' points', stars: st, facts: [served + ' plates served', 'Longest streak: ' + best, 'Clyde came back ' + Math.max(0, clydes - 1) + (clydes === 2 ? ' time' : ' times')],
       who: st === 3 ? 'cunty' : 'tiddies', line: st === 3 ? 'Fine. That was impressive. Don\'t make it weird.' : st === 2 ? 'Not bad, Mom. I stole two hot dogs and you never noticed.' : 'Everybody ate. Clyde says he didn\'t.' });
   }
   function stop() { T.stop(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', letGo); window.removeEventListener('pointercancel', letGo); el.innerHTML = ''; }
