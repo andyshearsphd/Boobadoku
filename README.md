@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v58** (shown on the front screen), built on doku-engine **1.34.0** (recorded in `engine/VERSION`).
+**Version: v59** (shown on the front screen), built on doku-engine **1.34.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -33,7 +33,7 @@ The Album button on the front screen fills in as critters are found. It has thre
 
 Backgrounds (`scenes.js`): a sunny day in light mode, night in dark mode. The bright stars are real, placed by right ascension and declination for the time and direction each scene names (`lst`, `az`).
 
-Drawings: tongues are always tucked in, under the mouth line.
+Drawings: tongues are always tucked in, under the mouth line. Zack holds his right wing (our left) out a little, as he did (`wingOut`).
 
 ## The cast
 

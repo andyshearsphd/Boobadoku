@@ -202,7 +202,9 @@ function bird(o) {
   var id = o.id, s = '';
   if (o.crest) s += o.crest;
   var wing = o.wing || '#4aa84a', chest = o.chest || '#6fc25a';
-  s += '<ellipse cx="21" cy="86" rx="13" ry="17" transform="rotate(14 21 86)" fill="' + wing + '" ' + ST + '/><ellipse cx="79" cy="86" rx="13" ry="17" transform="rotate(-14 79 86)" fill="' + wing + '" ' + ST + '/>';
+  /* wingOut: [out, up, tilt] holds the wing on our left away from the body */
+  var W = o.wingOut || [0, 0, 14], wx = 21 - W[0], wy = 86 - W[1];
+  s += '<ellipse cx="' + wx + '" cy="' + wy + '" rx="13" ry="17" transform="rotate(' + W[2] + ' ' + wx + ' ' + wy + ')" fill="' + wing + '" ' + ST + '/><ellipse cx="79" cy="86" rx="13" ry="17" transform="rotate(-14 79 86)" fill="' + wing + '" ' + ST + '/>';
   s += '<ellipse cx="50" cy="86" rx="25" ry="19" fill="' + chest + '" ' + ST + '/>';
   s += '<path d="M42 78 Q50 84 58 78 M44 86 Q50 91 56 86" stroke="' + (o.feather || 'rgba(59,47,74,.35)') + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
   s += '<clipPath id="bc-' + id + '"><circle cx="50" cy="48" r="35"/></clipPath>';
@@ -227,7 +229,7 @@ A.kelsey = bird({ id: 'kelsey', head: '#8a909c', chest: '#f08a2c', marks: '<elli
 A.otis = bird({ id: 'otis', head: '#f5a623', chest: '#fffdfa', marks: '<ellipse cx="50" cy="14" rx="42" ry="28" fill="#26222b"/>' + cheeks('#f08a2c'), beak: '#e9ddc2', eyeCol: '#2a1d17' });
 A.simon = bird({ id: 'simon', head: '#f6c030', chest: '#ffe36a', marks: '<ellipse cx="50" cy="14" rx="40" ry="24" fill="#f08a2c"/>', beak: '#e9ddc2', eyeCol: '#2a1d17' });
 A.ellie = bird({ id: 'ellie', head: '#fffdfa', wing: '#f3efe6', chest: '#fffdfa', crest: '<path d="M39 27 Q34 2 55 -4 Q65 -6 68 1 Q56 2 57 10 Q62 15 61 27 Z" fill="#fff3c9" ' + ST + '/>', marks: '<ellipse cx="22" cy="62" rx="12" ry="14" fill="#fbe0e4" opacity=".8"/><ellipse cx="78" cy="62" rx="12" ry="14" fill="#fbe0e4" opacity=".8"/>', ring: '#dfeaf6', beak: '#d9cfc0' });
-A.zack = bird({ id: 'zack', head: '#fffdfa', wing: '#2f6fd8', chest: '#f6b830', marks: '<ellipse cx="50" cy="8" rx="42" ry="22" fill="#2f6fd8"/><rect x="38" y="24" width="24" height="6" fill="#6fc25a"/>', bigBeak: true, beak: '#2f2c34', eyeR: 5.2, face: MACAW_FACE });
+A.zack = bird({ id: 'zack', wingOut: [10, 9, 34], head: '#fffdfa', wing: '#2f6fd8', chest: '#f6b830', marks: '<ellipse cx="50" cy="8" rx="42" ry="22" fill="#2f6fd8"/><rect x="38" y="24" width="24" height="6" fill="#6fc25a"/>', bigBeak: true, beak: '#2f2c34', eyeR: 5.2, face: MACAW_FACE });
 A.toby = bird({ id: 'toby', head: '#fffdfa', wing: '#2f8fb8', chest: '#e8602a', marks: '<ellipse cx="50" cy="8" rx="42" ry="22" fill="#2f6fd8"/><rect x="34" y="24" width="32" height="6" fill="#6fc25a"/><path d="M10 24 Q50 34 90 24 L90 30 Q50 40 10 30Z" fill="#e8602a"/>', bigBeak: true, beak: '#4a4650', eyeR: 5.2, face: MACAW_FACE });
 
 /* two more fosters */

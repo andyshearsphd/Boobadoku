@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v58",
+  build: "v59",
   showVersion: true,
 
   title: "Boobadoku",
