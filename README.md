@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v61** (shown on the front screen), built on doku-engine **1.35.0** (recorded in `engine/VERSION`).
+**Version: v62** (shown on the front screen), built on doku-engine **1.36.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -59,7 +59,7 @@ Drawings: tongues are always tucked in, under the mouth line. Zack holds his rig
 
 The game starts in dark mode. Settings has a Dark mode switch, and the phone remembers the choice. The dark colors are `theme.dark` in `config.js`, and `theme.mode` is the starting look.
 
-Gene is on the album page only (`tier: "album"`). His lines and events are in the repo history, last in v60.
+Gene is on the album page only (`tier: "album"`), unless his switch in Settings is on (off at first): then he turns up now and then on Indiana boards (`visit`). His events are in the repo history, last in v60.
 
 ## Versions
 
