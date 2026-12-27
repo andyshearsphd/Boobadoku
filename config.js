@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v60",
+  build: "v61",
   showVersion: true,
 
   title: "Boobadoku",
@@ -64,8 +64,8 @@ window.CONFIG = {
   /* Everyone who can be on a board. tier: "always" (every board), "fave", "good" or "rare". places: the states
      where they show up. lines: said now and then when placed, on the win screen and on visits, taking turns. */
   cats: [
-    { name: "Cunty", kind: "cat", art: "cunty", tier: "always", lines: ["You found me. Do you want a medal?", "Get your finger off my square.", "Oh, good. You can see.", "I was hiding. From you, specifically.", "I've been found. By you. It's been a rough day.", "This is my happy face. Look closer. No, closer.", "Yes, I'm purring. No, we won't discuss it.", "Pet me. I hate it. Keep going.", "Did you bring food, or just your personality?", "I picked this square to get away from Gene."] },
-    { name: "Gene", kind: "dog", art: "gene", talkArt: "geneyell", tier: "always", lines: ["HI! SCRITCHES?!? SCRITCHES!!!", "TOOK YOU LONG ENOUGH! I'VE BEEN YELLING!", "THERE I AM! GOD, I'M BEAUTIFUL!", "THIS SQUARE IS TOO SMALL FOR MY PERSONALITY!", "IS THAT FOR ME? WHATEVER IT IS, IT'S FOR ME!", "I BREATHED ON EVERYTHING HERE! IT'S MINE NOW!", "TELL THE CATS I WON! TELL THEM SLOWLY!", "MOM! MY FACE ITCHES! YOUR HAND IS RIGHT THERE!"] },
+    { name: "Cunty", kind: "cat", art: "cunty", tier: "always", lines: ["You found me. Do you want a medal?", "Get your finger off my square.", "Oh, good. You can see.", "I was hiding. From you, specifically.", "I've been found. By you. It's been a rough day.", "This is my happy face. Look closer. No, closer.", "Yes, I'm purring. No, we won't discuss it.", "Pet me. I hate it. Keep going.", "Did you bring food, or just your personality?"] },
+    { name: "Gene", kind: "dog", art: "gene", tier: "album" },   /* on the album page only */
     { name: "Tiddies", kind: "cat", art: "tiddies", tier: "always", lines: ["Even a blind squirrel, Mom.", "I let you have that one.", "Wow. Only took forever, sweetie.", "I didn't do it. What are we talking about?", "Mew. That's all you're getting without a lawyer.", "Wash your hair later, Mom. I need a bath.", "You bottle fed me, Mom. This is what you get.", "Found me? I've been on your shoulder all day.", "Everyone looking at me? Good. I learned that from Patrick."] },
     { name: "Ada", art: "ada", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Hi, Foster Mom! Is this a snuggling square?", "Watch the elbows. Here comes a cuddle!", "Did somebody say snack? I'm already here.", "Found my spot! Now where's yours?"], winLines: ["You did it! Celebration snuggles. Brace yourself."] },
     { name: "Annie", art: "annie", kind: "dog", group: "foster", color: "#c9a6f2", tier: "good", places: ["in", "oh"], winLines: ["Again! Again! Let's do another one!"], lines: [
@@ -612,8 +612,8 @@ window.CONFIG = {
     { name: "Houston", art: "puphouston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES }
   ],
 
-  /* Who is on an n by n board, besides the three "always": [faves, goods, rares]. Rares start at 8 by 8. */
-  casting: { enabled: true, mix: { 4: [1, 0, 0], 5: [2, 0, 0], 6: [2, 1, 0], 7: [2, 2, 0], 8: [2, 2, 1], 9: [3, 2, 1], 10: [4, 2, 1] }, placeChance: 0.5, everyoneSpeaks: true, winChance: 0.15,
+  /* Who is on an n by n board, besides the two "always": [faves, goods, rares]. Rares start at 8 by 8. */
+  casting: { enabled: true, mix: { 4: [2, 0, 0], 5: [3, 0, 0], 6: [3, 1, 0], 7: [3, 2, 0], 8: [3, 2, 1], 9: [4, 2, 1], 10: [5, 2, 1] }, placeChance: 0.5, everyoneSpeaks: true, winChance: 0.15,
     /* the extra rare ones (tier "ultra") join the rarities on every other 10 by 10 of a state. Ohio hardly has any, so its 9 by 9s count too */
     ultra: { size: 10, every: 2, places: { oh: 9 } } },
 
@@ -639,23 +639,23 @@ window.CONFIG = {
   gag: { enabled: true, name: "Petey", art: "petey", places: ["oh"], chance: 0.35, lines: ["WRONG! Catch me if you can!", "Ha! Nope. Bye!", "Come get me. Closer. Closer. NOPE!", "I saw that. I'm telling everyone. Zoom!", "Wrong square, slowpoke. See ya!"] },
   photoShape: "rounded",
 
-  /* ---------- The hosts: Cunty and Tiddies heckle, Gene barges in ---------- */
+  /* ---------- The hosts: Cunty and Tiddies heckle ---------- */
   host: {
     enabled: true,
     name: "Cunty",
     art: "cunty",
     images: [],
     photoChance: 0,
-    hostChance: 0.35,
+    hostChance: 0.5,
     duo: { enabled: true, partner: "Tiddies", chance: 0.35, gap: 2600 },
-    /* keep poking the face on the front screen and Cunty loses it, then sends for Gene */
+    /* keep poking the face on the front screen and Cunty leaves */
     poke: {
       steps: [
         { taps: 5, name: "Cunty", art: "cunty", line: "Stop that." },
         { taps: 9, name: "Cunty", art: "cunty", line: "It's a face, Mom. Not a doorbell." },
-        { taps: 13, name: "Cunty", art: "cunty", line: "That's it. I'm getting Gene.", out: true }
+        { taps: 13, name: "Cunty", art: "cunty", line: "Get your finger off my square.", out: true }
       ],
-      after: { name: "Gene", art: "geneyell", line: "WHO'S GIVING OUT POKES?! ME NEXT! LEFT EAR!" }
+      after: { name: "Tiddies", art: "tiddies", line: "I didn't do it. What are we talking about?" }
     },
     lines: {
       welcome: ["Oh good, you're back. Not that anyone was waiting by the door.", "Well, well. Look what finally picked up the phone.", "Mom. We were just pretending not to miss you.", "Back for more? Some people never learn."],
@@ -713,25 +713,6 @@ window.CONFIG = {
           idleReply: ["Some of us have nine lives and no time for this."],
           winReply: ["Cunty, smile. Just once. No? Fine.", "She did raise us. Some of it rubbed off."],
           loseReply: ["Now, now. She tried. Badly, but she tried."]
-        }
-      },
-      {
-        name: "Gene", art: "geneyell",
-        weight: 1.6,
-        lines: {
-          welcome: ["MOVE. I'M HERE. IT'S ABOUT ME NOW.", "MOM! MOM! MOM! HI! LOOK AT ME! MOM!", "WERE THE CATS TALKING? ANYWAY, I'M TALKING."],
-          start: ["I'LL SIT ON THIS ONE WITH YOU. ON YOU. ON IT.", "SCOOT OVER. I'M SUPERVISING.", "NEW PUZZLE! GREAT! WATCH ME WATCH IT!"],
-          daily: ["IS THIS TODAY'S? I'M ALSO TODAY'S. PET ME.", "MOM. PUZZLE LATER. ME NOW. FINE, BOTH. ME FIRST."],
-          back: ["YOU LEFT! I NOTICED! I TOLD EVERYONE! LOUDLY!", "YOU'RE BACK! I TOOK YOUR SPOT. IT'S MINE NOW.", "FINALLY! I HAVE THINGS TO YELL."],
-          place: ["YES! THAT WAS MY IDEA!", "GOOD ONE! GIVE ME THE CREDIT!", "NAILED IT! SPEAKING OF ME, HI!"],
-          found: ["{name}! {name}! IT'S {name}! HI {name}!", "YOU FOUND {name}! NOW FIND ME!", "OH LOOK, {name}! ANYWAY, BACK TO ME!", "{name} IS GREAT! I'M BETTER! BUT {name} IS GREAT!", "IS THAT {name}?! I'M GOING TO SIT ON {name}!", "{name}! DID YOU BRING SNACKS?!", "MOVE OVER, {name}! I NEED THAT SQUARE!", "I SMELLED {name} FIRST! THAT COUNTS!"],
-          mark: ["X! PUT ONE ON THE CATS!", "WHY ARE YOU LOOKING THERE? I'M OVER HERE.", "MARK IT! I'D LICK IT BUT IT'S A PHONE."],
-          wrong: ["THAT'S OKAY! LOOK AT MY FACE INSTEAD!", "WRONG! DO IT AGAIN! I LIKED THE NOISE!", "NO! NOT THERE! THERE'S NO ME THERE!", "WRONG! QUICK! BLAME A CAT!"],
-          hint: ["ASK ME! ASK ME! I DON'T KNOW! ASK ME ANYWAY!", "THE HINT IS ME. THE ANSWER IS ALSO ME."],
-          undo: ["TAKE IT BACK! LIKE I NEVER DO!", "DO IT AGAIN! I LIKE WHEN THINGS MOVE!"],
-          idle: ["YOU'RE NOT DOING ANYTHING! GREAT! SCRITCHES!!!!", "HELLO?! I'M BREATHING ON YOU! ON PURPOSE!", "I HAVE CLIMBED INTO YOUR BUSINESS."],
-          win: ["WE DID IT! I DID IT! YOU HELPED!", "VICTORY! EVERYONE LOOK AT ME!", "BEST PUZZLE EVER! I WAS IN THE WAY THE WHOLE TIME!"],
-          lose: ["AWW. COME HERE. NO, I'LL COME THERE. ALL OF ME.", "THE BOARD DID THAT. I'LL BARK AT IT.", "YOU LOST! I'M STILL HERE! SO REALLY YOU WON!"]
         }
       }
     ]
@@ -803,7 +784,7 @@ window.CONFIG = {
       ted: {f: 400, d: 0.45, g: 1, bend: 1.2},
       simon: {f: 1600, d: 0.35, g: 0.9, style: "chirp"}
     },
-    sadVoices: ["cunty", "tiddies", "gene"]
+    sadVoices: ["cunty", "tiddies"]
   },
 
   /* ---------- Cameos: a chance after each round that a visiting dog from that state takes the bubble ---------- */
@@ -820,7 +801,7 @@ window.CONFIG = {
     { name: "Waylon", art: "waylon", places: ["oh"], chance: 0.03, hash: "waylon" }
   ],
 
-  rare: { enabled: false, name: "Gene", art: "gene", chance: 0.001, hash: "rare", line: "Wait, *Gene* is on the board?!" },
+  rare: { enabled: false },
 
   about: { photo: "assets/about.jpg?v=17", caption: "Boobadoo (aka “Mom”)", paragraphs: [
     "Boobadoku is a Meowdoku tribute created to honor Cunty, Tiddies and Gene, our dysfunctional crew of critters, and a lifetime of crews just like them.",
@@ -861,7 +842,7 @@ window.CONFIG = {
 
   daily: { enabled: true, size: 7, messages: [] },
 
-  /* A celebration every 50 levels: Gene has 50, 150, 250, the cats have the hundreds. */
+  /* A celebration every 50 levels: Tiddies has 50, 150, 250, Cunty has the hundreds. */
   finale: {
     every: 50,
     hash: "finale",
@@ -873,7 +854,7 @@ window.CONFIG = {
     playOn: "Play on"
   },
   milestones: [
-    { every: 50, hash: "fifty", art: "geneyell", name: "Gene", quote: "{n} LEVELS! I COUNTED THEM MYSELF! I CAN'T COUNT!" },
+    { every: 50, hash: "fifty", art: "tiddies", name: "Tiddies", quote: "{n} levels. Mom did it. I'm almost impressed. Almost." },
     { every: 100, hash: "hundred", art: "cunty", name: "Cunty", quote: "{n} levels, Mom. Even we are a little impressed." },
     { every: 200, hash: "reunion", art: "reunion", wide: true, name: "The fosters", quote: "Hi, Foster Mom! Look! It's all of us! Thanks for the couch!" },
     { every: 250, hash: "puppypicture", art: "puppies", wide: true, name: "The puppies", quote: "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!" },
@@ -973,7 +954,7 @@ window.CONFIG = {
   /* ---------- Special events. Put #hash after the web address to look at one early. ---------- */
   notes: [
     { id: "xmas2026", hash: "xmas", art: "xmastrio", until: "2027-01-31", title: "To: Mom", text: "Merry Christmas, Mom! We love you so much that we helped Dad make this game for you.", button: "Open it" },
-    { id: "christmas", hash: "christmas", on: "12-25", gift: { hints: 3, rescues: 1 }, art: "xmastrio", title: "Merry Christmas!", text: "It's Christmas, Mom! We got you hints and a rescue. Gene already opened them.", button: "Best Christmas ever", pieces: ["\u2744\uFE0F", "\u2744\uFE0F", "\uD83C\uDF84", "\u2744\uFE0F", "\uD83C\uDF81", "\u2744\uFE0F", "\uD83E\uDDB4"] },
+    { id: "christmas", hash: "christmas", on: "12-25", gift: { hints: 3, rescues: 1 }, art: "xmastrio", title: "Merry Christmas!", text: "It's Christmas, Mom! We got you hints and a rescue.", button: "Best Christmas ever", pieces: ["\u2744\uFE0F", "\u2744\uFE0F", "\uD83C\uDF84", "\u2744\uFE0F", "\uD83C\uDF81", "\u2744\uFE0F", "\uD83E\uDDB4"] },
     { id: "birthday", hash: "birthday", on: "11-11", gift: { hints: 3, rescues: 1 }, art: "partytrio", title: "Happy birthday!", text: "We got you us, Mom. Again. No returns.", button: "Best gift ever" },
     { id: "anniversary", hash: "anniversary", on: "07-09", gift: { hints: 3, rescues: 1 }, art: "trio", title: "Happy anniversary!", text: "Dad still loooooooves you, Mom. We talked it over and we've decided to allow it.", button: "Aww" },
     { id: "mothersday", hash: "mothersday", on: "mothersday", gift: { hints: 3, rescues: 1 }, art: "trio", title: "Happy Mother's Day!", text: "From all of us, Mom. Even the ones who only stayed a little while.", button: "Aww" }
@@ -982,7 +963,7 @@ window.CONFIG = {
     every: 7, gifts: [{ hints: 3 }, { hints: 6 }, { hints: 10 }], art: "trio", title: "{n} days in a row!", button: "Obviously", hash: "streak",
     text: ["A whole week, Mom. It's almost like you enjoy our company.", "Another week. We've started expecting you. Don't let it go to your head.", "You keep coming back. We keep judging. It's beautiful, really."]
   },
-  parade: { every: 10, title: "Ten in a row!", text: "We threw you a parade!", lead: "geneyell", button: "Take a bow", hash: "parade" },
+  parade: { every: 10, title: "Ten in a row!", text: "We threw you a parade!", lead: "cunty", button: "Take a bow", hash: "parade" },
   /* fills in as she finds everyone; tap a picture to hear from them */
   album: {
     enabled: true, button: "Album", title: "Family album", text: "{n} of {all} found", unknown: "???",
@@ -1012,8 +993,6 @@ window.CONFIG = {
         { name: "Cunty", line: "Wrong direction. Nobody chase him. It's what he wants." },
         { name: "Tiddies", line: "Oh, the puppies! All eight!", at: "puppies" },
         { name: "Cunty", line: "I felt something. It's passing. It passed." },
-        { name: "Gene", line: "IS THIS MY PARADE?! THIS IS MY PARADE!", at: "gene" },
-        { name: "Cunty", line: "And that's our budget." },
         { name: "Tiddies", line: "You found every single one of us, Mom." },
         { name: "Cunty", line: "Sixty-five. And you'd take sixty-six. We know you." },
         { name: "Tiddies", line: "From all of us: we love you." },
@@ -1035,7 +1014,7 @@ window.CONFIG = {
     every: 133, again: "Play again", done: "Done", short: "Two stars would earn a hint",
     list: [
       { id: "who", hash: "whodidit", title: "Who Did It?", art: "cunty", name: "Cunty", ask: "Something just broke, Mom. You get one quick look at who did it. Then you pick them out of a lineup.", button: "On the case", replay: "Who Did It?", gift: { hints: 1 } },
-      { id: "dinner", hash: "dinner", title: "Dinner Rush", art: "geneyell", name: "Gene", ask: "IT'S DINNER! EVERYBODY'S HUNGRY! TAP OR DRAG THE FOOD! START WITH ME!", button: "Order up", replay: "Dinner Rush", gift: { hints: 1 } }
+      { id: "dinner", hash: "dinner", title: "Dinner Rush", art: "tiddies", name: "Tiddies", ask: "Tap a food and tap who gets it, or drag it over. Hurry up, sweetie.", button: "Order up", replay: "Dinner Rush", gift: { hints: 1 } }
     ]
   },
   /* one rescue every 50 levels: gives a life back when they run out */
@@ -1043,22 +1022,17 @@ window.CONFIG = {
     every: 50, title: "You got a rescue!", button: "Thanks, I think", hash: "",
     from: [
       { name: "Cunty", art: "cunty", line: "Here. It's a rescue. We both know you'll need it." },
-      { name: "Tiddies", art: "tiddies", line: "I found you a rescue, Mom. It was under the couch. Don't ask." },
-      { name: "Gene", art: "geneyell", line: "I BROUGHT YOU A RESCUE! IT FLOATS! I CHEWED IT A LITTLE!" }
+      { name: "Tiddies", art: "tiddies", line: "I found you a rescue, Mom. It was under the couch. Don't ask." }
     ],
     used: [
       { name: "Cunty", art: "cunty", line: "And she floats. Unbelievable." },
-      { name: "Tiddies", art: "tiddies", line: "One more, Mom. Make it last." },
-      { name: "Gene", art: "geneyell", line: "I SAVED YOU! I'M A HERO! SCRITCHES!" }
+      { name: "Tiddies", art: "tiddies", line: "One more, Mom. Make it last." }
     ]
   },
   /* the puppy party: level 250, 500 and so on. Only the eight puppies are on the board. */
   parties: [
-    { id: "puppies", every: 250, size: 8, place: "oh", title: "Puppy party!", hash: "puppies", say: { name: "Gene", art: "geneyell", line: "EIGHT PUPPIES?! WHO GAVE THEM MY SPOT?!" } }
+    { id: "puppies", every: 250, size: 8, place: "oh", title: "Puppy party!", hash: "puppies", say: { name: "Cunty", art: "cunty", line: "I felt something. It's passing. It passed." } }
   ],
-  takeover: {
-    enabled: true, name: "Gene", art: "geneyell", chance: 0.02, hash: "takeover",
-    lines: ["COMING THROUGH! NO REASON! BYE!", "MOM! DID YOU MISS ME? I WAS RIGHT THERE!", "IS THERE FOOD IN THIS PUZZLE?!", "NOBODY MOVE! I FORGOT WHY I CAME IN HERE!"]
-  },
-  turn: { art: "geneyell", title: "Turn me back!", text: "MOM! I'M FALLING OVER! HOLD ME UP!" }
+  takeover: { enabled: false },
+  turn: { art: "cunty" }
 };

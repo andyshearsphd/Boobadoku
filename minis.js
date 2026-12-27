@@ -25,7 +25,6 @@ var CSS = `
 .mini .counter{position:absolute;left:0;right:0;bottom:0;height:34px;background:#d8567e;border-top:7px solid #ffe3ec;pointer-events:none}
 .mini .mguest{grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;animation:mgpopin .28s cubic-bezier(.3,1.6,.6,1)}
 .mini .mwho{width:min(92px,86%)}
-.mini .mguest.wide .mwho{width:min(150px,58%)}
 .mini .mwho svg{display:block;width:100%;overflow:visible}
 .mini .want{min-height:48px;max-width:98%;margin-bottom:8px;background:#fffaf4;color:#3a1f3d;border:3px solid #3b2f4a;border-radius:15px;padding:3px 7px;display:flex;gap:6px;align-items:center;justify-content:center;font-size:13.5px;line-height:1.12;font-weight:800;text-align:center;overflow-wrap:anywhere}
 .mini .want svg{width:52px;height:42px;display:block}
@@ -94,7 +93,7 @@ function clock() {
   return { after: function (ms, f) { var j = { left: ms, f: f }; jobs.push(j); return j; }, drop: function (j) { var i = jobs.indexOf(j); if (i >= 0) jobs.splice(i, 1); }, each: function (f) { each = f; }, stop: function () { live = false; jobs = []; } };
 }
 function bubble(kit, el) {
-  return function (who, text) { el.innerHTML = '<span class="mface">' + kit.art(who === 'gene' ? 'geneyell' : who) + '</span><p></p>'; el.lastChild.textContent = text; };
+  return function (who, text) { el.innerHTML = '<span class="mface">' + kit.art(who) + '</span><p></p>'; el.lastChild.textContent = text; };
 }
 
 /* ================= DINNER RUSH ================= */
@@ -133,15 +132,14 @@ function dinner(el, kit, done) {
   function grab(f) { hand = hand === f ? null : f; [].forEach.call(tray.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === hand)); }); }
   function here(id) { return seats.some(function (g) { return g && g.id === id; }); }
   function sit(id, at) {
-    var gene = id === 'gene', any = id === 'bella' || id === 'clyde' || id === 'cunty', need = gene ? shuffle(IDS).slice(0, 2) : any ? ['any'] : [USUAL[id] || pick(IDS)];
+    var any = id === 'bella' || id === 'clyde' || id === 'cunty', need = any ? ['any'] : [USUAL[id] || pick(IDS)];
     var g = { id: id, need: need, at: at, age: 0 };
-    seats[at] = g; if (gene) seats[at + 1] = g;
-    g.el = document.createElement('button'); g.el.className = 'mguest' + (gene ? ' wide' : ''); g.el.style.gridColumn = (at + 1) + (gene ? ' / span 2' : '');
+    seats[at] = g;
+    g.el = document.createElement('button'); g.el.className = 'mguest'; g.el.style.gridColumn = at + 1;
     g.el.setAttribute('aria-label', kit.name(id));
-    g.el.innerHTML = '<span class="want"></span><span class="mwho">' + kit.art(gene ? 'geneyell' : id) + '</span><span class="gname"></span><span class="tips"><i></i><i></i><i></i></span>';
+    g.el.innerHTML = '<span class="want"></span><span class="mwho">' + kit.art(id) + '</span><span class="gname"></span><span class="tips"><i></i><i></i><i></i></span>';
     g.el.querySelector('.gname').textContent = kit.name(id);
     want(g); row.appendChild(g.el); g.el.onclick = function () { serve(g); };
-    if (gene) { say('gene', 'MOVE OVER! I\'M TWO CUSTOMERS!'); kit.voice('gene'); }
     if (id === 'cunty') { say('cunty', 'Feed me first and nobody gets hurt.'); kit.voice('cunty'); }
   }
   function want(g) {
@@ -159,18 +157,17 @@ function dinner(el, kit, done) {
     var p = worth(g); if (g.id === 'cunty') p = p === 3 ? 6 : 1; if (roll % 5 === 0) p += 2;
     points += p; served++; $('.mscore').textContent = points; pop(g, '+' + p + (roll % 5 === 0 ? ' On a roll!' : ''));
     if (g.need.length) { want(g); return; }
-    g.gone = true; kit.voice(g.id === 'gene' ? 'gene' : g.id);
-    g.el.querySelector('.want').textContent = g.id === 'gene' ? 'BOTH WERE FOR ME!' : g.id === 'clyde' ? 'That wasn\'t food.' : THANKS[g.id] || 'Thanks!';
+    g.gone = true; kit.voice(g.id);
+    g.el.querySelector('.want').textContent = g.id === 'clyde' ? 'That wasn\'t food.' : THANKS[g.id] || 'Thanks!';
     g.el.classList.add('fed');
     if (g.id === 'clyde') { clydes++; T.after(2600, function () { clydeDue = true; }); }
     T.after(750, function () { g.el.remove(); seats = seats.map(function (x) { return x === g ? null : x; }); });
   }
   function wiggle(n, c) { n.classList.remove(c); void n.offsetWidth; n.classList.add(c); }
   function pop(g, t) { var s = document.createElement('span'); s.className = 'pop'; s.textContent = t; g.el.appendChild(s); T.after(700, function () { s.remove(); }); }
-  var clydeDue = false, geneDue = 0, cuntyDue = false, regulars = Object.keys(USUAL), gap = 0;
+  var clydeDue = false, cuntyDue = false, regulars = Object.keys(USUAL), gap = 0;
   function fill(d) {
     gap -= d; if (gap > 0) return;
-    if (geneDue && !here('gene')) { var a = !seats[0] && !seats[1] ? 0 : !seats[1] && !seats[2] ? 1 : -1; if (a < 0) { if (seats[1]) { var e = seats.indexOf(null); if (e < 0) return; } return; } geneDue--; sit('gene', a); gap = 300; return; }
     var at = seats.indexOf(null); if (at < 0) return;
     var id;
     if (cuntyDue) { id = 'cunty'; cuntyDue = false; } else if (clydeDue && !here('clyde')) { id = 'clyde'; clydeDue = false; }
@@ -220,7 +217,7 @@ function dinner(el, kit, done) {
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', letGo); window.addEventListener('pointercancel', letGo);
   $('.mquit').onclick = function () { stop(); done(null); };
   drawTray(); say('tiddies', 'Tap a food and tap who gets it, or drag it over. Hurry up, sweetie.'); kit.sfx.ring();
-  T.after(5000, function () { clydeDue = true; }); T.after(13000, function () { geneDue++; }); T.after(22000, mew); T.after(28000, function () { cuntyDue = true; }); T.after(34000, function () { geneDue++; });
+  T.after(5000, function () { clydeDue = true; }); T.after(22000, mew); T.after(28000, function () { cuntyDue = true; });
   T.each(function (d) {
     if (over) return;
     left -= d; $('.mtime i').style.transform = 'scaleX(' + Math.max(0, left / LEN) + ')'; $('.mtime').classList.toggle('low', left < 10000);
@@ -295,7 +292,7 @@ var CRIMES = [
   ['The cake', 'Somebody tasted the cake. With their whole face.', '<path d="M44 122 V96 h66 v26 z" fill="#f3c6d6"/><path d="M44 96 q8 12 16 0 t17 0 t17 0 t16 0 v-8 h-66 z" fill="#fffaf0"/><path d="M58 88 V74 M77 88 V72 M96 88 V74" stroke="#6fb7ea" stroke-width="5"/>', '<path d="M44 122 V96 h20 q-2 14 12 14 q2 12 34 6 v6 z" fill="#f3c6d6"/><path d="M44 96 q8 12 16 0 l4 0 v-8 h-20 z" fill="#fffaf0"/><path d="M122 122 q10 -9 20 0 z M156 122 q5 -5 11 0 z" fill="#fffaf0"/><path d="M116 118 l14 -4" stroke="#6fb7ea" stroke-width="5"/>'],
   ['The toilet paper', 'Somebody unrolled the entire toilet paper.', '<circle cx="76" cy="102" r="20" fill="#fffaf0"/><circle cx="76" cy="102" r="7" fill="#b99b78"/>', '<path d="M30 124 Q60 92 96 118 T164 112 T236 122 T330 116" fill="none" stroke="#fffaf0" stroke-width="13" stroke-linecap="round"/><circle cx="26" cy="112" r="10" fill="#b99b78"/>']
 ];
-var RIGHT = [['cunty', 'Case closed. I knew the whole time.'], ['cunty', 'You got one. Somebody alert the press.'], ['tiddies', 'Good eye, sweetie. Annoying, but good.'], ['gene', 'YOU GOT \'EM! WE\'RE THE BEST DETECTIVES!']];
+var RIGHT = [['cunty', 'Case closed. I knew the whole time.'], ['cunty', 'You got one. Somebody alert the press.'], ['tiddies', 'Good eye, sweetie. Annoying, but good.']];
 function who(el, kit, done) {
   dress();
   var T = clock(), n = 0, got = 0, again = 1, chosen = null, open = false, plan = [], mews = Math.random() < .5 ? 1 : 0, guilty = mews ? [Math.floor(Math.random() * 5)] : [];   /* Tiddies: one case in ten, so once in every other game */

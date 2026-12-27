@@ -2,11 +2,11 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v60** (shown on the front screen), built on doku-engine **1.34.0** (recorded in `engine/VERSION`).
+**Version: v61** (shown on the front screen), built on doku-engine **1.35.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
-Cunty, Tiddies and Gene talk smack when you find them. A guest critter speaks up half the time when found; otherwise one of the trio does, and the guest gets its turn on a later miss or mark. The win screen has one line: a Rarity who never spoke that round, else a Good one who never spoke, else the trio. Their lines are in `config.js` (`cats`).
+Cunty and Tiddies talk smack when you find them. A guest critter speaks up half the time when found; otherwise one of the two does, and the guest gets its turn on a later miss or mark. The win screen has one line: a Rarity who never spoke that round, else a Good one who never spoke, else the trio. Their lines are in `config.js` (`cats`).
 
 ## Special events
 
@@ -22,7 +22,7 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - `#reunion`: level 200, 400 and so on, every foster on one screen.
 - `#petey`: Petey gets out. About 1 win in 8 on Ohio rounds; catching him 6 times in 11 is worth 2 hints (the test link gives none).
 - `#whodidit`, `#dinner`: the two mini games. They take turns every 133 levels: Who Did It? on 133, 399, 665 and so on, Dinner Rush on 266, 532, 798 and so on. Two stars or better gives 1 hint, once per game (the test links give none). The album page plays them again.
-- `#parade`: ten rounds in a row with three stars. `#takeover`: Gene, in a level.
+- `#parade`: ten rounds in a row with three stars.
 - Poke the face on the front screen 13 times to see Cunty give up.
 
 Level 1000 brings the Roast of Mom, then Dad's letter and photo, then the credits (`#thousand` shows it early). The words are in the `every: 1000` milestone in `config.js`. After that, the album page can play it again.
@@ -37,8 +37,8 @@ Drawings: tongues are always tucked in, under the mouth line. Zack holds his rig
 
 ## The cast
 
-- **Hosts:** Cunty and Tiddies, a pair of hecklers who answer each other. Gene barges in often and loudly.
-- **Board critters (45):** each puzzle gets its own cast. Cunty, Tiddies and Gene are always there; the rest are dealt by tier (`tier` in `config.js`, counts per board size in `casting.mix`). Rare ones only show on 8x8 and up.
+- **Hosts:** Cunty and Tiddies, a pair of hecklers who answer each other.
+- **Board critters (45):** each puzzle gets its own cast. Cunty and Tiddies are always there; the rest are dealt by tier (`tier` in `config.js`, counts per board size in `casting.mix`). Rare ones only show on 8x8 and up.
 - **Places:** puzzles take turns through Indiana, Ohio, Wisconsin and Pennsylvania, each with its own background scenes and critters. Every Ohio board keeps one spot for a random foster of any rarity (`wild: "foster"`), Victor included.
 - **Petey:** in Ohio rounds, a wrong guess can bring him in (`gag`).
 - **Cameo dogs (11):** a small chance after each round that a visiting dog takes the speech bubble.
@@ -59,7 +59,7 @@ Drawings: tongues are always tucked in, under the mouth line. Zack holds his rig
 
 The game starts in dark mode. Settings has a Dark mode switch, and the phone remembers the choice. The dark colors are `theme.dark` in `config.js`, and `theme.mode` is the starting look.
 
-Gene has two drawings: `gene` (underbite, on the board) and `geneyell` (whenever he is talking).
+Gene is on the album page only (`tier: "album"`). His lines and events are in the repo history, last in v60.
 
 ## Versions
 
@@ -75,6 +75,6 @@ Same as Ruedoku: 3 lives, a hint, combos, colorblind patterns, undo, a daily puz
 
 ## Notes
 
-- Voice: Cunty and Tiddies are sardonic hecklers, Gene is a social bulldozer. Never tease Mom about her weight, her skill as a dog groomer, her care of her pets, or her mental health.
+- Voice: Cunty and Tiddies are sardonic hecklers. Never tease Mom about her weight, her skill as a dog groomer, her care of her pets, or her mental health.
 - Foster critters call the player "Foster Mom".
 - Some animals appear as icons only, with no jokes about them. Their handling is set by the owner.
