@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v64** (shown on the front screen), built on doku-engine **1.36.0** (recorded in `engine/VERSION`).
+**Version: v65** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -51,6 +51,7 @@ Drawings: tongues are always tucked in, under the mouth line. Zack holds his rig
 | `config.js` | Name, colors, critters, host and guest lines, cameos, voices, levels, words |
 | `critters.js` | One drawing per critter (dogs, cats, birds, a rat). Cunty and Tiddies match Ruedoku |
 | `scenes.js` | The background scenes for each place |
+| `original.js` | Gene's Original setting: does nothing unless it is chosen |
 | `minis.js` | The two mini games: foods, orders, excuses, crimes, clues and their style. `tools/make-clues.js` works out the clues again after a drawing changes |
 | `assets/` | Home Screen icon (`icon.png`, `icon-512.png`) and the About page photo (`about.jpg`) |
 | `engine/` | Pinned copy of doku-engine. Only changed on purpose with `sh tools/sync.sh` from a doku-engine checkout |
@@ -59,7 +60,7 @@ Drawings: tongues are always tucked in, under the mouth line. Zack holds his rig
 
 The game starts in dark mode. Settings has a Dark mode switch, and the phone remembers the choice. The dark colors are `theme.dark` in `config.js`, and `theme.mode` is the starting look.
 
-Gene is on the album page only (`tier: "album"`), unless his switch in Settings is on (off at first): then he turns up now and then on Indiana boards (`visit`). His events are in the repo history, last in v60.
+Gene is on the album page only (`tier: "album"`), unless his setting is changed (Off at first). Sometimes: he turns up now and then on Indiana boards (`visit`). Original: everything he used to do comes back, word for word (`original.js`).
 
 ## Versions
 

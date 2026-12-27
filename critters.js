@@ -430,9 +430,10 @@ A.puppies = function (anim) {
   }).join('') + '</svg>';
 };
 
-/* the two hosts together, for notes and special days */
+/* the two hosts together, for notes and special days. With Gene's setting on Original (original.js) he is between them. */
+var THREE = !!(window.CONFIG && window.CONFIG.original);
 function group(hat) {
-  var who = [['tiddies', 14, 24, 110], ['cunty', 136, 24, 110]];
+  var who = THREE ? [['tiddies', 0, 34, 88], ['geneyell', 74, 22, 112], ['cunty', 172, 34, 88]] : [['tiddies', 14, 24, 110], ['cunty', 136, 24, 110]];
   return function (anim) {
     return '<svg viewBox="0 0 260 136" style="overflow:visible" aria-hidden="true">' + who.map(function (w, i) {
       return window.CRITTERS.art[w[0]](anim).replace('<svg', '<svg x="' + w[1] + '" y="' + w[2] + '" width="' + w[3] + '" height="' + w[3] + '"').replace(/<\/g><\/svg>$/, (hat ? hat(i) : '') + '</g></svg>');
@@ -440,12 +441,13 @@ function group(hat) {
   };
 }
 var HATS = ['translate(50 21) rotate(-6)', 'translate(50 21) rotate(7)'];
+if (THREE) HATS.splice(1, 0, 'translate(50 17) rotate(4) scale(1.08)');
 function santa(i) {
   return '<g transform="' + HATS[i] + '"><path d="M-21 2 Q-17 -24 6 -27 Q26 -28 31 -8 Q22 -17 14 -14 Q20 -6 21 2 Z" fill="#d6304a" ' + ST + '/><circle cx="31" cy="-5" r="6.4" fill="#fffdfa" ' + SW + '/>' +
     '<rect x="-26" y="-2" width="52" height="11" rx="5.5" fill="#fffdfa" ' + ST + '/></g>';
 }
 function cone(i) {
-  var c = ['#58c9ff', '#ff7eb6'][i], d = ['#ffd84d', '#3ddbc0'][i];
+  var k = THREE || !i ? i : 2, c = ['#58c9ff', '#ffd84d', '#ff7eb6'][k], d = ['#ffd84d', '#ff5fa2', '#3ddbc0'][k];
   return '<g transform="' + HATS[i] + '"><path d="M-16 5 L0 -31 L16 5 Q0 11 -16 5 Z" fill="' + c + '" ' + ST + '/><circle cx="-4" cy="-2" r="3" fill="' + d + '"/><circle cx="5" cy="1" r="3" fill="' + d + '"/><circle cx="1" cy="-12" r="2.6" fill="' + d + '"/><circle cx="0" cy="-32" r="5" fill="' + d + '" ' + SW + '/></g>';
 }
 /* every foster on one picture, for level 200 */
@@ -579,6 +581,6 @@ A.rue = rueSvg; A.pip = pipSvg; A.basil = basilSvg; A.neil = neilSvg; A.ollie = 
 window.CRITTERS = {
   art: Object.assign({}, A, { cunty: cuntySvg, tiddies: tiddiesSvg }),
   /* the faces that drift around in the background, in order */
-  background: ['bella', 'charley', 'clyde', 'daisy', 'ellie', 'kody', 'lucy', 'peggy', 'tyson', 'zack', 'rogerbird', 'buttercup', 'cunty', 'tiddies', 'rikki']
+  background: ['bella', 'charley', 'clyde', 'daisy', 'ellie', 'kody', 'lucy', 'peggy', 'tyson', 'zack', 'rogerbird', 'buttercup', 'cunty', 'tiddies', 'rikki'].concat(THREE ? ['gene'] : [])
 };
 })();

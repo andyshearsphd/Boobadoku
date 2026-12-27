@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v64",
+  build: "v65",
   showVersion: true,
 
   title: "Boobadoku",
@@ -65,8 +65,8 @@ window.CONFIG = {
      where they show up. lines: said now and then when placed, on the win screen and on visits, taking turns. */
   cats: [
     { name: "Cunty", kind: "cat", art: "cunty", tier: "always", lines: ["You found me. Do you want a medal?", "Get your finger off my square.", "Oh, good. You can see.", "I was hiding. From you, specifically.", "I've been found. By you. It's been a rough day.", "This is my happy face. Look closer. No, closer.", "Yes, I'm purring. No, we won't discuss it.", "Pet me. I hate it. Keep going.", "Did you bring food, or just your personality?"] },
-    /* on the album page only, unless his switch in Settings is on: then he turns up now and then in Indiana */
-    { name: "Gene", kind: "dog", art: "gene", talkArt: "geneyell", tier: "album", places: ["in"], visit: { label: "Gene", size: 6, chance: 0.24 }, lines: ["HI! SCRITCHES?!? SCRITCHES!!!", "TOOK YOU LONG ENOUGH! I'VE BEEN YELLING!", "THERE I AM! GOD, I'M BEAUTIFUL!", "THIS SQUARE IS TOO SMALL FOR MY PERSONALITY!", "IS THAT FOR ME? WHATEVER IT IS, IT'S FOR ME!", "I BREATHED ON EVERYTHING HERE! IT'S MINE NOW!", "TELL THE CATS I WON! TELL THEM SLOWLY!", "MOM! MY FACE ITCHES! YOUR HAND IS RIGHT THERE!"] },
+    /* on the album page only, unless his setting is Sometimes (now and then in Indiana) or Original (original.js: everything he used to do) */
+    { name: "Gene", kind: "dog", art: "gene", talkArt: "geneyell", tier: "album", places: ["in"], visit: { label: "Gene", size: 6, chance: 0.24, some: "Sometimes", full: "Original" }, lines: ["HI! SCRITCHES?!? SCRITCHES!!!", "TOOK YOU LONG ENOUGH! I'VE BEEN YELLING!", "THERE I AM! GOD, I'M BEAUTIFUL!", "THIS SQUARE IS TOO SMALL FOR MY PERSONALITY!", "IS THAT FOR ME? WHATEVER IT IS, IT'S FOR ME!", "I BREATHED ON EVERYTHING HERE! IT'S MINE NOW!", "TELL THE CATS I WON! TELL THEM SLOWLY!", "MOM! MY FACE ITCHES! YOUR HAND IS RIGHT THERE!"] },
     { name: "Tiddies", kind: "cat", art: "tiddies", tier: "always", lines: ["Even a blind squirrel, Mom.", "I let you have that one.", "Wow. Only took forever, sweetie.", "I didn't do it. What are we talking about?", "Mew. That's all you're getting without a lawyer.", "Wash your hair later, Mom. I need a bath.", "You bottle fed me, Mom. This is what you get.", "Found me? I've been on your shoulder all day.", "Everyone looking at me? Good. I learned that from Patrick."] },
     { name: "Ada", art: "ada", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["in"], lines: ["Hi, Foster Mom! Is this a snuggling square?", "Watch the elbows. Here comes a cuddle!", "Did somebody say snack? I'm already here.", "Found my spot! Now where's yours?"], winLines: ["You did it! Celebration snuggles. Brace yourself."] },
     { name: "Annie", art: "annie", kind: "dog", group: "foster", color: "#c9a6f2", tier: "good", places: ["in", "oh"], winLines: ["Again! Again! Let's do another one!"], lines: [
