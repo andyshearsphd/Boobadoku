@@ -154,7 +154,7 @@ function dinner(el, kit, done) {
     if (over || g.gone) return;
     if (!hand) { kit.sfx.tap(); wiggle(tray, 'nudge'); return; }
     var i = g.need[0] === 'any' ? 0 : g.need.indexOf(hand);
-    if (i < 0) { roll = 0; g.age += 1500; kit.sfx.bad(); wiggle(g.el, 'no'); grab(null); return; }
+    if (i < 0) { roll = 0; g.age += 1500; kit.sfx.bad(); wiggle(g.el, 'no'); grab(null); if (points > 0) { points--; $('.mscore').textContent = points; pop(g, '-1'); } return; }
     g.need.splice(i, 1); grab(null); roll++; best = Math.max(best, roll); kit.sfx.good(roll - 1);
     var p = worth(g); if (g.id === 'cunty') p = p === 3 ? 6 : 1; if (roll % 5 === 0) p += 2;
     points += p; served++; $('.mscore').textContent = points; pop(g, '+' + p + (roll % 5 === 0 ? ' On a roll!' : ''));

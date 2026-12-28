@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v69** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
+**Version: v70** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -22,7 +22,7 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - `#puppies`: the puppy party, level 250, 500 and so on. Maggie, their mom, says hello first. `#puppypicture`: the screen after it.
 - `#reunion`: level 200, 400 and so on, every foster on one screen.
 - `#petey`: Petey gets out. About 1 win in 8 on Ohio rounds; catching him 6 times in 11 is worth 2 hints (the test link gives none).
-- `#whodidit`, `#dinner`: the two mini games. They take turns every 133 levels: Who Did It? on 133, 399, 665 and so on, Dinner Rush on 266, 532, 798 and so on. Two stars or better gives 1 hint, once per game (the test links give none). The album page plays them again.
+- `#whodidit`, `#dinner`: the two mini games. They take turns every 133 levels: Who Did It? on 133, 399, 665 and so on, Dinner Rush on 266, 532, 798 and so on. In Dinner Rush a wrong food costs a point (never below zero). Two stars or better gives 1 hint, once per game (the test links give none). The album page plays them again.
 - `#parade`: ten rounds in a row with three stars.
 - Poke the face on the front screen 13 times to see Cunty give up.
 
