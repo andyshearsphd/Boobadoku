@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v66** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
+**Version: v67** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -18,7 +18,7 @@ All in `config.js`. Put the word after `#` in the web address (in a new tab) to 
 - `#birthday`, `#anniversary`, `#mothersday`: 3 hints and 1 rescue each.
 - `#streak`: every 7 dailies in a row, 3 hints, then 6, then 10, then over again. Gift hints are kept until used.
 - `#fifty`, `#hundred`: every 50 levels. A rescue follows each one, which gives one life back after losing (it has no preview).
-- `#puppies`: the puppy party, level 250, 500 and so on. `#puppypicture`: the screen after it.
+- `#puppies`: the puppy party, level 250, 500 and so on. Maggie, their mom, says hello first. `#puppypicture`: the screen after it.
 - `#reunion`: level 200, 400 and so on, every foster on one screen.
 - `#petey`: Petey gets out. About 1 win in 8 on Ohio rounds; catching him 6 times in 11 is worth 2 hints (the test link gives none).
 - `#whodidit`, `#dinner`: the two mini games. They take turns every 133 levels: Who Did It? on 133, 399, 665 and so on, Dinner Rush on 266, 532, 798 and so on. Two stars or better gives 1 hint, once per game (the test links give none). The album page plays them again.
@@ -38,7 +38,7 @@ Drawings: tongues are always tucked in, under the mouth line. Zack holds his rig
 ## The cast
 
 - **Hosts:** Cunty and Tiddies, a pair of hecklers who answer each other.
-- **Board critters (45):** each puzzle gets its own cast. Cunty and Tiddies are always there; the rest are dealt by tier (`tier` in `config.js`, counts per board size in `casting.mix`). Rare ones only show on 8x8 and up.
+- **Board critters:** each puzzle gets its own cast. Cunty and Tiddies are always there; the rest are dealt by tier (`tier` in `config.js`, counts per board size in `casting.mix`). Rare ones only show on 8x8 and up.
 - **Places:** puzzles take turns through Indiana, Ohio, Wisconsin and Pennsylvania, each with its own background scenes and critters. Every Ohio board keeps one spot for a random foster of any rarity (`wild: "foster"`), Victor included.
 - **Petey:** in Ohio rounds, a wrong guess can bring him in (`gag`).
 - **Cameo dogs (11):** a small chance after each round that a visiting dog takes the speech bubble.

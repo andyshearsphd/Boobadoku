@@ -15,10 +15,19 @@ var PUPPY_LINES = [
   "I'm this many!",
   "Hi, Foster Mom! Hi! Hi! Hi! Hi! Hi! Hi! Hi!"
 ];
+/* Maggie names a different puppy each time the game is opened, and says hello before the puppy party with one of these */
+var ONE_PUPPY = ["Adelaide", "Boston", "Colorado", "Dakota", "Fargo", "Georgia", "Houston", "Indy"][Math.floor(Math.random() * 8)];
+var PARTY_HELLO = [
+  "Hi, Foster Mom. I brought the kids. All eight. I'm so sorry.",
+  "They've been asking for you all day. I had a nap planned. Do you mind?",
+  "Foster Mom, you remember the kids. They remember you!",
+  "I washed every one of them for this. It lasted a minute.",
+  "Eight puppies, one Foster Mom. I've done those odds. You'll be fine."
+];
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v66",
+  build: "v67",
   showVersion: true,
 
   title: "Boobadoku",
@@ -543,6 +552,66 @@ window.CONFIG = {
       "Drive thru? I'll order. SQUAWK. That means two.",
       "Nice and easy, just how I like it. Now, about those fries."
     ] },
+    /* added in v67. Maggie is the mom of the eight puppies; her drawing id is maggiemom because Abby has the id maggie */
+    { name: "Maggie", art: "maggiemom", kind: "dog", group: "foster", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+      "Oh. Hi. I'll just be over here. Unless you want company.",
+      "I was shy for a minute. I'm done now. Hi, Foster Mom.",
+      "I counted the puppies. Eight. I'll count again in a minute.",
+      "No thank you, I'm fine. You go first. I'll wait.",
+      "I named them alphabetically. It was the only way to keep track.",
+      "My favorite flavor is vanilla. My second favorite is also vanilla.",
+      "I don't need a fuss. A small fuss would be all right.",
+      "I have eight children and I have never once raised my voice.",
+      "These ears hear everything. Somebody is chewing something in " + ONE_PUPPY + "'s corner.",
+      "Would it be all right if I leaned on you? Just a little?",
+      "You're a good mom, Foster Mom. I'd know."
+    ] },
+    { name: "Mona", art: "mona", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "I smelled you coming on Tuesday.",
+      "I fetched it. I forget what it was. Here.",
+      "Throw it. I'll go when I'm ready.",
+      "Hello, Foster Mom. I was thinking about something. It's gone.",
+      "I stepped on my ear. Don't tell the others.",
+      "I'm not ignoring you. I'm smelling something from last year.",
+      "I'd come over there, but I'd have to bring all this face.",
+      "I love you. I'll be in the other room.",
+      "My ears got here first.",
+      "I followed a scent for two hours. It was me.",
+      "You threw the ball. I saw it. We'll talk about it.",
+      "I drooled on your square. It's our square now.",
+      "I know a secret. It's under the porch. I forget the rest.",
+      "Is it my turn? I wasn't looking. I was looking at a wall."
+    ] },
+    { name: "Rocky", art: "rocky", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "Pio wanted me to give you these tomatoes.",
+      "Pio sent a zucchini. It's longer than some of the dogs here.",
+      "Pio sent more tomatoes. You can't say no. I've tried.",
+      "Give me a job, Foster Mom! Any job! I'll start before you finish asking!",
+      "I found the square! What's next? Is there a next?",
+      "I ran around the yard forty times. I'm ready to begin.",
+      "There's a rabbit two streets over. I'm only telling you because it's important.",
+      "I'm pointing at it. That's as clear as I can be.",
+      "I already solved this one. I'll wait. I'm waiting. Are you done?",
+      "I patrolled the garden. The peppers are safe.",
+      "Sit? I can sit. I can sit FAST.",
+      "Best nap of my life. Eleven seconds. Let's go!"
+    ] },
+    { name: "Sophie", art: "sophie", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "ROAD TRIP! Who's driving? Is it the Volvo? I love the Volvo!",
+      "I rode all the way to Connecticut!",
+      "Are we there yet? I don't care! I love it here too!",
+      "I licked every window in that Volvo. You're welcome.",
+      "Tag! You're it! You're still it! You're so it!",
+      "I have a stripe down my back that goes the wrong way! It's my best feature!",
+      "My people used to chase lions! I chase a sock! I'm very good!",
+      "Foster Mom! I called shotgun! In my heart!",
+      "I play bowed so hard I fell over! Do it with me!",
+      "I zoomed through here already! That was the wind you felt!",
+      "Shhh! I'm hiding! I'm right here! Look at me!",
+      "Connecticut is a very long word for a place with one Sophie!",
+      "We stopped for gas and I made four friends!",
+      "I sat in the back like a lady! For a whole minute!"
+    ] },
     /* the A to H litter: only at the puppy party, all sharing PUPPY_LINES */
     /* Petamours: the Ruedoku pets, and Polly, who lives with Patrick. They call Mom "Lady". Mama is the one Mom knows as Rosie. */
     { name: "Basil", art: "basil", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
@@ -769,6 +838,10 @@ window.CONFIG = {
       zack: {f: 600, d: 0.55, g: 1, style: "squawk"},
       mitzi: {f: 640, d: 0.2, g: 1.2, style: "bark"},
       maggie: {f: 290, d: 0.36, g: 1.1, style: "bark"},
+      maggiemom: {f: 520, d: 0.2, g: 0.8, style: "bark"},
+      mona: {f: 150, d: 1, g: 1.1, bend: 1.4},
+      rocky: {f: 260, d: 0.3, g: 1.1, style: "bark"},
+      sophie: {f: 210, d: 0.32, g: 1.2, style: "bark"},
       thor: {f: 105, d: 0.6, g: 1.2, style: "bark"},
       pupadelaide: {f: 700, d: 0.18, g: 0.8, style: "bark"},
       pupboston: {f: 745, d: 0.18, g: 0.8, style: "bark"},
@@ -945,6 +1018,10 @@ window.CONFIG = {
             { role: "Salmon", who: "neil" },
             { role: "Pizza crusts", who: "ollie" },
             { role: "Hospitality", who: "polly" },
+            { role: "Childcare", who: "maggiemom" },
+            { role: "Lost and found", who: "mona" },
+            { role: "Tomatoes, courtesy of Pio", who: "rocky" },
+            { role: "Transportation", who: "sophie" },
             { role: "Stunt puppies", who: "puppies" }
           ],
           last: { role: "And starring", name: "Mom.", photo: "assets/about.jpg?v=17" }
@@ -1032,7 +1109,7 @@ window.CONFIG = {
   },
   /* the puppy party: level 250, 500 and so on. Only the eight puppies are on the board. */
   parties: [
-    { id: "puppies", every: 250, size: 8, place: "oh", title: "Puppy party!", hash: "puppies", say: { name: "Cunty", art: "cunty", line: "I felt something. It's passing. It passed." } }
+    { id: "puppies", every: 250, size: 8, place: "oh", title: "Puppy party!", hash: "puppies", say: { name: "Maggie", art: "maggiemom", line: PARTY_HELLO[Math.floor(Math.random() * PARTY_HELLO.length)] } }
   ],
   takeover: { enabled: false },
   turn: { art: "cunty" }

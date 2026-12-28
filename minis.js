@@ -110,8 +110,8 @@ var FOODS = {
 };
 var IDS = Object.keys(FOODS);
 var USUAL = { rikki: 'hotdog', zack: 'burger', buttercup: 'berry', rogerdog: 'cream' };
-var WALKINS = ['charley', 'meathead', 'daisy', 'ted', 'peggy', 'waylon', 'kody', 'mollie', 'rex', 'lucy', 'kelsey', 'stanley', 'maggie', 'dorothy', 'patrick', 'polly', 'tyson'];
-var THANKS = { rikki: 'Bribe accepted.', zack: 'My compliments to the drive-thru.', buttercup: 'I\'ll keep this in my face.', rogerdog: 'WORTH IT.', bella: 'FOOOOOOOOD!', charley: 'Best meal ever!', meathead: 'PROTEIN!', daisy: 'Oh! I had a mouth!', ted: 'Now we cuddle.', peggy: '*happy snort*', waylon: 'Hug later!', kody: 'I\'ll have what Charley had.', mollie: 'Room for more!', rex: 'Eating while running!', lucy: 'I\'ll thank the Academy.', kelsey: 'Dance dance!', stanley: 'Delightful.', maggie: 'I\'m so excited!', dorothy: 'COCK A DOODLE YUM!', patrick: 'My regards to the chef.', polly: 'Put it on my tab.', tyson: 'Good. Solid. Thanks.', cunty: 'Adequate.' };
+var WALKINS = ['charley', 'meathead', 'daisy', 'ted', 'peggy', 'waylon', 'kody', 'mollie', 'rex', 'lucy', 'kelsey', 'stanley', 'maggie', 'maggiemom', 'dorothy', 'patrick', 'polly', 'tyson'];
+var THANKS = { rikki: 'Bribe accepted.', zack: 'My compliments to the drive-thru.', buttercup: 'I\'ll keep this in my face.', rogerdog: 'WORTH IT.', bella: 'FOOOOOOOOD!', charley: 'Best meal ever!', meathead: 'PROTEIN!', daisy: 'Oh! I had a mouth!', ted: 'Now we cuddle.', peggy: '*happy snort*', waylon: 'Hug later!', kody: 'I\'ll have what Charley had.', mollie: 'Room for more!', rex: 'Eating while running!', lucy: 'I\'ll thank the Academy.', kelsey: 'Dance dance!', stanley: 'Delightful.', maggie: 'I\'m so excited!', maggiemom: 'Eight more to go, please.', dorothy: 'COCK A DOODLE YUM!', patrick: 'My regards to the chef.', polly: 'Put it on my tab.', tyson: 'Good. Solid. Thanks.', cunty: 'Adequate.' };
 var CLYDE = ['My bowl is empty.', 'I have never eaten.', 'Still empty. Look.', 'Who was that other cat?', 'It\'s been years.'];
 
 function dinner(el, kit, done) {
@@ -245,34 +245,35 @@ var CLUES = {
   annie: [[40, 64, 'archie charley peggy lucy'], [64, 76, 'rogerdog waylon crosby peggy'], [40, 80, 'rogerdog peggy waylon archie']],
   archie: [[36, 64, 'polly mitzi daisy toby'], [32, 40, 'bella polly chaz mitzi'], [68, 68, 'mitzi daisy peggy annie']],
   bella: [[24, 40, 'waylon chaz crosby meathead'], [52, 28, 'rogerdog polly chaz crosby'], [24, 64, 'rogerdog waylon crosby polly']],
-  bernard: [[52, 40, 'ellie maggie oliver dorothy'], [24, 60, 'toby zack dorothy oliver'], [60, 24, 'maggie ellie oliver dorothy']],
-  buttercup: [[48, 76, 'oliver bella ellie bernard'], [76, 32, 'kelsey maggie waylon daisy'], [36, 44, 'kelsey maggie oliver rex']],
-  charley: [[72, 36, 'annie lucy clyde mollie'], [28, 36, 'clyde lucy annie mollie'], [84, 56, 'patrick stanley annie peggy']],
+  bernard: [[52, 40, 'ellie maggie oliver dorothy'], [24, 56, 'toby ellie zack dorothy'], [60, 24, 'maggie ellie oliver dorothy']],
+  buttercup: [[48, 76, 'oliver bella ellie maggiemom'], [76, 32, 'kelsey maggie waylon daisy'], [36, 44, 'kelsey maggie oliver rex']],
+  charley: [[68, 40, 'maggiemom mollie lucy clyde'], [32, 40, 'lucy mollie maggiemom annie'], [84, 56, 'patrick stanley annie peggy']],
   chaz: [[32, 56, 'archie meathead rogerdog waylon'], [52, 56, 'crosby rogerdog waylon zack'], [68, 52, 'archie meathead rogerdog waylon']],
   clyde: [[24, 36, 'charley stanley patrick lucy'], [64, 32, 'patrick lucy charley stanley'], [80, 44, 'charley stanley patrick lucy']],
   crosby: [[20, 60, 'archie meathead waylon rogerdog'], [60, 48, 'rex zack rikki polly'], [64, 32, 'rikki meathead polly bella']],
-  daisy: [[60, 64, 'archie meathead lucy mitzi'], [28, 68, 'rogerdog waylon crosby mitzi'], [40, 80, 'crosby zack annie peggy']],
+  daisy: [[60, 64, 'archie meathead lucy mitzi'], [36, 56, 'rogerdog waylon zack crosby'], [40, 80, 'crosby zack annie peggy']],
   dorothy: [[52, 32, 'ellie maggie oliver bernard'], [28, 56, 'ellie bernard toby zack'], [72, 52, 'ellie toby zack bernard']],
-  ellie: [[52, 36, 'oliver bernard maggie dorothy'], [24, 56, 'bernard toby zack dorothy'], [76, 60, 'toby zack dorothy bernard']],
-  kelsey: [[48, 68, 'crosby archie rogerdog waylon'], [48, 52, 'toby zack meathead archie'], [24, 36, 'buttercup oliver maggie rogerbird']],
+  ellie: [[52, 36, 'oliver bernard maggie dorothy'], [76, 60, 'toby zack dorothy bernard'], [24, 56, 'bernard toby dorothy zack']],
+  kelsey: [[48, 68, 'archie waylon rogerdog daisy'], [48, 52, 'toby zack meathead archie'], [24, 36, 'buttercup oliver maggie rogerbird']],
   kody: [[60, 24, 'patrick lucy daisy ted'], [40, 24, 'lucy patrick daisy ted'], [80, 56, 'patrick daisy ted rikki']],
   lucy: [[44, 68, 'zack rogerdog waylon annie'], [44, 48, 'annie patrick charley stanley'], [64, 32, 'charley patrick stanley clyde']],
-  maggie: [[60, 28, 'ellie bernard oliver dorothy'], [56, 44, 'bernard oliver ellie dorothy'], [60, 64, 'ellie oliver dorothy toby']],
-  meathead: [[40, 84, 'archie peggy waylon rogerdog'], [56, 76, 'rogerdog waylon crosby zack'], [28, 28, 'rikki waylon chaz rex']],
+  maggie: [[60, 28, 'ellie bernard oliver dorothy'], [56, 44, 'bernard oliver ellie maggiemom'], [60, 60, 'oliver ellie maggiemom dorothy']],
+  meathead: [[40, 84, 'archie peggy waylon rogerdog'], [56, 76, 'rogerdog waylon zack crosby'], [28, 28, 'rikki waylon chaz rex']],
   mitzi: [[76, 56, 'chaz rogerdog waylon archie'], [20, 48, 'archie crosby rogerdog waylon'], [64, 76, 'waylon polly daisy rogerdog']],
-  mollie: [[32, 48, 'charley annie stanley lucy'], [64, 44, 'stanley annie patrick lucy'], [80, 60, 'rex dorothy lucy annie']],
+  mollie: [[28, 40, 'annie stanley maggiemom charley'], [72, 40, 'maggiemom annie stanley charley'], [80, 64, 'dorothy lucy rex maggiemom']],
   oliver: [[56, 40, 'maggie ellie bernard dorothy'], [40, 76, 'bernard buttercup ellie bella'], [84, 48, 'zack toby ellie bernard']],
-  patrick: [[32, 36, 'lucy ted clyde mollie'], [72, 32, 'kody stanley lucy clyde'], [56, 48, 'kody lucy mollie clyde']],
-  peggy: [[32, 76, 'waylon crosby daisy rogerdog'], [52, 76, 'lucy zack crosby daisy'], [84, 24, 'crosby rex rikki meathead']],
+  patrick: [[32, 36, 'lucy ted clyde maggiemom'], [68, 40, 'maggiemom ted lucy mollie'], [44, 48, 'lucy kody mollie clyde']],
+  peggy: [[44, 76, 'zack daisy crosby lucy'], [60, 80, 'archie daisy meathead polly'], [56, 64, 'daisy crosby rogerdog waylon']],
   rex: [[32, 32, 'chaz crosby meathead polly'], [84, 28, 'rogerdog polly waylon peggy'], [52, 28, 'polly rogerdog chaz crosby']],
   rikki: [[80, 44, 'meathead mitzi polly chaz'], [20, 44, 'mitzi crosby chaz meathead'], [64, 48, 'archie meathead rogerdog rex']],
-  rogerbird: [[20, 72, 'kelsey toby zack ellie'], [60, 20, 'zack toby kelsey annie'], [64, 44, 'ellie toby zack crosby']],
+  rogerbird: [[60, 20, 'zack toby kelsey annie'], [64, 44, 'ellie toby zack crosby'], [40, 20, 'zack toby kelsey rikki']],
   rogerdog: [[64, 52, 'toby polly daisy rex'], [36, 60, 'toby bella peggy chaz'], [76, 68, 'mitzi crosby daisy polly']],
   stanley: [[72, 36, 'annie patrick charley lucy'], [24, 36, 'patrick annie mollie clyde'], [60, 52, 'patrick lucy annie mollie']],
   ted: [[24, 32, 'patrick daisy kody lucy'], [68, 32, 'patrick kody daisy lucy'], [80, 44, 'patrick kody daisy lucy']],
   toby: [[56, 64, 'archie meathead mitzi peggy'], [44, 76, 'crosby rogerdog waylon mitzi'], [40, 56, 'meathead archie polly kelsey']],
   waylon: [[64, 52, 'toby polly daisy rex'], [32, 36, 'meathead crosby chaz mitzi'], [36, 60, 'toby bella peggy chaz']],
   zack: [[40, 60, 'crosby rogerdog waylon kelsey'], [44, 76, 'crosby rogerdog waylon archie'], [60, 56, 'meathead archie rogerdog waylon']],
+  maggiemom: [[32, 44, 'mollie charley patrick stanley'], [68, 44, 'mollie lucy charley patrick'], [48, 32, 'mollie stanley charley patrick']],
   polly: [[76, 48, 'archie crosby meathead rogerdog'], [32, 56, 'archie crosby meathead rogerdog'], [48, 60, 'archie meathead mitzi annie']],
   tiddies: [[48, 68, 'zack waylon daisy rogerdog crosby'], [60, 80, 'annie polly toby meathead mitzi'], [48, 40, 'archie rogerdog mitzi meathead waylon']]
 };
@@ -283,10 +284,10 @@ var ALIBI = {
   kody: ['I was with Charley. I\'m always with Charley. Where\'s Charley?'], charley: ['I was outside being great. There were witnesses.'], daisy: ['I was watching a light blink. Did it stop?'], lucy: ['On THREE legs? ME? Is this my good side?'],
   rex: ['I was nowhere near the stove. Why, what did you hear?'], rikki: ['I was guarding the hot dogs. From everyone.'], bella: ['Was it FOOOOOOOOD? Then I have questions too.'], stanley: ['I was lying down. Handsomely.'], annie: ['I would never! Want me to go find who did?'], bernard: ['I was running! Around the block! I still am!'], meathead: ['Leg day, Foster Mom! Check the tape!'], archie: ['That was Meathead. We get this a lot.'], waylon: ['I was cuddling. Loudly.'],
   patrick: ['I was being distinguished. It takes all evening.'], polly: ['I\'m a guest. Guests don\'t break things. We push them.'], mitzi: ['Ask me again and I bite. Not you, Mom. Everyone else.'], crosby: ['I\'m enormous. You\'d have seen me.'],
-  peggy: ['I was asleep. You heard me. Everybody heard me.'], ellie: ['Hey Ellie! Poor Ellie! Ellie would NEVER!'], maggie: ['I got excited, but not THAT kind of excited!'], mollie: ['I was hunting a kitten. It got away. So did my alibi.'],
+  peggy: ['I was asleep. You heard me. Everybody heard me.'], ellie: ['Hey Ellie! Poor Ellie! Ellie would NEVER!'], maggie: ['I got excited, but not THAT kind of excited!'], maggiemom: ['I was with the kids. I have eight witnesses.'], mollie: ['I was hunting a kitten. It got away. So did my alibi.'],
   chaz: ['At my age, crime is mostly naps.'], rogerdog: ['I don\'t know what I did, but I don\'t think it was this.'], rogerbird: ['I was singing! Want to hear it again?'], oliver: ['I was after a bat. I almost had it, too.'], toby: ['I was talking to a walnut. Good listener.']
 };
-var HER = 'tiddies buttercup kelsey daisy lucy annie rikki bella polly peggy mollie ellie maggie rogerbird'.split(' '), THEM = ['mitzi', 'dorothy'], SWEET = ['oliver', 'toby', 'rogerbird'];
+var HER = 'tiddies buttercup kelsey daisy lucy annie rikki bella polly peggy mollie ellie maggie maggiemom rogerbird'.split(' '), THEM = ['mitzi', 'dorothy'], SWEET = ['oliver', 'toby', 'rogerbird'];
 function him(id) { return THEM.indexOf(id) >= 0 ? 'them' : HER.indexOf(id) >= 0 ? 'her' : 'him'; }
 var CRIMES = [
   ['The lamp', 'Somebody knocked over the lamp.', '<path d="M54 122 h44 l-7 -6 h-30 z" fill="#8a5a3c"/><path d="M73 116 V70 h6 V116 z" fill="#c98f4a"/><path d="M52 74 L62 40 H90 L100 74 Z" fill="#ffcf7a"/>', '<g transform="rotate(84 76 120)"><path d="M54 122 h44 l-7 -6 h-30 z" fill="#8a5a3c"/><path d="M73 116 V70 h6 V116 z" fill="#c98f4a"/><path d="M52 74 L62 40 H90 L88 60 L100 74 L80 70 Z" fill="#ffcf7a"/></g>'],

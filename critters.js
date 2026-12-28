@@ -268,6 +268,43 @@ A.maggie = dog({ id: 'maggie', fur: '#fdfcf9', ear: 'flop', earFill: '#8d94a1', 
   brows: '<path d="M27 35 Q33 31 40 35" stroke="#767d8b" stroke-width="2.800" fill="none" stroke-linecap="round"/><path d="M60 35 Q67 31 73 35" stroke="#a9afba" stroke-width="2.800" fill="none" stroke-linecap="round"/>',
   jowl: '<path d="M35 73 Q50 80 65 73 Q64 88 50 88 Q36 88 35 73 Z" fill="#7a2230" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/><path d="M41 84 Q50 76 59 84 Q55 88 50 88 Q45 88 41 84 Z" fill="#ff8fa3"/><path d="M50 67 V74 M31 70 Q35 75 41 75 Q47 75.500 50 73.500 Q53 75.500 59 75 Q65 75 69 70" fill="none" stroke="#3b2f4a" stroke-width="2.400" stroke-linecap="round"/>' });
 
+/* ---------- the dogs added in v67: Mona the bloodhound, Sophie the Rhodesian Ridgeback, Maggie (mom of the eight puppies), Rocky ---------- */
+EARS.hound='M31 24 Q15 22 8 43 Q-4 76 -1 108 Q4 124 17 118 Q31 100 30 52 Z';
+function mona(id, c){return dog({id:id,fit:.8,fitY:42,fur:c.fur,ear:'hound',earFill:c.ear,muzzle:c.mz,mrx:21,mry:17,nose:'#1c1518',nrx:10,ny:62,ex:15.5,ey:46,er:5.4,eyeCol:'#7a4a1c',mouth:'none',whisk:'',
+ head:'M21 42 Q20 13 50 13 Q80 13 79 42 Q79 56 74 64 Q82 80 77 95 Q70 105 60 97 Q55 94 50 94 Q45 94 40 97 Q30 105 23 95 Q18 80 26 64 Q21 56 21 42 Z',
+ earExtra:'<path d="M12 48 Q4 78 6 106 M20 58 Q16 84 15 106" stroke="'+c.dk+'" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/>',
+ marks:c.marks||'',
+ wrinkles:'<path d="M35 21 Q50 28 65 21 M33 28 Q50 36 67 28 M45 34 Q50 42 55 34" stroke="'+c.dk+'" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M27 50 Q34 59 42 51 Z M73 50 Q66 59 58 51 Z" fill="#e58f86" stroke="#3b2f4a" stroke-width="1.6" stroke-linejoin="round"/>',
+ brows:'<path d="M25 42 Q32 36 42 41 M75 42 Q68 36 58 41" stroke="'+c.br+'" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M27 58 Q33 64 40 60 M73 58 Q67 64 60 60" stroke="'+c.dk+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+ jowl:'<path d="M50 67 L50 75 C48 86 41 92 33 91 C27 90 25 83 28 74 M50 75 C52 86 59 92 67 91 C73 90 75 83 72 74" fill="none" stroke="#3b2f4a" stroke-width="2.5" stroke-linecap="round"/><g fill="'+c.dk+'"><circle cx="36" cy="77" r="1.2"/><circle cx="40" cy="82" r="1.2"/><circle cx="34" cy="84" r="1.2"/><circle cx="64" cy="77" r="1.2"/><circle cx="60" cy="82" r="1.2"/><circle cx="66" cy="84" r="1.2"/></g>'})}
+A.mona=mona('mona',{fur:'#c08048',ear:'#33292d',mz:'#cf9258',dk:'#6b3b1f',br:'#dca066',marks:'<path d="M14 6 H86 V44 Q74 34 62 37 Q54 42 53 56 L50 60 L47 56 Q46 42 38 37 Q26 34 14 44 Z" fill="#33292d"/>'});
+A.sophie=dog({id:'sophie',fit:.94,fur:'#d2985a',ear:'drop',earFill:'#b1763c',muzzle:'#e0b27a',mrx:18,mry:15,nose:'#1c1518',nrx:8.6,ny:62,ex:16,ey:45,er:6.6,eyeCol:'#8a5420',mouth:'none',whisk:'',
+ head:'M17 43 Q17 18 50 18 Q83 18 83 43 Q83 57 75 65 Q72 81 64 88 Q57 94 50 94 Q43 94 36 88 Q28 81 25 65 Q17 57 17 43 Z',
+ marks:'<path d="M37 54 Q50 49 63 54 Q71 68 66 96 H34 Q29 68 37 54 Z" fill="#7a5038" opacity=".55"/>',
+ brows:'<path d="M26 34 Q33 28 41 33 M74 32 Q67 26 59 32" stroke="#8f5a2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M45 25 L47 33 M55 25 L53 33" stroke="#a96f38" stroke-width="2.2" stroke-linecap="round"/>',
+ jowl:'<path d="M34 72 Q50 80 66 72 Q65 90 50 90 Q35 90 34 72 Z" fill="#7a2230" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/><path d="M40.500 85 Q50 76 59.500 85 Q55 89 50 89 Q45 89 40.500 85 Z" fill="#ff8fa3"/><path d="M50 67 V73.500 M30 69 Q34 74.500 41 74.500 Q47 75 50 73 Q53 75 59 74.500 Q66 74.500 70 69" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/>'});
+/* Maggie, the puppies' mom, from her photo: big upright ears, tan cap and cheeks, white blaze and narrow white muzzle, dark eyes */
+EARS.bigup='M44 25 Q36 2 18 -8 Q10 -12 7 -3 Q2 20 18 43 Z';
+A.maggiemom=dog({id:'maggiemom',fit:.84,fitY:62,fur:'#d9a262',ear:'bigup',earFill:'#c98d4e',muzzle:'#fffdf8',mrx:12,mry:12,nose:'#1c1518',nrx:7,ny:73,ex:16.5,ey:48,er:6.6,eyeCol:'#3a2116',mouth:'none',whisk:'',
+ head:'M15 43 Q17 19 50 19 Q83 19 85 43 Q86 56 74 65 Q67 70 63 82 Q59 93 50 93 Q41 93 37 82 Q33 70 26 65 Q14 56 15 43 Z',
+ earInner:'M35 24 Q29 7 17 0 Q13 -1 12 5 Q10 21 20 36 Z',earInnerFill:'#e9b39a',
+ under:'<path d="M46 14 Q49 32 43 45 Q39 60 14 58 L30 98 H70 L86 58 Q61 60 57 45 Q51 32 54 14 Z" fill="#fffdf8"/>',
+ brows:'<path d="M27 37 Q33 33 39 36 M73 37 Q67 33 61 36" stroke="#a86f35" stroke-width="2.8" fill="none" stroke-linecap="round"/>',
+ jowl:'<path d="M50 77 V81 M50 81 Q46 86.500 40.500 82.500 M50 81 Q54 86.500 59.500 82.500" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/>'});
+/* Rocky, from his photos: a German Shorthaired Pointer type, solid liver head, brown nose, amber eyes, white and liver ticked neck, red collar */
+EARS.pointer='M31 24 Q15 22 9 40 Q2 62 7 80 Q13 90 21 83 Q30 70 30 48 Z';
+(function(){
+ var T='',P=[[33,92],[39,96],[45,93],[51,97],[57,93],[63,96],[68,92],[30,99],[36,103],[43,101],[49,104],[55,101],[61,103],[67,101],[72,98],[27,105],[33,109],[40,108],[46,110],[53,109],[59,109],[65,108],[71,106],[76,109]];
+ P.forEach(function(p,i){T+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="'+(1.3+i%3*.6)+'" ry="'+(1.1+i%2*.7)+'" fill="#5b3528"/>';});
+ var neck='<path d="M30 76 Q28 96 20 112 Q50 120 80 112 Q72 96 70 76 Z" fill="#f7f1ea" '+ST+'/>'+T+'<path d="M29.500 90 Q50 104 70.500 90 L72 97 Q50 111 28 97 Z" fill="#d8323c" stroke="#3b2f4a" stroke-width="2.2" stroke-linejoin="round"/>';
+ var d=dog({id:'rocky',fit:.86,fitY:46,fur:'#6b3f2e',ear:'pointer',earFill:'#53301f',muzzle:'#86594a',mrx:17,mry:15,nose:'#9c5f55',nrx:9,ny:61,ex:16,ey:43,er:6.4,eyeCol:'#c98a2e',mouth:'none',whisk:'',
+ head:'M19 41 Q19 15 50 15 Q81 15 81 41 Q81 54 73 62 Q73 80 66 87 Q58 93 50 93 Q42 93 34 87 Q27 80 27 62 Q19 54 19 41 Z',
+ marks:'<path d="M50 28 L50 44" stroke="#c9a896" stroke-width="2" stroke-linecap="round"/><path d="M38 66 L37 70 M42 69 L41 73 M62 66 L63 70 M58 69 L59 73" stroke="#c9b3a6" stroke-width="1.6" stroke-linecap="round"/>',
+ brows:'<path d="M26 32 Q33 27 41 31 M74 32 Q67 27 59 31" stroke="#a06a4e" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ jowl:'<path d="M34 71 Q50 79 66 71 Q65 89 50 89 Q35 89 34 71 Z" fill="#7a2230" stroke="#3b2f4a" stroke-width="2" stroke-linejoin="round"/><path d="M40.500 84 Q50 75 59.500 84 Q55 88 50 88 Q45 88 40.500 84 Z" fill="#ff8fa3"/><path d="M50 66 V72.500 M30 68 Q34 73.500 41 73.500 Q47 74 50 72 Q53 74 59 73.500 Q66 73.500 70 68" fill="none" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/>'});
+ A.rocky=function(a){return d(a).replace('<g class="r-earL">',neck+'<g class="r-earL">');};
+})();
+
 /* CAMEO DOGS */
 var TAN = '<path d="M30 70 L12 67 M30 75 L13 79 M70 70 L88 67 M70 75 L87 79" stroke="#8d88a0" stroke-width="2" stroke-linecap="round"/>';
 A.crosby = dog({ id: 'crosby', fur: '#2d2a33', ear: 'semi', earFill: '#26222b', muzzle: '#4a4552', mrx: 15, mry: 12, nose: '#0f0e12',
@@ -453,10 +490,10 @@ function cone(i) {
 }
 /* every foster on one picture, for level 200 */
 A.reunion = function (anim) {
-  var who = 'Abby Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Mavis Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 6, 6, 6], ids = { Abby: 'maggie', Mabel: 'mabelbeagle', Mavis: 'mabel' }, k = 0, h = '';
+  var who = 'Abby Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Maggie Mavis Meathead Mollie Mona Patrick Petey Rocky Rufus Sophie Stanley Thor Toby Victor Waylon'.split(' '), rows = [6, 7, 7, 7], ids = { Abby: 'maggie', Maggie: 'maggiemom', Mabel: 'mabelbeagle', Mavis: 'mabel' }, k = 0, h = '';
   rows.forEach(function (n, r) { for (var i = 0; i < n; i++, k++) {
-    var x = 210 - n * 34 + i * 68 + 5, y = r * 82;
-    h += A[ids[who[k]] || who[k].toLowerCase()](anim && k % 5 === 0).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="58" height="58"') + '<text x="' + (x + 29) + '" y="' + (y + 74) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="currentColor">' + who[k] + '</text>';
+    var x = 210 - n * 29.5 + i * 59 + 2.5, y = r * 82;
+    h += A[ids[who[k]] || who[k].toLowerCase()](anim && k % 5 === 0).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="54" height="54"') + '<text x="' + (x + 27) + '" y="' + (y + 74) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="currentColor">' + who[k] + '</text>';
   } });
   return '<svg viewBox="0 0 420 326" style="overflow:visible" aria-hidden="true">' + h + '</svg>';
 };
