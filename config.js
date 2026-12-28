@@ -27,7 +27,7 @@ var PARTY_HELLO = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v67",
+  build: "v68",
   showVersion: true,
 
   title: "Boobadoku",
@@ -612,6 +612,37 @@ window.CONFIG = {
       "We stopped for gas and I made four friends!",
       "I sat in the back like a lady! For a whole minute!"
     ] },
+    /* added in v68 */
+    { name: "Lily", art: "lily", kind: "dog", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "Did I do it right? Did I do it right? I can do it again!",
+      "I sat! I stayed! I sat and stayed at the same time!",
+      "Was that good? Your face says good. I'm going with good!",
+      "I already ran a lap for you. And a spare, in case.",
+      "Tell me what you need, Foster Mom! I've got four legs and nothing to do!",
+      "I'll calm down in a minute! I've been saying that since March!",
+      "I made your bed! I was in it! It's different now!",
+      "You said walk. You said it Tuesday. I haven't sat down since.",
+      "I'm not tired! Are you tired? I can carry you!",
+      "I'm a leopard dog. I'm mostly dog. I checked.",
+      "No two of my spots match. I did my best with them.",
+      "I brought the rope! I brought both ends!",
+      "I'm being so good right now. It's taking everything I have.",
+      "Good girl? Me? I'm going to need a minute. And a yard."
+    ] },
+    { name: "Oprah", art: "oprah", group: "foster", color: "#c9a6f2", tier: "rare", places: ["oh"], lines: [
+      "Come here. I love you. *chomp*",
+      "That was a kiss. This next one isn't.",
+      "I licked you first. That's called manners.",
+      "You have such soft hands. I'm going to need one of them.",
+      "I didn't pick the name either.",
+      "You get a kiss! You get a bite! Everybody gets a bite!",
+      "Yes, I'm cuddling you. Don't make it a whole thing. *chomp*",
+      "I can bite you and love you. I have range.",
+      "I'm a ferret. That's all I'm prepared to say.",
+      "They're small teeth, Foster Mom. I just use them well.",
+      "Lick, lick, lick. You really never see it coming.",
+      "I bit the last person who found me. You're next. Congratulations."
+    ] },
     /* the A to H litter: only at the puppy party, all sharing PUPPY_LINES */
     /* Petamours: the Ruedoku pets, and Polly, who lives with Patrick. They call Mom "Lady". Mama is the one Mom knows as Rosie. */
     { name: "Basil", art: "basil", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
@@ -842,6 +873,8 @@ window.CONFIG = {
       mona: {f: 150, d: 1, g: 1.1, bend: 1.4},
       rocky: {f: 260, d: 0.3, g: 1.1, style: "bark"},
       sophie: {f: 210, d: 0.32, g: 1.2, style: "bark"},
+      lily: {f: 340, d: 0.24, g: 1.2, style: "bark"},
+      oprah: {f: 820, d: 0.3, g: 0.9, style: "chirp"},
       thor: {f: 105, d: 0.6, g: 1.2, style: "bark"},
       pupadelaide: {f: 700, d: 0.18, g: 0.8, style: "bark"},
       pupboston: {f: 745, d: 0.18, g: 0.8, style: "bark"},
@@ -1022,6 +1055,8 @@ window.CONFIG = {
             { role: "Lost and found", who: "mona" },
             { role: "Tomatoes, courtesy of Pio", who: "rocky" },
             { role: "Transportation", who: "sophie" },
+            { role: "Volunteer for everything", who: "lily" },
+            { role: "Kisses, then bites", who: "oprah" },
             { role: "Stunt puppies", who: "puppies" }
           ],
           last: { role: "And starring", name: "Mom.", photo: "assets/about.jpg?v=17" }

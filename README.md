@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v67** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
+**Version: v68** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -49,7 +49,7 @@ Drawings: tongues are always tucked in, under the mouth line. Zack holds his rig
 | File | What it holds |
 | --- | --- |
 | `config.js` | Name, colors, critters, host and guest lines, cameos, voices, levels, words |
-| `critters.js` | One drawing per critter (dogs, cats, birds, a rat). Cunty and Tiddies match Ruedoku |
+| `critters.js` | One drawing per critter (dogs, cats, birds, a rat, a ferret). Cunty and Tiddies match Ruedoku |
 | `scenes.js` | The background scenes for each place |
 | `original.js` | Gene's Original setting: does nothing unless it is chosen |
 | `minis.js` | The two mini games: foods, orders, excuses, crimes, clues and their style. `tools/make-clues.js` works out the clues again after a drawing changes |
