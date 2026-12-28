@@ -18,7 +18,7 @@ var PUPPY_LINES = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v65",
+  build: "v66",
   showVersion: true,
 
   title: "Boobadoku",
@@ -319,7 +319,7 @@ window.CONFIG = {
       "Tap my shoulder. Then we play.",
       "Play with me! Wave if you mean yes."
     ] },
-    { name: "Maggie", art: "maggie", kind: "dog", group: "foster", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
+    { name: "Abby", art: "maggie", kind: "dog", group: "foster", color: "#c9a6f2", tier: "good", places: ["oh"], lines: [
       "HI, FOSTER MOM! Hi hi hi! Oh no. I puddled.",
       "You're here! You're really here! Somebody get a towel!",
       "I love you! I love this square! I love everybody!",
@@ -605,9 +605,9 @@ window.CONFIG = {
     ] },
     { name: "Adelaide", art: "pupadelaide", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
     { name: "Boston", art: "pupboston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Cheyenne", art: "pupcheyenne", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Colorado", art: "pupcheyenne", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
     { name: "Dakota", art: "pupdakota", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
-    { name: "Easton", art: "pupeaston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
+    { name: "Indy", art: "pupeaston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
     { name: "Fargo", art: "pupfargo", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
     { name: "Georgia", art: "pupgeorgia", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES },
     { name: "Houston", art: "puphouston", kind: "dog", group: "foster", color: "#fffdf8", tier: "party", party: "puppies", linesKey: "puppies", lines: PUPPY_LINES }

@@ -260,7 +260,7 @@ A.mitzi = dog({ id: 'mitzi', fit: 0.94, fur: '#2f2b36', ear: 'hang', earFill: '#
   wrinkles: '<circle cx="33" cy="50" r="10.5" fill="#fffef8" stroke="#17141c" stroke-width="1.6"/><circle cx="67" cy="50" r="10.5" fill="#fffef8" stroke="#17141c" stroke-width="1.6"/><path d="M24 53 l5 -1.500 M27 57.500 l4 -3 M76 53 l-5 -1.500 M73 57.500 l-4 -3" stroke="#e8707a" stroke-width="1.1" stroke-linecap="round"/>',
   brows: '<path d="M21 37 L41 42 M79 37 L59 42" stroke="#7a738a" stroke-width="4" stroke-linecap="round"/>',
   extra: '<path d="M50 65 V70 M33 72 Q41 76 50 70 Q59 76 67 72" fill="none" stroke="#a49dba" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 74.500 l2.400 -7 l3.400 7.400 Z M62 74.500 l-2.400 -7 l-3.400 7.400 Z" fill="#fff" stroke="#3b2f4a" stroke-width="1.500" stroke-linejoin="round"/>' });
-/* Maggie: white with grey patches and floppy grey ears, part hound, part pit bull, maybe part Weimaraner */
+/* Abby (drawing id `maggie`, from before her name was put right: it names her saved spot in the album): white with grey patches and floppy grey ears, part hound, part pit bull, maybe part Weimaraner */
 A.maggie = dog({ id: 'maggie', fur: '#fdfcf9', ear: 'flop', earFill: '#8d94a1', muzzle: '#fffefb', mrx: 19, mry: 13, ny: 63, nrx: 8.6, nose: '#5b5762', ex: 16.500, ey: 47, er: 5.8, eyeCol: '#8a6a2c', whisk: '', mouth: 'none',
   head: 'M17 44 Q18 18 50 18 Q82 18 83 44 Q84 58 77 67 Q73 82 63 88 Q57 92 50 92 Q43 92 37 88 Q27 82 23 67 Q16 58 17 44 Z',
   earExtra: '<path d="M12 36 Q8 50 11 64" stroke="#757c8a" stroke-width="3" fill="none" stroke-linecap="round"/>',
@@ -412,21 +412,22 @@ function pup(o) {
 /* two colored sides with a white blaze between them */
 function sides(col) { return '<path d="M8 18 H45 Q46 40 41 54 Q33 68 20 70 L8 66 Z M92 18 H55 Q54 40 59 54 Q67 68 80 70 L92 66 Z" fill="' + col + '"/>'; }
 var TANEYE = '<ellipse cx="32" cy="51" rx="14" ry="14" fill="#efcba3"/>';
+/* id: the drawing id, where it differs from the name. Two names were put right later and the old ids name saved album spots. */
 var PUPS = [
   { n: 'Adelaide' },
   { n: 'Boston', ear: '#2c2730', marks: sides('#37313b') + '<ellipse cx="22" cy="68" rx="11" ry="9" fill="#d9a066"/><ellipse cx="78" cy="68" rx="11" ry="9" fill="#d9a066"/>', brows: '<ellipse cx="33" cy="40" rx="4" ry="2.8" fill="#d9a066"/><ellipse cx="67" cy="40" rx="4" ry="2.8" fill="#d9a066"/>', open: true },
-  { n: 'Cheyenne', ear: '#7d4a28', marks: sides('#b9763f') },
+  { n: 'Colorado', id: 'cheyenne', ear: '#7d4a28', marks: sides('#b9763f') },
   { n: 'Dakota', ear: '#dba673', marks: TANEYE },
-  { n: 'Easton', marks: '<g transform="translate(100 0) scale(-1 1)">' + TANEYE + '</g>', open: true },
   { n: 'Fargo', ear: '#efcfae', nose: '#c9808a' },
   { n: 'Georgia', ear: '#dba673', marks: '<path d="M14 40 Q28 20 46 24 Q42 40 28 42 Q20 44 14 52 Z" fill="#e6b88c"/>', open: true },
-  { n: 'Houston', ear: '#d29a63', marks: '<ellipse cx="50" cy="30" rx="13" ry="8" fill="#efcba3"/>' }
+  { n: 'Houston', ear: '#d29a63', marks: '<ellipse cx="50" cy="30" rx="13" ry="8" fill="#efcba3"/>' },
+  { n: 'Indy', id: 'easton', marks: '<g transform="translate(100 0) scale(-1 1)">' + TANEYE + '</g>', open: true }
 ];
-PUPS.forEach(function (p) { A['pup' + p.n.toLowerCase()] = pup(p); });
+PUPS.forEach(function (p) { A['pup' + (p.id || p.n.toLowerCase())] = pup(p); });
 A.puppies = function (anim) {
   return '<svg viewBox="0 0 400 268" style="overflow:visible" aria-hidden="true">' + PUPS.map(function (p, i) {
     var x = (i % 4) * 100 + 5, y = i < 4 ? 0 : 134;
-    return A['pup' + p.n.toLowerCase()](anim).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="90" height="90"') + '<text x="' + (x + 45) + '" y="' + (y + 108) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="17" fill="currentColor">' + p.n + '</text>';
+    return A['pup' + (p.id || p.n.toLowerCase())](anim).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="90" height="90"') + '<text x="' + (x + 45) + '" y="' + (y + 108) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="17" fill="currentColor">' + p.n + '</text>';
   }).join('') + '</svg>';
 };
 
@@ -452,7 +453,7 @@ function cone(i) {
 }
 /* every foster on one picture, for level 200 */
 A.reunion = function (anim) {
-  var who = 'Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Maggie Mavis Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 6, 6, 6], ids = { Mabel: 'mabelbeagle', Mavis: 'mabel' }, k = 0, h = '';
+  var who = 'Abby Ada Annie Archie Bear Bernard Carlton Chaz Crosby Duke Flippy Mabel Mavis Meathead Mollie Patrick Petey Rufus Stanley Thor Toby Victor Waylon'.split(' '), rows = [5, 6, 6, 6], ids = { Abby: 'maggie', Mabel: 'mabelbeagle', Mavis: 'mabel' }, k = 0, h = '';
   rows.forEach(function (n, r) { for (var i = 0; i < n; i++, k++) {
     var x = 210 - n * 34 + i * 68 + 5, y = r * 82;
     h += A[ids[who[k]] || who[k].toLowerCase()](anim && k % 5 === 0).replace('<svg', '<svg x="' + x + '" y="' + y + '" width="58" height="58"') + '<text x="' + (x + 29) + '" y="' + (y + 74) + '" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="currentColor">' + who[k] + '</text>';
