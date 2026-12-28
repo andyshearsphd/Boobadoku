@@ -2,7 +2,7 @@
 
 A critter logic puzzle for phones, built on [doku-engine](https://github.com/andyshearsphd/doku-engine). Place one critter in every row, column and colored region, and no two critters may touch, not even at the corners.
 
-**Version: v68** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
+**Version: v69** (shown on the front screen), built on doku-engine **1.37.0** (recorded in `engine/VERSION`).
 
 ## Who talks
 
@@ -13,6 +13,7 @@ Cunty and Tiddies talk smack when you find them. A guest critter speaks up half 
 All in `config.js`. Put the word after `#` in the web address (in a new tab) to see one early:
 
 - `#xmas`: the Christmas note, until its button is tapped, once per phone. Reset progress brings it back.
+- `#news`: Tiddies tells what is new, once per phone, the next time the game is opened. For the next update, change its words and its `id` in `notes`.
 - `#petrified`: Petrified Forest, only on levels 123, 234, 345, 456, 567, 678, 789 and 891, with anyone already in the album. The look opens level 123.
 - `#christmas`: every December 25, with snow. 3 hints and 1 rescue.
 - `#birthday`, `#anniversary`, `#mothersday`: 3 hints and 1 rescue each.

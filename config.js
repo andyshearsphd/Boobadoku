@@ -27,7 +27,7 @@ var PARTY_HELLO = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v68",
+  build: "v69",
   showVersion: true,
 
   title: "Boobadoku",
@@ -1067,6 +1067,9 @@ window.CONFIG = {
   /* ---------- Special events. Put #hash after the web address to look at one early. ---------- */
   notes: [
     { id: "xmas2026", hash: "xmas", art: "xmastrio", until: "2027-01-31", title: "To: Mom", text: "Merry Christmas, Mom! We love you so much that we helped Dad make this game for you.", button: "Open it" },
+    /* what changed in v66 to v69, shown once. For the next update, change the words and give it a new id */
+    { id: "news69", hash: "news", until: "2027-06-30", art: "tiddies", name: "Tiddies", title: "What's new", button: "OK",
+      text: "Hey Mom, new update! Six more foster critters join the chat. Gene's taking a break, but he's in the settings menu." },
     { id: "christmas", hash: "christmas", on: "12-25", gift: { hints: 3, rescues: 1 }, art: "xmastrio", title: "Merry Christmas!", text: "It's Christmas, Mom! We got you hints and a rescue.", button: "Best Christmas ever", pieces: ["\u2744\uFE0F", "\u2744\uFE0F", "\uD83C\uDF84", "\u2744\uFE0F", "\uD83C\uDF81", "\u2744\uFE0F", "\uD83E\uDDB4"] },
     { id: "birthday", hash: "birthday", on: "11-11", gift: { hints: 3, rescues: 1 }, art: "partytrio", title: "Happy birthday!", text: "We got you us, Mom. Again. No returns.", button: "Best gift ever" },
     { id: "anniversary", hash: "anniversary", on: "07-09", gift: { hints: 3, rescues: 1 }, art: "trio", title: "Happy anniversary!", text: "Dad still loooooooves you, Mom. We talked it over and we've decided to allow it.", button: "Aww" },
