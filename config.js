@@ -27,7 +27,7 @@ var PARTY_HELLO = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v71",
+  build: "v72",
   showVersion: true,
 
   title: "Boobadoku",
@@ -1149,7 +1149,10 @@ window.CONFIG = {
     every: 133, again: "Play again", done: "Done", short: "Two stars would earn a hint",
     list: [
       { id: "who", hash: "whodidit", title: "Who Did It?", art: "cunty", name: "Cunty", ask: "Something just broke, Mom. You get one quick look at who did it. Then you pick them out of a lineup.", button: "On the case", replay: "Who Did It?", gift: { hints: 1 } },
-      { id: "dinner", hash: "dinner", title: "Dinner Rush", art: "tiddies", name: "Tiddies", ask: "Tap a food and tap who gets it, or drag it over. Hurry up, sweetie.", button: "Order up", replay: "Dinner Rush", gift: { hints: 1 } }
+      { id: "dinner", hash: "dinner", title: "Dinner Rush", art: "tiddies", name: "Tiddies", ask: "Tap a food and tap who gets it, or drag it over. Hurry up, sweetie.", button: "Order up", replay: "Dinner Rush", gift: { hints: 1 } },
+      /* these two take turns on a cycle of their own: 199, then every 133 (332, 465, 598, 731, 864, 997) */
+      { id: "bath", from: 199, hash: "bathday", title: "Bath Day", art: "tiddies", name: "Tiddies", ask: "Bath day, Mom. Rub the mud off, then rinse. When somebody's about to shake, let go!", button: "Fill the tub", replay: "Bath Day", gift: { hints: 1 } },
+      { id: "bed", from: 199, hash: "bed", title: "Room on the Bed", art: "cunty", name: "Cunty", ask: "It's bedtime, and everybody's coming. Fit them all in, and give them what they want.", button: "Get in bed", replay: "Room on the Bed", gift: { hints: 1 } }
     ]
   },
   /* one rescue every 50 levels: gives a life back when they run out */

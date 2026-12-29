@@ -382,5 +382,6 @@ function who(el, kit, done) {
   start();
   return stop;
 }
-window.MINIS = { dinner: dinner, who: who, clues: CLUES, alibis: ALIBI };
+/* style: the base look, which minis-bed.js and minis-bath.js use too */
+window.MINIS = { style: dress, dinner: dinner, who: who, clues: CLUES, alibis: ALIBI };
 })();
