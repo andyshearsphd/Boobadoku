@@ -27,7 +27,7 @@ var PARTY_HELLO = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v70",
+  build: "v71",
   showVersion: true,
 
   title: "Boobadoku",
@@ -643,6 +643,23 @@ window.CONFIG = {
       "Lick, lick, lick. You really never see it coming.",
       "I bit the last person who found me. You're next. Congratulations."
     ] },
+    /* added in v71: the cat Mom's family had when Dad met her */
+    { name: "Ms Tigger", art: "mstigger", kind: "cat", color: "#c9a6f2", tier: "rare", places: ["in"], lines: [
+      "Oh. You found me. That's all right.",
+      "Hi, Mom. Is Clyde with you?",
+      "I can move, if this is somebody's square.",
+      "Um. Meow. Sorry.",
+      "I'll just sit here by you. You won't even notice.",
+      "I had a snack. Clyde stole it.",
+      "I like you. I hope that's okay.",
+      "Is that lap taken? I can come back.",
+      "I purred. Was that too loud?",
+      "You can pet me. If you want. I was hoping you would.",
+      "It's Ms Tigger. But you can call me anything. Really.",
+      "I waited until everyone left. Hi.",
+      "I roared once. Nobody heard. It was plenty for me.",
+      "Could you stand there a minute? Clyde can't see me behind you."
+    ] },
     /* the A to H litter: only at the puppy party, all sharing PUPPY_LINES */
     /* Petamours: the Ruedoku pets, and Polly, who lives with Patrick. They call Mom "Lady". Mama is the one Mom knows as Rosie. */
     { name: "Basil", art: "basil", kind: "cat", group: "petamour", color: "#c9a6f2", tier: "ultra", places: ["in"], lines: [
@@ -889,6 +906,7 @@ window.CONFIG = {
       mabel: {f: 250, d: 0.95, g: 1.2, style: "squawk"},
       clyde: {f: 430, d: 0.45, g: 1, bend: 1.2},
       ted: {f: 400, d: 0.45, g: 1, bend: 1.2},
+      mstigger: {f: 760, d: 0.28, g: 0.55, bend: 1.15},
       simon: {f: 1600, d: 0.35, g: 0.9, style: "chirp"}
     },
     sadVoices: ["cunty", "tiddies"]
@@ -1039,6 +1057,7 @@ window.CONFIG = {
             { role: "Handshakes", who: "bear" },
             { role: "Hugs", who: "waylon" },
             { role: "Cuddles", who: "ted" },
+            { role: "Quiet on the set", who: "mstigger" },
             { role: "Head of snuggles", who: "ada" },
             { role: "Lap dog", who: "thor" },
             { role: "Shop manager", who: "duke" },

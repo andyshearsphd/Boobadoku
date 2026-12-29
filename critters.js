@@ -181,6 +181,20 @@ A.clyde = cat({ id: 'clyde', fur: '#f08a2c', stripes: '#b8581a', rx: 46, ry: 35,
 A.oliver = cat({ id: 'oliver', fur: '#fffdfa', muzzle: '#fffdfa', earL: '#8e949f', marks: '<ellipse cx="26" cy="38" rx="22" ry="20" fill="#8e949f"/><ellipse cx="74" cy="76" rx="9" ry="7" fill="#b3b8c1"/>' });
 A.gary = cat({ id: 'gary', fur: '#fffdfa', muzzle: '#fffdfa', earR: '#8e949f', marks: '<ellipse cx="76" cy="40" rx="20" ry="18" fill="#8e949f"/><ellipse cx="34" cy="26" rx="10" ry="6" fill="#b3b8c1"/><ellipse cx="30" cy="80" rx="8" ry="6" fill="#b3b8c1"/>' });
 A.ted = cat({ id: 'ted', fur: '#9a6a3c', stripes: '#4d2f16', rx: 46, ry: 35, muzzle: '#e6cfa6', eye: '#d7c25a' });
+/* Ms Tigger: a tiny brown tiger cat with calico patches, shy: smaller head, big round eyes looking up, ears turned out a little, a very small mouth */
+function tigger(id,o){return function(anim){
+ var F='#8d6a48',D='#45301f',h='<ellipse cx="50" cy="60" rx="35" ry="29"/>';
+ var ear=function(f){return '<path d="M20 53 Q8 32 9 19 Q28 21 43 36 Z" fill="'+f+'" '+ST+'/><path d="M21 43 Q15 32 15.500 26 Q26 28 33 36 Z" fill="#f0b0a4"/>';};
+ var s='<g class="r-earL">'+ear(o.earL||F)+'</g>'+mirror(ear(o.earR||F))+'<clipPath id="cc-'+id+'">'+h+'</clipPath>'+h.replace('/>',' fill="'+F+'"/>');
+ s+='<g clip-path="url(#cc-'+id+')">'+(o.marks||'')+'<path d="M50 31 V42 M41 31 Q41 38 43.500 43 M59 31 Q59 38 56.500 43 M33 35 Q34 39 36 42 M67 35 Q66 39 64 42 M14 58 Q21 60 26 59 M15 67 Q21 68 26 66 M86 58 Q79 60 74 59 M85 67 Q79 68 74 66 M20 76 Q26 76 30 73 M80 76 Q74 76 70 73" stroke="'+D+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 60 Q38 64 35 74 Q36 90 50 92 Q64 90 65 74 Q62 64 50 60 Z" fill="'+(o.muz||'#e9d3b2')+'"/></g>';
+ s+=h.replace('/>',' fill="none" '+ST+'/>');
+ s+='<ellipse cx="25" cy="72" rx="5.500" ry="3.600" fill="#ff8fb0" opacity=".45"/><ellipse cx="75" cy="72" rx="5.500" ry="3.600" fill="#ff8fb0" opacity=".45"/>';
+ [36.5,63.5].forEach(function(x){s+='<ellipse cx="'+x+'" cy="57" rx="9.600" ry="10" fill="#d9c65e" '+SW+'/><ellipse cx="'+x+'" cy="55" rx="6.400" ry="7.200" fill="#1d1d22"/><circle cx="'+(x-2.4)+'" cy="51.800" r="2.600" fill="#fff"/><circle cx="'+(x+2.2)+'" cy="58" r="1.300" fill="#fff"/>';});
+ s+='<path d="M27 45 Q31 41 37 41.500 M73 45 Q69 41 63 41.500" stroke="#e2c49a" stroke-width="2.600" fill="none" stroke-linecap="round"/>';
+ s+='<path d="M46.500 71 H53.500 L50 75 Z" fill="#e58a88" stroke="#3b2f4a" stroke-width="1.400" stroke-linejoin="round"/><path d="M50 75 V77.500 M50 77.500 Q48 80.500 45 79.500 M50 77.500 Q52 80.500 55 79.500" fill="none" stroke="#3b2f4a" stroke-width="2.100" stroke-linecap="round"/>';
+ s+='<path d="M27 75 L11 73 M28 79 L13 82 M73 75 L89 73 M72 79 L87 82" stroke="#efe3d0" stroke-width="1.800" stroke-linecap="round"/>';
+ return svg(anim,s);};}
+A.mstigger=tigger('mstigger',{earR:'#d98a45',muz:'#fffaf0',marks:'<path d="M50 30 Q52 42 58 46 Q72 50 86 60 L88 30 Z" fill="#d98a45"/><path d="M14 66 Q24 64 32 74 Q32 88 26 92 L10 84 Z" fill="#d98a45"/>'});
 
 /* RAT */
 A.buttercup = function (anim) {
