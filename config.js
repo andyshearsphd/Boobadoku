@@ -27,7 +27,7 @@ var PARTY_HELLO = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v72",
+  build: "v73",
   showVersion: true,
 
   title: "Boobadoku",
@@ -1143,16 +1143,16 @@ window.CONFIG = {
     caughtTitle: "Got him!", caught: "Fine. You win. I was tired anyway.", escapedTitle: "He got away!", escaped: "See ya, slowpoke! I'll be back when you stop looking.",
     gift: { hints: 2 }
   },
-  /* the mini games (minis.js) take turns, one every 133 levels: Who Did It? on 133, 399, 665... and Dinner Rush on 266, 532, 798...
+  /* the mini games (minis.js) take turns, one every 33 levels
      Two stars or better gives the hint, once per game. After that the album page has a button to play each one again. */
   minis: {
-    every: 133, again: "Play again", done: "Done", short: "Two stars would earn a hint",
+    /* all four take turns: Who Did It? on 33, Dinner Rush on 66, Bath Day on 99, Room on the Bed on 132, and around again */
+    every: 33, again: "Play again", done: "Done", short: "Two stars would earn a hint",
     list: [
       { id: "who", hash: "whodidit", title: "Who Did It?", art: "cunty", name: "Cunty", ask: "Something just broke, Mom. You get one quick look at who did it. Then you pick them out of a lineup.", button: "On the case", replay: "Who Did It?", gift: { hints: 1 } },
       { id: "dinner", hash: "dinner", title: "Dinner Rush", art: "tiddies", name: "Tiddies", ask: "Tap a food and tap who gets it, or drag it over. Hurry up, sweetie.", button: "Order up", replay: "Dinner Rush", gift: { hints: 1 } },
-      /* these two take turns on a cycle of their own: 199, then every 133 (332, 465, 598, 731, 864, 997) */
-      { id: "bath", from: 199, hash: "bathday", title: "Bath Day", art: "tiddies", name: "Tiddies", ask: "Bath day, Mom. Rub the mud off, then rinse. When somebody's about to shake, let go!", button: "Fill the tub", replay: "Bath Day", gift: { hints: 1 } },
-      { id: "bed", from: 199, hash: "bed", title: "Room on the Bed", art: "cunty", name: "Cunty", ask: "It's bedtime, and everybody's coming. Fit them all in, and give them what they want.", button: "Get in bed", replay: "Room on the Bed", gift: { hints: 1 } }
+      { id: "bath", hash: "bathday", title: "Bath Day", art: "tiddies", name: "Tiddies", ask: "Bath day, Mom. Rub the mud off, then rinse. When somebody's about to shake, let go!", button: "Fill the tub", replay: "Bath Day", gift: { hints: 1 } },
+      { id: "bed", hash: "bed", title: "Room on the Bed", art: "cunty", name: "Cunty", ask: "It's bedtime, and everybody's coming. Fit them all in, and give them what they want.", button: "Get in bed", replay: "Room on the Bed", gift: { hints: 1 } }
     ]
   },
   /* one rescue every 50 levels: gives a life back when they run out */
