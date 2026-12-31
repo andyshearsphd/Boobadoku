@@ -27,7 +27,7 @@ var PARTY_HELLO = [
 window.CONFIG = {
 
   /* Boobadoku's own version. Bumped on every push and shown on the front screen. */
-  build: "v73",
+  build: "v74",
   showVersion: true,
 
   title: "Boobadoku",
